@@ -13,6 +13,6 @@ export const MasterQuestMap: HWMap = {
     height: 8
   },
   tiles: Object.values(Tiles),
-  items: [Items.BOMB],
+  items: Object.values(Items),
   hasImages: false
 }
