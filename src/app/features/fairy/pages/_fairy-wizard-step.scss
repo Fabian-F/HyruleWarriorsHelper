@@ -1,0 +1,186 @@
+@use '../../../shared/styles/accordion' as accordion;
+@use '../../../shared/styles/cards' as cards;
+
+@mixin styles {
+  :host {
+    display: block;
+  }
+
+  h2 {
+    @include cards.section-heading;
+  }
+  h3 {
+    font-size: 1rem;
+  }
+  p {
+    line-height: 1.6;
+  }
+  .panel {
+    @include cards.card;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  label {
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    margin: 0.75rem 0;
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 0.75rem;
+  }
+  input,
+  select,
+  button {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+    font: inherit;
+    color: var(--white);
+    background: var(--surface-base);
+    border: 1px solid var(--surface-border);
+    border-radius: 0.375rem;
+    padding: 0.6rem;
+  }
+  input:not([type='checkbox'], [type='radio']),
+  select {
+    width: 100%;
+  }
+  input:disabled {
+    opacity: 0.4;
+  }
+  input::placeholder {
+    color: var(--accent-subtle);
+    font-size: 0.75rem;
+  }
+  input:is([type='checkbox'], [type='radio']) {
+    color-scheme: dark;
+    padding: 0;
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    accent-color: var(--accent-gold);
+    margin: 0.1rem 0;
+  }
+  .check {
+    display: flex;
+    align-items: start;
+    gap: 0.6rem;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .hint {
+    color: var(--accent-subtle);
+    font-size: 0.8rem;
+  }
+  .notice {
+    border-left: 3px solid var(--accent-gold-muted);
+    padding-left: 1rem;
+    color: var(--accent-gold);
+  }
+  details {
+    border-top: 1px solid var(--surface-border);
+    margin-top: 1rem;
+    padding-top: 0.5rem;
+  }
+  summary {
+    cursor: pointer;
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+  }
+  .choices {
+    max-height: 16rem;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  button {
+    cursor: pointer;
+    min-height: 44px;
+  }
+  button:disabled {
+    cursor: wait;
+    opacity: 0.5;
+  }
+  .primary {
+    background: var(--accent-gold);
+    color: var(--black);
+    font-weight: 600;
+    border-color: var(--accent-gold);
+  }
+  a {
+    color: var(--accent-gold-muted);
+  }
+  :is(input, select, button, summary, a):focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 3px;
+  }
+  @media (max-width: 850px) {
+    .panel {
+      padding: 1rem;
+    }
+  }
+  hwh-element-tag {
+    --element-tag-padding: 0.1rem 0.3rem;
+    --element-tag-font-size: 0.65rem;
+  }
+
+  [aria-pressed='true'] {
+    border-color: var(--accent-gold-muted);
+    background: var(--surface-panel);
+  }
+  :is(h2, .panel, .state-editor) {
+    scroll-margin-top: calc(var(--layout-header-top) + var(--layout-header-height) + 1.5rem);
+  }
+  .step-view > .panel {
+    margin-bottom: 1.25rem;
+  }
+  .step-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  .step-actions .next {
+    margin-left: auto;
+  }
+  .step-intro {
+    color: var(--accent-subtle);
+    max-width: 48rem;
+  }
+  .state-editor {
+    @include accordion.accordion;
+
+    > .details-motion-body > :is(.accordion-content, .state-editor-content) {
+      padding: 0 1rem 1rem;
+    }
+  }
+  .advanced-label {
+    padding: 0.15rem 0.4rem;
+    border: 1px solid var(--surface-border);
+    border-radius: 0.3rem;
+    color: var(--accent-subtle);
+    font-size: 0.65rem;
+    font-weight: 400;
+  }
+  .step-actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .step-actions hwh-icon {
+    color: inherit;
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .back-arrow {
+    transform: rotate(180deg);
+  }
+}

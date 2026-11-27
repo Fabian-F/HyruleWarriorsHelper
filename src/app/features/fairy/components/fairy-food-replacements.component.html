@@ -1,0 +1,57 @@
+@if (candidates().length) {
+  <ul class="replacement-options" aria-label="Food replacements">
+    @for (candidate of candidates(); track candidate.option.quality) {
+      <li class="replacement-option" [attr.data-quality]="candidate.option.quality">
+        <strong class="replacement-amount"
+          >{{ candidate.option.quantity }}x {{ candidate.option.quality }}</strong
+        >
+        <p class="replacement-effect">
+          @if (showStep()) {
+            {{ candidate.stepLabel }}:
+          }
+          Replaces 1x Gold
+          @if (candidate.savesMissingGold) {
+            <small>1 less gold to obtain</small>
+          }
+        </p>
+        <p class="replacement-stock">
+          @if (candidate.additionalMissing === null) {
+            Stock unknown
+          } @else if (candidate.additionalMissing === 0) {
+            Covered by stock
+          } @else {
+            {{ candidate.additionalMissing }} extra to obtain
+          }
+        </p>
+        @if (!showStep() && candidate.option.levelAfter !== null) {
+          <p class="metadata">Level after replacement: {{ candidate.option.levelAfter }}</p>
+        }
+        @if (editStock()) {
+          <label>
+            In stock
+            <hwh-number-input
+              min="0"
+              [ariaLabel]="'Stock: ' + foodName(candidate.option.foodId)"
+              [ngModel]="candidate.available"
+              (ngModelChange)="
+                updateEnteredStock.emit({
+                  id: candidate.option.foodId,
+                  quantity: $event,
+                })
+              "
+            />
+          </label>
+        }
+        <button
+          type="button"
+          [attr.aria-label]="'Use ' + candidate.option.quality + ' replacement'"
+          (click)="applyFoodAlternative.emit(candidate.option)"
+        >
+          Use replacement
+        </button>
+      </li>
+    }
+  </ul>
+} @else {
+  <p>No bronze or silver replacement fits the remaining plan.</p>
+}

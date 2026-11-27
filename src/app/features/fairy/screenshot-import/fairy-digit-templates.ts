@@ -1,0 +1,67 @@
+// Binarized 12 × 18 glyphs
+export const fairyDigitTemplates = {
+  '0': [
+    'H4P8eecO4G4G4H4H4H4H4H4H4H4GcOeeP8H4',
+    'H4P8eecO4G4H4HwHwH4H4H4H4H4GcOeeP8H4',
+    'H4P8eecO4G4G4H4H4H4H4H4H4H4GcOeef8H4',
+  ],
+  '1': [
+    'H4/4/4/4H4H4H4H4H4H4H4H4H4H4H4H4///8',
+    'H4/4f4P4H4H4H4H4H4H4H4H4H4H4H4H4////',
+    'D8/8/8/8D8D8D8D8D8D8D8D8D8D8D8H+////',
+    'Hg/g/w/4H4H4H4H4H4H4H4H4H4H4H4H4///8',
+    'Dw/8/8/8D8D8D8D8D8D4DwD8DwD8D8H+////',
+    'Hg/w/4/4H4H4H4H4HgHgH4H4H4H4H4H4///8',
+    'Hg/w/4/4H4H4H4H4H4H4H4H4H4H4H4H4///8',
+    '/w/w/wDwDwDwDwDwDwDwDwDwDwDwDwPwf4//',
+    '/w/w/wPwPwPwPwPwPwPwPwPwPwPwPwPwf4//',
+    'Dw/w/wDwDwDwDwDwDwDwDwDwDwDwDw//////',
+  ],
+  '2': [
+    'P8f+8f8P8P8PcPAeA+A8B4DgPBcD/////+/+',
+    'Pwf+8f8P8P8PcPAeA+A8B4DgPBcD/////+/+',
+    'D8f+cPcP8P+PcPAfA+A8B4DwPBeD///////+',
+    'P8f+8f8P8P8PQPAeA+A8BwDgPBcD/+/+/+/+',
+    'D8f+cPcP8P+PcPAfA+A8B4DgPBeD///////+',
+    'D8f+cPcP8P+PcPAfA+A8A4DwPBeD///////+',
+    'P8f+8f8P8P8PcPAeA+A8B4DgPBcD/////+/e',
+    'P8Mcce8O8P4PQOAeA8A4BwDgGAOGcO/+/+/+',
+    'PwP8f+8O8O8OAOAeAeA8BwDgHAeDee/+/8/8',
+  ],
+  '3': [
+    'D8f+cPcP8PcPAeD8D8D+AHAD8D8D8H8Pf+P8',
+    'H4f8ceYO4OYOAcH4H4D8AOAG4H4G4O8ef8P4',
+    'P8f+8e8O8O8OAeD8D8D+AfAP8P8P4P4Pf+Pw',
+    'D8H8P+cPePMPAOAcD8AfAPAHcD8DcHf+P8D8',
+  ],
+  '4': [
+    'AIAcA8B8B8D8H8OcOcMcYc48////A8A8B+B+',
+    'AMAcA8B8B8D8H8OcOcMcYc48////A8A8B+B+',
+    'AIAcA8B8D8D8H8OcOcMcYc48///+A8A8B+B+',
+    'AIAYA4A4B4D4DYGYOYOYMYYc//f+AYAYA+A8',
+  ],
+  '5': [
+    'P+f+f+f8cAcAf8f+cPIPAHAD8D8H8P8Pf+P8',
+    'P+f+f+f8cAcAf8/+8f4PAPAP8P8P8P8f/+Pw',
+    'Puf+f+f8cAcAf8f+cPIPAHAD8D8H8P8Pf+P8',
+    'M+f+f+f8cAcAf8/+8f4PAPAP8P8P8O8e/+Pw',
+  ],
+  '6': [
+    'D8P+OeMOcOYE4w/8+e8O4G4H4HYGcOeeP8H4',
+    'D8P+OeMOcOYE44/8+e8O4G4H4HYGcOeeP8H4',
+    'D8P+OeMOcOYE7w/8+e8O4G4H4HYGcOeeP8H4',
+    'D8H+OPcPcH8C9w/++f8P8P8P8P8PcPePf+D8',
+    'D8H+OPcPcH8A9w/++f8P8P8P8P8PcPcPf+D8',
+  ],
+  '7': [
+    'fef/f/f/YPwOAcA8A4AwBwBgDgDgDgDgDgDA',
+    'P/f/f/f/4PwOAcA8A4AwBwBwDgDgDgDgDgDA',
+    'f/f+f+8O4cwcAYAwBwBgBgDgDgDgDgDgDgDA',
+  ],
+  '8': [
+    'H4f8ceYOYGcGeOP8P8P8Ye4OwH4H4G8Of+P4',
+    'H4P8ceYOYGcOeOP8P8P8Ye4PwH4H4G8Of+P4',
+    'H4P8ceYOYGcGeOP8P8P8Ye4OwHwH4G8Of+P4',
+  ],
+  '9': ['P8Mcce8O8O8O8P8PcPcff/HuAOAOeOeceYfw'],
+} as const;

@@ -25,6 +25,7 @@
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
+            "webWorkerTsConfig": "tsconfig.worker.json",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [

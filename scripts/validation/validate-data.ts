@@ -2,6 +2,7 @@ import { validateLegend } from './validate-legend';
 import { validateBattleAreas } from './validate-battle-areas';
 import { validateBattleAreaMaps } from './validate-battle-area-maps';
 import { validateProgress } from './validate-progress';
+import { validateFairy } from './validate-fairy';
 import { validateCharacters } from './validate-characters';
 import { validateMaterials } from './validate-materials';
 import { validateWeapons } from './validate-weapons';
@@ -29,6 +30,7 @@ async function main(): Promise<void> {
     ...validateWeapons(),
     ...validateLegend(),
     ...(await validateProgress()),
+    ...(await validateFairy()),
     ...(await validateCharacters()),
     ...validateMaterials(),
     ...(await validateMaps()),

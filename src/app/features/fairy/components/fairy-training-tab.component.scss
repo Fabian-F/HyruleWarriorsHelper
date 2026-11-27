@@ -1,0 +1,229 @@
+@use '../../../shared/styles/accordion' as accordion;
+
+:host {
+  display: block;
+}
+[hidden] {
+  display: none !important;
+}
+p,
+li {
+  line-height: 1.6;
+}
+.notice {
+  color: var(--accent-gold);
+  border-left: 3px solid currentColor;
+  padding-left: 1rem;
+}
+.metadata {
+  color: var(--accent-subtle);
+  font-size: 0.85rem;
+}
+summary {
+  cursor: pointer;
+  padding: 0.5rem 0;
+}
+.steps {
+  padding-left: 0;
+  list-style: none;
+}
+.steps > li {
+  padding: 0.35rem 0;
+}
+button {
+  display: block;
+  margin-bottom: 0.75rem;
+  padding: 0.6rem;
+  min-height: 44px;
+  font: inherit;
+  color: var(--white);
+  background: var(--surface-base);
+  border: 1px solid var(--surface-border);
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+.plan-tab-heading {
+  margin-block-start: 0;
+}
+.training-header {
+  padding-bottom: 1rem;
+
+  p {
+    margin: 0.25rem 0 0;
+  }
+}
+.training-step-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+
+  h3 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .metadata {
+    color: var(--white);
+    font-variant-numeric: tabular-nums;
+  }
+}
+.steps > .current-task {
+  --step-padding: clamp(0.8rem, 2.5vw, 1.25rem);
+  padding: 0;
+  border: 1px solid var(--accent-gold-muted);
+  border-radius: 0.75rem;
+  background: var(--surface-panel);
+}
+.current-task .training-step-heading {
+  padding: var(--step-padding) var(--step-padding) 0;
+}
+.training-cycles .steps {
+  margin: 0 0 0.9rem;
+}
+.training-overview {
+  margin: 0;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.75rem;
+  background: var(--surface-panel);
+
+  > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 0.65rem 0.85rem;
+    list-style: none;
+    font-weight: 600;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: '+';
+      color: var(--accent-gold);
+      font-size: 1.1rem;
+    }
+
+    &:hover {
+      color: var(--accent-gold);
+    }
+
+    &:focus-visible {
+      outline-offset: -3px;
+      border-radius: 0.65rem;
+    }
+  }
+
+  &[open] > summary {
+    border-bottom: 1px solid var(--surface-border);
+
+    &::after {
+      content: '-';
+    }
+  }
+
+  > .details-motion-body > .training-cycle {
+    padding-inline: 0.85rem;
+  }
+}
+.training-overview + .training-overview {
+  margin-block-start: 0.5rem;
+}
+.training-cycle {
+  padding-bottom: 1rem;
+
+  h4 {
+    margin: 0.5rem 0;
+  }
+}
+.overview-step {
+  --step-padding: clamp(0.7rem, 2vw, 1rem);
+  margin: 0.45rem 0 0;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.75rem;
+  background: var(--surface-panel);
+
+  > summary {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.35rem;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 0.65rem var(--step-padding);
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: '+';
+      margin-inline-start: auto;
+      color: var(--accent-gold);
+    }
+
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+
+  &[open] > summary::after {
+    content: '-';
+  }
+}
+.overview-outcome {
+  color: var(--accent-subtle);
+  font-size: 0.85rem;
+
+  &::before {
+    content: ' - ';
+  }
+}
+.overview-step[open] > summary .overview-outcome {
+  display: none;
+}
+.training-confirm-button {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+
+  hwh-icon {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    color: inherit;
+  }
+}
+summary:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+:is(h2, h3, details, summary, .next-training-heading) {
+  scroll-margin-top: calc(var(--layout-header-top) + var(--layout-header-height) + 1.5rem);
+}
+@media (pointer: coarse) {
+  .overview-step > summary {
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+}
+
+details {
+  @include accordion.motion;
+}

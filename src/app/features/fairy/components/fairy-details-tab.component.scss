@@ -1,0 +1,53 @@
+@use '../../../shared/styles/accordion' as accordion;
+
+:host {
+  display: block;
+}
+[hidden] {
+  display: none !important;
+}
+p,
+li {
+  line-height: 1.6;
+}
+.notice {
+  color: var(--accent-gold);
+  border-left: 3px solid currentColor;
+  padding-left: 1rem;
+}
+.metadata {
+  color: var(--accent-subtle);
+  font-size: 0.85rem;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+caption {
+  text-align: left;
+  color: var(--accent-subtle);
+  padding-bottom: 0.5rem;
+}
+th,
+td {
+  padding: 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--surface-border);
+}
+thead th {
+  color: var(--accent-gold);
+}
+.plan-tab-heading {
+  margin-block-start: 0;
+}
+details {
+  @include accordion.accordion;
+
+  > .details-motion-body > .accordion-content {
+    padding: 0 1rem 1rem;
+  }
+}
+details {
+  @include accordion.motion;
+}

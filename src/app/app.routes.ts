@@ -1,3 +1,4 @@
+import { fairyUnsavedChangesGuard } from './features/fairy/guards/fairy-unsaved-changes.guard';
 import { isLegendMissionId, resolveLegacyLegendMission } from '../domain/legend/legend-routing';
 import { inject } from '@angular/core';
 import { Router, Routes } from '@angular/router';
@@ -54,6 +55,13 @@ export const routes: Routes = [
       import('./features/legend/legend-page.component').then((m) => m.LegendPageComponent),
   },
 
+  {
+    path: 'my-fairy',
+    title: 'My Fairy',
+    canDeactivate: [fairyUnsavedChangesGuard],
+    loadComponent: () =>
+      import('./features/fairy/pages/fairy-page.component').then((m) => m.FairyPageComponent),
+  },
   { path: 'characters', redirectTo: 'characters/link', pathMatch: 'full' },
   {
     path: 'characters/:characterId',

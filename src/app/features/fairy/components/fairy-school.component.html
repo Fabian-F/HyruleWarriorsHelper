@@ -1,0 +1,139 @@
+@if (mode() === 'school') {
+  <p class="hint">
+    Select the skill shown in School, then enter the missing points. Preview the results before
+    applying them; your training goals stay unchanged.
+  </p>
+  <label class="reference-picker"
+    >Reference skill
+    <select [ngModel]="skillId()" (ngModelChange)="chooseSkill($event)">
+      <option value="">Choose a reference skill</option>
+      @for (skill of skills; track skill.id) {
+        <option [value]="skill.id">{{ skill.name }}</option>
+      }
+    </select>
+  </label>
+}
+<table
+  [class.preview-table]="mode() === 'school' && skill()"
+  [class.exact-table]="mode() === 'manual'"
+>
+  <caption class="sr-only">
+    Personality traits and current values
+  </caption>
+  <thead>
+    <tr>
+      <th scope="col">Active trait</th>
+      @if (mode() === 'school' && skill()) {
+        <th scope="col">Missing Points</th>
+        <th scope="col">Reference Skill Points</th>
+        <th scope="col">Result</th>
+        <th scope="col"><span class="sr-only">Apply to current value</span></th>
+      }
+      @if (mode() === 'manual') {
+        <th scope="col">Adjust value</th>
+      }
+      <th scope="col">Current value</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (trait of traits; track trait) {
+      <tr>
+        <th scope="row">
+          <label class="trait-choice">
+            <input
+              type="checkbox"
+              [ngModel]="!!current(trait)"
+              (ngModelChange)="activeChange.emit({ trait, active: $event })"
+              [disabled]="!current(trait) && activeTraits().length >= 5"
+            />
+            <span>{{ trait }}</span>
+          </label>
+        </th>
+        @if (mode() === 'school' && skill()) {
+          <td data-label="Missing Points">
+            @if (current(trait) && requirement(trait) !== null) {
+              <hwh-number-input
+                min="0"
+                [max]="requirement(trait)"
+                [ariaLabel]="'Missing points: ' + trait"
+                [ngModel]="remaining()[trait] ?? null"
+                (ngModelChange)="setRemaining(trait, $event)"
+                placeholder="Not entered"
+              />
+              @if (
+                remaining()[trait] !== undefined && remaining()[trait] !== null && !reading(trait)
+              ) {
+                <small class="invalid" role="alert"
+                  >Enter a whole number from 0 to {{ requirement(trait) }}.</small
+                >
+              }
+            } @else {
+              <span>-</span>
+            }
+          </td>
+          <td data-label="Reference Skill Points">
+            <span>{{ requirement(trait) ?? '-' }}</span>
+          </td>
+          <td data-label="Result" class="result">
+            @if (reading(trait); as result) {
+              <output>{{ result.kind === 'exact' ? result.value : '>= ' + result.minimum }}</output>
+            } @else {
+              <span>-</span>
+            }
+          </td>
+          <td class="transfer" aria-hidden="true">
+            @if (reading(trait)) {
+              <hwh-icon name="arrow" />
+            }
+          </td>
+        }
+        @if (mode() === 'manual') {
+          <td data-label="Adjust value">
+            <input
+              class="slider"
+              type="range"
+              min="0"
+              max="255"
+              step="1"
+              [disabled]="!current(trait)"
+              [class.unknown]="current(trait)?.value == null"
+              [value]="current(trait)?.value ?? 0"
+              [attr.aria-label]="'Adjust ' + trait"
+              [attr.aria-valuetext]="currentLabel(trait)"
+              (input)="setExact(trait, +$any($event.target).value)"
+            />
+          </td>
+        }
+        <td data-label="Current value">
+          @if (mode() === 'manual') {
+            <hwh-number-input
+              min="0"
+              max="255"
+              [ariaLabel]="'Current ' + trait"
+              [disabled]="!current(trait)"
+              [ngModel]="current(trait)?.value ?? null"
+              (ngModelChange)="setExact(trait, $event)"
+              placeholder="Unknown"
+            />
+            @if (current(trait)?.minimum !== undefined) {
+              <small>Currently {{ currentLabel(trait) }}; exact value unknown.</small>
+            }
+          } @else {
+            <strong>{{ currentLabel(trait) }}</strong>
+          }
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+@if (mode() === 'school' && skill()) {
+  <p class="hint">
+    0 missing points usually gives a lower bound (>=), not an exact value. Try a higher requirement
+    to find the exact value. Only active traits with valid entries are applied; empty or invalid
+    entries keep their current values.
+  </p>
+  <button type="button" class="apply" [disabled]="!preview().length" (click)="apply()">
+    Apply values
+  </button>
+}
+<p class="hint" role="status">{{ message() }}</p>

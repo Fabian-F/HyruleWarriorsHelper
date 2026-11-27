@@ -1,0 +1,367 @@
+@let page = model();
+<div id="step-resources" class="step-view" [hidden]="page.step() !== 'resources'">
+  <section class="panel" aria-labelledby="fairy-resources-heading">
+    <h2 id="fairy-resources-heading" tabindex="-1">3 - Resources &amp; Settings</h2>
+    <div class="resource-options">
+      <label class="planning-mode-label" for="fairy-planning-mode">Planning mode</label>
+      <select
+        id="fairy-planning-mode"
+        aria-describedby="fairy-planning-mode-hint"
+        [ngModel]="page.inventoryMode()"
+        (ngModelChange)="page.inventoryMode.set($event); page.changed()"
+      >
+        <option [ngValue]="false">Plan food to obtain</option>
+        <option [ngValue]="true">Use my inventory</option>
+      </select>
+      <p id="fairy-planning-mode-hint" class="hint">
+        <span [attr.aria-hidden]="page.inventoryMode() ? null : 'true'">
+          Planning may take longer while the planner looks for ways to use your inventory.
+        </span>
+        <span [attr.aria-hidden]="page.inventoryMode() ? 'true' : null">
+          Food need is calculated from the whole ordinary food catalog. The goal is fewer refreshes,
+          then fewer food pieces; this does not minimize farming time.
+        </span>
+      </p>
+      <label class="check crystal-option">
+        <input
+          type="checkbox"
+          [ngModel]="page.allowCrystals()"
+          (ngModelChange)="page.allowCrystals.set($event); page.changed()"
+        />
+        Include Gratitude Crystals as explicitly available resources
+      </label>
+      <p class="hint crystal-hint">
+        Crystals require other fairies and resources. Their production is not included.
+      </p>
+    </div>
+    @if (page.inventoryMode()) {
+      <label class="check farming-option">
+        <input
+          type="checkbox"
+          [ngModel]="page.allowFarming()"
+          (ngModelChange)="page.allowFarming.set($event); page.changed()"
+        />
+        Allow farming missing food
+      </label>
+      @if (page.allowFarming()) {
+        <p class="hint">The planner uses your stock where possible and shows which food to farm.</p>
+      }
+      <ng-container [ngTemplateOutlet]="foodPanel" />
+    }
+    @if (!page.inventoryMode() || page.allowFarming()) {
+      <details class="state-editor">
+        <summary>
+          <span class="accordion-heading"
+            >{{ page.inventoryMode() ? 'Exclude from farming' : 'Excluded foods' }} -
+            {{ page.foodExclusions().count }}</span
+          >
+        </summary>
+        <div class="details-motion-body">
+          <div class="accordion-content">
+            @if (page.inventoryMode() && page.allowCrystals()) {
+              <p class="hint">
+                Gratitude Crystals are excluded from farming by default. Clear their exclusions
+                to allow the plan to include crystals you still need to obtain.
+              </p>
+            }
+            @let exclusions = page.foodExclusions();
+            <label class="check">
+              <input
+                id="fairy-exclude-all-foods"
+                type="checkbox"
+                [ngModel]="exclusions.count === exclusions.ids.length"
+                [indeterminate]="exclusions.count > 0 && exclusions.count < exclusions.ids.length"
+                (ngModelChange)="page.toggleExcludedFoods(exclusions.ids, $event)"
+              />
+              Exclude all foods
+            </label>
+            <label
+              >Find food<input
+                type="search"
+                [ngModel]="page.foodQuery()"
+                (ngModelChange)="page.foodQuery.set($event)"
+            /></label>
+            <div class="food-families">
+              @for (family of page.foodFamilies(); track family.id) {
+                <ng-container
+                  [ngTemplateOutlet]="foodCard"
+                  [ngTemplateOutletContext]="{ $implicit: family, excluded: true }"
+                />
+              } @empty {
+                <p>No matching food.</p>
+              }
+            </div>
+          </div>
+        </div>
+      </details>
+    }
+    <details class="state-editor">
+      <summary><span class="accordion-heading">Refresh limit</span></summary>
+      <div class="details-motion-body">
+        <div class="accordion-content">
+          <label
+            >Maximum further refreshes (optional)
+            <hwh-number-input
+              class="refresh-limit-input"
+              min="0"
+              [ngModel]="page.personalRefreshes()"
+              (ngModelChange)="page.personalRefreshes.set($event); page.changed()"
+              [placeholder]="
+                page.planningMode() === 'custom'
+                  ? (page.maxRefreshes() ?? 1).toString()
+                  : 'Automatic'
+              "
+            />
+          </label>
+        </div>
+      </div>
+    </details>
+    <details class="state-editor">
+      <summary>
+        <span class="accordion-heading">Expert settings</span>
+        <span class="advanced-label">Advanced</span>
+      </summary>
+      <div class="details-motion-body">
+        <div class="accordion-content">
+          <label class="check"
+            ><input
+              type="checkbox"
+              [ngModel]="page.planningMode() === 'custom'"
+              (ngModelChange)="page.setManualPlanning($event)"
+            />Set Search Limits manually</label
+          >
+          @if (page.planningMode() === 'custom') {
+            <div class="fields">
+              <label
+                >Maximum actions
+                <hwh-number-input
+                  min="0"
+                  [ngModel]="page.maxActions()"
+                  (ngModelChange)="page.maxActions.set($event); page.changed()"
+                />
+              </label>
+              <label
+                >Search budget
+                <hwh-number-input
+                  min="0"
+                  [ngModel]="page.maxExpansions()"
+                  (ngModelChange)="page.maxExpansions.set($event); page.changed()"
+                />
+              </label>
+            </div>
+          }
+        </div>
+      </div>
+    </details>
+    @if (!page.inventoryMode() && page.planningMode() === 'custom') {
+      <ng-container [ngTemplateOutlet]="foodPanel" />
+    }
+  </section>
+  <div class="step-actions">
+    <button type="button" (click)="page.goToStep('goals', true)">
+      <hwh-icon class="back-arrow" name="arrow" />
+      Training goals
+    </button>
+    <button type="button" class="primary next" (click)="page.goToStep('plan', true)">
+      Next: Training plan
+      <hwh-icon name="arrow" />
+    </button>
+  </div>
+</div>
+<ng-template #foodPanel>
+  <section
+    class="food-panel"
+    [class.inventory-panel]="page.inventoryMode()"
+    aria-labelledby="fairy-food-heading"
+  >
+    <h2 id="fairy-food-heading">Food &amp; inventory</h2>
+    <p class="hint">Select available food and enter quantities when using inventory.</p>
+    <div class="fields" [class.inventory-toolbar]="page.inventoryMode()">
+      <label class="inventory-search"
+        >Filter food<input
+          type="search"
+          [ngModel]="page.foodQuery()"
+          (ngModelChange)="page.foodQuery.set($event)"
+          placeholder="Name or element"
+      /></label>
+      @if (page.inventoryMode()) {
+        <div class="inventory-filters">
+          <label class="check">
+            <input
+              type="checkbox"
+              [ngModel]="inStockOnly()"
+              (ngModelChange)="inStockOnly.set($event)"
+            />
+            In stock only
+          </label>
+          <label class="check">
+            <input
+              type="checkbox"
+              [ngModel]="unlockedOnly()"
+              (ngModelChange)="unlockedOnly.set($event)"
+            />
+            Unlocked only
+          </label>
+        </div>
+        <hwh-fairy-screenshot-dialog
+          [disabled]="page.planner.running()"
+          [currentQuantities]="page.quantities()"
+          [allowCrystals]="page.allowCrystals()"
+          (enableCrystals)="page.allowCrystals.set(true); page.changed()"
+          (imported)="page.applyScreenshotStock($event)"
+        />
+      }
+    </div>
+    @if (page.inventoryMode()) {
+      <div class="food-families inventory-families">
+        @for (family of inventoryFamilies(); track family.id) {
+          <ng-container
+            [ngTemplateOutlet]="foodCard"
+            [ngTemplateOutletContext]="{ $implicit: family, excluded: false }"
+          />
+        } @empty {
+          <p>No matching food.</p>
+        }
+      </div>
+    } @else {
+      <div class="food-families">
+        @for (family of page.foodFamilies(); track family.id) {
+          <fieldset class="food-family-options">
+            <legend>
+              <span class="food-family-heading"
+                >{{ family.name }} <hwh-element-tag [element]="family.foods[0].personalityElement"
+              /></span>
+            </legend>
+            <div class="food-quality-options">
+              @for (food of family.foods; track food.id) {
+                <label class="check"
+                  ><input
+                    type="checkbox"
+                    [attr.aria-label]="'Use ' + family.name + ' ' + food.quality"
+                    [ngModel]="page.allowedFoods().includes(food.id)"
+                    (ngModelChange)="page.toggleFood(food.id, $event)"
+                  />{{ food.quality }}</label
+                >
+              }
+            </div>
+          </fieldset>
+        } @empty {
+          <p>No matching food.</p>
+        }
+      </div>
+    }
+  </section>
+</ng-template>
+
+<ng-template #foodCard let-family let-excluded="excluded">
+  @let headingId = (excluded ? 'excluded-food-' : 'inventory-food-') + family.id;
+  <fieldset class="food-family-options inventory-card" [attr.aria-labelledby]="headingId">
+    <div class="inventory-card-header">
+      <img
+        class="inventory-food-icon"
+        [src]="
+          'assets/fairy-food/' +
+          (family.id === 'chu-jelly' ? 'chu-jelly-bronze' : family.id) +
+          '.png'
+        "
+        width="44"
+        height="44"
+        alt=""
+        loading="lazy"
+      />
+      <div class="inventory-card-name">
+        <h3 [id]="headingId">{{ family.name }}</h3>
+        <div class="inventory-card-meta">
+          <hwh-element-tag [element]="family.foods[0].personalityElement" />
+          @if (!excluded && family.stocked) {
+            <span>In stock</span>
+          }
+        </div>
+      </div>
+      @if (excluded) {
+        <label class="check inventory-unlock">
+          <input
+            type="checkbox"
+            [attr.aria-label]="'Exclude entire family: ' + family.name"
+            [ngModel]="family.excludedCount === family.foodIds.length"
+            [indeterminate]="
+              family.excludedCount > 0 && family.excludedCount < family.foodIds.length
+            "
+            (ngModelChange)="page.toggleExcludedFoods(family.foodIds, $event)"
+          />
+          Exclude all
+        </label>
+      } @else if (!family.crystal) {
+        <label class="check inventory-unlock">
+          <input
+            type="checkbox"
+            [attr.aria-label]="'Unlocked: ' + family.name"
+            [ngModel]="family.unlocked"
+            (ngModelChange)="page.toggleFoodFamily(family.id, $event)"
+          />
+          Unlocked
+        </label>
+      }
+    </div>
+    <div class="food-quality-options">
+      @for (food of family.foods; track food.id) {
+        @if (excluded) {
+          <label class="check">
+            <input
+              type="checkbox"
+              [attr.aria-label]="'Exclude ' + family.name + ' ' + food.quality"
+              [ngModel]="page.effectiveFoodExclusions().includes(food.id)"
+              (ngModelChange)="page.toggleExcluded(food.id, !$event)"
+            />
+            <ng-container
+              [ngTemplateOutlet]="foodQualityLabel"
+              [ngTemplateOutletContext]="{ $implicit: food }"
+            />
+          </label>
+        } @else {
+          <div>
+            @if (family.crystal) {
+              <label class="check inventory-quality" [attr.data-quality]="food.quality">
+                <input
+                  type="checkbox"
+                  [attr.aria-label]="'Use ' + family.name + ' ' + food.quality"
+                  [ngModel]="page.allowedFoods().includes(food.id)"
+                  (ngModelChange)="page.toggleFood(food.id, $event)"
+                />{{ food.quality }}
+              </label>
+            } @else {
+              <ng-container
+                [ngTemplateOutlet]="foodQualityLabel"
+                [ngTemplateOutletContext]="{ $implicit: food }"
+              />
+            }
+            <hwh-number-input
+              min="0"
+              [ariaLabel]="'Stock: ' + family.name + ' ' + food.quality"
+              [disabled]="
+                family.crystal ? !page.allowedFoods().includes(food.id) : !family.unlocked
+              "
+              [ngModel]="inventoryQuantity(food.id)"
+              (ngModelChange)="page.setInventoryQuantity(food.id, $event)"
+            />
+          </div>
+        }
+      }
+    </div>
+  </fieldset>
+</ng-template>
+
+<ng-template #foodQualityLabel let-food>
+  <span class="inventory-quality" [attr.data-quality]="food.quality">
+    @if (food.id.startsWith('chu-jelly-')) {
+      <img
+        [src]="'assets/fairy-food/' + food.id + '.png'"
+        width="20"
+        height="20"
+        alt=""
+        loading="lazy"
+      />
+    }
+    {{ food.quality }}
+  </span>
+</ng-template>

@@ -1,0 +1,126 @@
+@let page = model();
+<div id="step-plan" class="step-view" [hidden]="page.step() !== 'plan'">
+  <section
+    class="panel training-plan-panel"
+    [class.searching]="page.planner.running()"
+    aria-labelledby="fairy-training-plan-heading"
+  >
+    <h2 id="fairy-training-plan-heading" tabindex="-1">4 - Training Plan</h2>
+    <hwh-fairy-plan-search
+      [goalSummary]="page.goalSummary()"
+      [inventoryMode]="page.inventoryMode()"
+      [unlockedFoodFamilies]="page.unlockedFoodFamilies()"
+      [allowCrystals]="page.allowCrystals()"
+      [stale]="page.stale()"
+      [completed]="page.completed()"
+      [hasHistory]="page.history().length > 0"
+      [planSummaries]="page.planSummaries()"
+      [canSearchFoodRatio]="page.canSearchFoodRatio()"
+      [foodRatio]="page.foodRatio()"
+      [validFoodRatio]="page.foodRatioTarget() !== null"
+      [error]="page.error()"
+      (calculate)="page.calculate()"
+      (ratioChange)="page.setFoodRatio($event.quality, $event.amount)"
+      (generateFoodRatioPlan)="page.generateFoodRatioPlan()"
+    />
+    <div role="status">
+      @if (page.autoSaveFailure(); as message) {
+        <p class="notice">{{ message }}</p>
+      }
+    </div>
+    @if (page.planner.result(); as result) {
+      <hwh-fairy-result
+        [result]="result"
+        [goalLabel]="page.planContext()"
+        [busy]="page.planner.running()"
+        [ratioSearch]="page.planner.searchingFoodRatio()"
+        [stale]="page.stale()"
+        [completed]="page.completed()"
+        [completedHistory]="completedHistory"
+        [lastCompletionStart]="page.lastCompletionStart()"
+        (undoStep)="page.undoCompletion($event)"
+        [enteredStock]="page.quantities()"
+        (updateEnteredStock)="page.setEnteredStock($event.id, $event.quantity)"
+        [restored]="page.restoredPlan()"
+        [allowFoodAlternatives]="true"
+        [foodAlternatives]="page.foodAlternatives()"
+        [missingFoodAlternatives]="page.missingFoodAlternatives()"
+        (checkMissingFoodAlternatives)="page.checkMissingFoodAlternatives($event)"
+        (checkFoodAlternatives)="page.checkFoodAlternatives($event)"
+        (applyFoodAlternative)="page.applyFoodAlternative($event)"
+        (completeStep)="page.completeStep($event)"
+        (correctFeeding)="feedingCorrectionRequested.emit()"
+        (completeSection)="page.completeSection($event)"
+      />
+    }
+    @if (page.planner.result()?.status !== 'found') {
+      <ng-container [ngTemplateOutlet]="completedHistory" />
+    }
+  </section>
+  <div class="step-actions">
+    <button type="button" (click)="page.goToStep('resources', true)">
+      <hwh-icon class="back-arrow" name="arrow" />
+      Back to resources
+    </button>
+  </div>
+</div>
+<ng-template #completedHistory>
+  @if (page.historySteps(); as steps) {
+    @if (steps.length) {
+      <details
+        class="state-editor training-overview completed-history"
+        #history
+        (toggle)="history.open && renderCompletedHistory.set(true)"
+      >
+        <summary>Completed steps - {{ steps.length }}</summary>
+        <div class="details-motion-body">
+          @if (renderCompletedHistory()) {
+            <div class="accordion-content">
+              <ol>
+                @for (step of steps; track $index) {
+                  <li>
+                    @if (step.action.type === 'feed') {
+                      Feed {{ page.foodName(step.action.foodId) }} x 1
+                    } @else {
+                      Refresh
+                      @if (step.action.swap; as swap) {
+                        - {{ swap.remove }} -> {{ swap.add }}
+                      }
+                    }
+                    - Level {{ step.before.level }} -> {{ step.state.level }}
+                    @let undoStart = page.historyUndoStarts().get($index);
+                    @if (undoStart !== undefined) {
+                      <button
+                        type="button"
+                        class="undo-step"
+                        aria-label="Undo this confirmation and later progress"
+                        [disabled]="page.stale() || page.planner.running()"
+                        (click)="page.undoCompletion(undoStart)"
+                      >
+                        <hwh-icon name="undo" aria-hidden="true" />
+                      </button>
+                    }
+                    <details class="state-editor">
+                      <summary><span class="accordion-heading">Recorded prediction</span></summary>
+                      <div class="accordion-content">
+                        <p>
+                          @for (trait of step.state.activeTraits; track trait.trait) {
+                            {{ trait.trait }} {{ trait.value ?? '?' }} -
+                          }
+                        </p>
+                        <p>
+                          Magic: {{ step.state.magic.effects[0] ?? 'not learned' }} /
+                          {{ step.state.magic.effects[1] ?? 'not learned' }}
+                        </p>
+                      </div>
+                    </details>
+                  </li>
+                }
+              </ol>
+            </div>
+          }
+        </div>
+      </details>
+    }
+  }
+</ng-template>

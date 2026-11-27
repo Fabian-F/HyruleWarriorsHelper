@@ -21,6 +21,18 @@
           stroke-width="2" />
   </symbol>
 
+  <symbol id="undo" viewBox="0 0 24 24">
+    <path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"
+          fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" />
+  </symbol>
+
+  <symbol id="trash" viewBox="0 0 24 24">
+    <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7M14 10v7"
+          fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" />
+  </symbol>
+
   <symbol id="close" viewBox="0 0 24 24">
     <path
       fill="none"

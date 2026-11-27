@@ -1,0 +1,222 @@
+@let page = model();
+<div id="step-fairy" class="step-view" [hidden]="page.step() !== 'fairy'">
+  <section class="panel" aria-labelledby="fairy-start-heading">
+    <h2 id="fairy-start-heading" tabindex="-1">1 - Fairy state</h2>
+    <p class="step-intro">
+      Select a preset or enter the current fairy state. Leave unknown values blank.
+    </p>
+    <hwh-fairy-picker
+      [selected]="page.selectedPreset()"
+      (selectedFairy)="page.loadPreset($event)"
+    />
+    @if (page.selectedPreset() === 'blank') {
+      <p class="hint">
+        Blank fairy - editable starting values, not a found fairy. Adjust these values to match your
+        game or choose a preset. Magic points remain unknown.
+      </p>
+    }
+    <div class="fairy-summary">
+      @if (page.state().baseElement; as element) {
+        <hwh-element-tag [element]="element" />
+      }
+      <span>Level {{ page.state().level ?? '?' }}</span>
+      <span>{{ page.state().refreshCount ?? '?' }} refreshes</span>
+      <span>{{ page.state().knownSkills?.length ?? '?' }} permanently learned</span>
+    </div>
+    <hwh-fairy-trait-chart
+      [traits]="page.state().activeTraits"
+      [order]="page.traitOrder()"
+      (orderChange)="page.setTraitOrder($event)"
+    />
+    <details class="state-editor">
+      <summary>Edit current values</summary>
+      <div class="details-motion-body">
+        <div class="state-editor-content">
+          @if (page.preset(); as source) {
+            <p class="hint">
+              Fresh-fairy values from the community spreadsheet. {{ source.keep }} - app tile
+              {{ page.notation.format(source.tileId) }} (source {{ source.sourceCoordinates }}). All
+              values are editable.
+            </p>
+          }
+          <p class="hint">
+            Leave unknown numbers blank. Stored bases and current values are different.
+          </p>
+          <div class="fields">
+            <label
+              >Base element<select
+                [ngModel]="page.state().baseElement"
+                (ngModelChange)="page.setState('baseElement', $event)"
+              >
+                <option [ngValue]="null">Unknown</option>
+                @for (element of page.elements; track element) {
+                  <option [ngValue]="element">{{ element }}</option>
+                }
+              </select></label
+            >
+            <label
+              >Current level
+              <hwh-number-input
+                min="1"
+                max="99"
+                [ngModel]="page.state().level"
+                (ngModelChange)="page.setLevel($event)"
+                placeholder="Unknown"
+              />
+            </label>
+            <label
+              >Refreshes so far
+              <hwh-number-input
+                min="0"
+                max="65535"
+                [ngModel]="page.state().refreshCount"
+                (ngModelChange)="page.setState('refreshCount', $event)"
+                placeholder="Unknown"
+              />
+            </label>
+          </div>
+          <h3>Personality - {{ page.state().activeTraits.length }} / 5 active</h3>
+          <div class="actions" aria-label="Trait value input">
+            <button
+              type="button"
+              [attr.aria-pressed]="page.traitEntry() === 'school'"
+              (click)="page.traitEntry.set('school')"
+            >
+              From School display
+            </button>
+            <button
+              type="button"
+              [attr.aria-pressed]="page.traitEntry() === 'manual'"
+              (click)="page.traitEntry.set('manual')"
+            >
+              Enter exact values
+            </button>
+          </div>
+          <hwh-fairy-school
+            [activeTraits]="page.state().activeTraits"
+            [context]="page.selectedPreset() + page.schoolContext()"
+            [mode]="page.traitEntry()"
+            (activeChange)="page.toggleTrait($event.trait, $event.active)"
+            (valuesRead)="page.applyTraitReadings($event)"
+          />
+          <section class="magic-details" aria-labelledby="fairy-magic-details">
+            <h3 id="fairy-magic-details">Magic details</h3>
+            @if (page.state().magic.progress.kind === 'developing') {
+              <p class="hint">
+                The game displays rounded percentages, which differ from the exact element points
+                expected here. If you don't know the exact points, you can refresh your fairy at
+                level 99. After refreshing and before feeding her again, enter 0 for all five
+                elements.
+              </p>
+              <div class="fields">
+                @for (element of page.elements; track element) {
+                  <label>
+                    <hwh-element-tag [element]="element" />
+                    <hwh-number-input
+                      min="0"
+                      [ariaLabel]="element + ' points'"
+                      [ngModel]="page.points()[element]"
+                      (ngModelChange)="page.setPoint(element, $event)"
+                      placeholder="Unknown"
+                    />
+                  </label>
+                }
+              </div>
+            }
+            @if ((page.state().level ?? 0) >= 25) {
+              <label
+                >Effect learned at level 25
+                <select
+                  [ngModel]="page.state().magic.effects[0]"
+                  (ngModelChange)="page.setEffect(0, $event)"
+                >
+                  <option [ngValue]="null">Unknown</option>
+                  @for (effect of page.magicEffects; track effect) {
+                    <option [ngValue]="effect">{{ effect }}</option>
+                  }
+                </select></label
+              >
+            }
+            @if ((page.state().level ?? 0) >= 50) {
+              <label
+                >Effect learned at level 50
+                <select
+                  [ngModel]="page.state().magic.effects[1]"
+                  (ngModelChange)="page.setEffect(1, $event)"
+                >
+                  <option [ngValue]="null">Unknown</option>
+                  @for (effect of page.magicEffects; track effect) {
+                    <option [ngValue]="effect">{{ effect }}</option>
+                  }
+                </select></label
+              >
+            }
+          </section>
+          <details class="state-editor advanced-editor">
+            <summary>
+              <span>Stored refresh bases</span><span class="advanced-label">Advanced</span>
+            </summary>
+            <div class="details-motion-body">
+              <div class="state-editor-content">
+                <p class="hint">
+                  These are the starting values saved at the last refresh, not current values. Leave
+                  unknown bases blank. They are needed when a plan includes a refresh.
+                </p>
+                <div class="fields">
+                  @for (trait of page.traits; track trait) {
+                    <label
+                      >{{ trait }}
+                      <hwh-number-input
+                        min="0"
+                        max="255"
+                        [ariaLabel]="'Stored base ' + trait"
+                        [ngModel]="page.state().baseValues[trait]"
+                        (ngModelChange)="page.setBase(trait, $event)"
+                        placeholder="Unknown"
+                      />
+                    </label>
+                  }
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </details>
+    <details class="state-editor learned-skills">
+      <summary>Already learned skills</summary>
+      <div class="details-motion-body">
+        <div class="state-editor-content">
+          <label class="check"
+            ><input
+              type="checkbox"
+              [ngModel]="page.state().knownSkills !== null"
+              (ngModelChange)="page.setState('knownSkills', $event ? [] : null)"
+            />Skill history is known</label
+          >
+          <p class="hint">
+            Select every permanently learned skill, including skills you no longer have equipped.
+          </p>
+          <div class="choices">
+            @for (skill of page.skills; track skill.id) {
+              <label class="check"
+                ><input
+                  type="checkbox"
+                  [disabled]="page.state().knownSkills === null"
+                  [ngModel]="page.state().knownSkills?.includes(skill.id) ?? false"
+                  (ngModelChange)="page.toggleKnown(skill.id, $event)"
+                />{{ skill.name }}</label
+              >
+            }
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+  <div class="step-actions">
+    <button type="button" class="primary next" (click)="page.goToStep('goals', true)">
+      Next: Training goals
+      <hwh-icon name="arrow" />
+    </button>
+  </div>
+</div>

@@ -1,6 +1,5 @@
 <main class="home-page">
   <header class="page-heading">
-    <!-- Hyrule Field artwork: https://www.gamecity.ne.jp/zelda/stage/01_01.jpg -->
     <img
       class="hero-background"
       src="assets/home/hyrule-field.jpg"
@@ -126,11 +125,16 @@
         </div>
       </div>
     </a>
-    <section class="feature feature-fairy feature-coming-soon" aria-labelledby="fairy-heading">
+    <a
+      class="feature feature-fairy"
+      routerLink="/my-fairy"
+      [queryParams]="notation.linkParams()"
+      aria-labelledby="fairy-heading"
+    >
       <div class="feature-content">
         <h2 id="fairy-heading">My Fairy</h2>
-        <p>Plan your fairy companions, skills and equipment.</p>
-        <span class="feature-link">Coming Soon</span>
+        <p>Plan feeding and refreshes to reach your fairy’s level, skill and magic goals.</p>
+        <span class="feature-link">Plan fairy training <hwh-icon name="arrow" /></span>
       </div>
       <div class="feature-art fairy-art" aria-hidden="true">
         <img
@@ -142,7 +146,7 @@
           decoding="async"
         />
       </div>
-    </section>
+    </a>
 
     <a
       class="feature feature-progress"

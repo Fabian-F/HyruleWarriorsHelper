@@ -1,0 +1,36 @@
+@use 'fairy-wizard-step' as wizard;
+
+@include wizard.styles;
+
+@property --fairy-search-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.training-plan-panel.searching {
+  border-color: var(--accent-gold-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .training-plan-panel.searching {
+    border-color: transparent;
+    background:
+      linear-gradient(var(--surface-base), var(--surface-base)) padding-box,
+      conic-gradient(
+          from var(--fairy-search-angle, 0deg),
+          var(--accent-gold-muted),
+          var(--surface-border) 24% 70%,
+          var(--accent-gold) 94%,
+          var(--accent-gold-muted)
+        )
+        border-box;
+    animation: fairy-search-border 4s linear infinite;
+  }
+}
+
+@keyframes fairy-search-border {
+  to {
+    --fairy-search-angle: 360deg;
+  }
+}

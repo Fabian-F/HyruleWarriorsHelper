@@ -1,0 +1,179 @@
+@use '../delete-button' as fairy;
+@use '../../../shared/styles/accordion' as accordion;
+@use '../../../shared/styles/cards' as cards;
+
+h2 {
+  @include cards.section-heading;
+}
+h3 {
+  font-size: 1rem;
+}
+p {
+  line-height: 1.6;
+}
+label {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  margin: 0.75rem 0;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 0.75rem;
+}
+input,
+select,
+button {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  font: inherit;
+  color: var(--white);
+  background: var(--surface-base);
+  border: 1px solid var(--surface-border);
+  border-radius: 0.375rem;
+  padding: 0.6rem;
+}
+input:not([type='checkbox'], [type='radio']),
+select {
+  width: 100%;
+}
+input:disabled {
+  opacity: 0.4;
+}
+input::placeholder {
+  color: var(--accent-subtle);
+  font-size: 0.75rem;
+}
+input:is([type='checkbox'], [type='radio']) {
+  color-scheme: dark;
+  padding: 0;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  accent-color: var(--accent-gold);
+  margin: 0.1rem 0;
+}
+.check {
+  display: flex;
+  align-items: start;
+  gap: 0.6rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.hint {
+  color: var(--accent-subtle);
+  font-size: 0.8rem;
+}
+.notice {
+  border-left: 3px solid var(--accent-gold-muted);
+  padding-left: 1rem;
+  color: var(--accent-gold);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+button {
+  cursor: pointer;
+  min-height: 44px;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.5;
+}
+.primary {
+  background: var(--accent-gold);
+  color: var(--black);
+  font-weight: 600;
+  border-color: var(--accent-gold);
+}
+:is(input, select, button, summary, a):focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+.state-editor {
+  @include accordion.accordion;
+}
+
+.save-dialog {
+  --save-dialog-padding: 1.25rem;
+  color-scheme: dark;
+  color: var(--white);
+  background: var(--surface-base);
+  border: 1px solid var(--surface-border);
+  border-radius: 0.9rem;
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  box-sizing: border-box;
+  padding: var(--save-dialog-padding);
+  overflow: auto;
+}
+.save-dialog::backdrop {
+  background: #000b;
+}
+.save-changes > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--surface-border);
+}
+.save-changes dd {
+  margin: 0;
+  color: var(--accent-subtle);
+}
+.save-changes .has-changes {
+  color: var(--accent-gold);
+}
+.save-dialog .actions {
+  justify-content: flex-end;
+}
+.save-dialog > .save-transfer-accordion {
+  @include accordion.motion;
+
+  margin-inline: calc(-1 * var(--save-dialog-padding));
+  border-inline: 0;
+  border-radius: 0;
+
+  > summary {
+    padding-inline: var(--save-dialog-padding);
+  }
+
+  > .details-motion-body > .accordion-content {
+    padding: 0 var(--save-dialog-padding) 1rem;
+  }
+}
+.save-transfers {
+  display: grid;
+  gap: 0.75rem;
+  padding-block-start: 0.75rem;
+
+  h3 {
+    margin: 0 0 0.5rem;
+  }
+
+  section + section {
+    border-block-start: 1px solid var(--surface-border);
+    padding-block-start: 0.75rem;
+  }
+
+  .actions {
+    justify-content: flex-start;
+    align-items: center;
+  }
+}
+.import-notice {
+  margin-block-start: 1rem;
+
+  p {
+    margin: 0 0 0.75rem;
+  }
+}
+
+.delete-draft {
+  @include fairy.delete-button;
+  margin-inline-end: auto;
+}

@@ -1,0 +1,230 @@
+@use '../../../shared/styles/file-picker' as files;
+@use '../delete-button' as fairy;
+
+:host {
+  display: block;
+}
+
+dialog {
+  box-sizing: border-box;
+  width: min(42rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: clamp(1rem, 4vw, 1.5rem);
+  color: var(--white);
+  background: var(--surface-base);
+  border: 1px solid var(--surface-border);
+  border-radius: 0.5rem;
+}
+
+.review-dialog {
+  width: min(74rem, calc(100% - 2rem));
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 68%);
+}
+
+h2 {
+  margin-block: 0 0.75rem;
+}
+
+button,
+input,
+select {
+  box-sizing: border-box;
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+  color: inherit;
+  background: var(--surface-base);
+  border: 1px solid var(--surface-border);
+  border-radius: 0.375rem;
+  padding: 0.55rem 0.75rem;
+}
+
+button {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button.primary {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+button:not(:disabled):hover {
+  border-color: var(--accent-gold);
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.upload-intro {
+  display: grid;
+  gap: 0.4rem;
+
+  p {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .upload-note {
+    color: var(--accent-subtle);
+    font-size: 0.875rem;
+  }
+}
+
+.screenshot-picker {
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  margin-block: 1.25rem;
+}
+
+input[type='file'] {
+  @include files.file-picker;
+}
+
+.files {
+  list-style: none;
+  margin: 1.25rem 0;
+  padding: 0;
+  max-height: 10rem;
+  overflow: auto;
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: 0.375rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+
+  li + li {
+    border-top: 1px solid var(--surface-border);
+  }
+
+  hwh-icon {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    color: var(--accent-gold);
+  }
+}
+
+fieldset,
+.crystal-notice,
+.failed-image {
+  margin: 0 0 0.75rem;
+  min-width: 0;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.375rem;
+  padding: 0.65rem;
+  overflow-wrap: anywhere;
+}
+
+.crystal-notice > p {
+  margin-block-start: 0;
+}
+
+legend {
+  font-size: 0.875rem;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 0.85rem;
+}
+
+.review-grid fieldset {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface-panel);
+  border-radius: 0.5rem;
+}
+
+.review-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.65rem;
+}
+
+.review-food {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.review-food label {
+  flex: 1;
+}
+
+.review-food img {
+  flex: none;
+  object-fit: contain;
+}
+
+.review-row select {
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.actions {
+  margin-top: 0.75rem;
+}
+.matching-previews {
+  margin-top: 0.5rem;
+
+  img {
+    object-fit: contain;
+    margin: 0.35rem 0.35rem 0 0;
+  }
+}
+
+.entry-actions {
+  justify-content: flex-end;
+}
+
+button.skip-entry {
+  @include fairy.delete-button;
+  justify-content: center;
+  min-width: 44px;
+  padding: 0.6rem;
+}
+
+progress {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-inline: 0;
+  accent-color: var(--accent-gold);
+}
+.import-status {
+  margin: 0.5rem 0 0;
+}
+
+.failed-preview {
+  display: block;
+  max-width: 100%;
+  margin-block: 0.5rem;
+}
+.current-stock {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+}

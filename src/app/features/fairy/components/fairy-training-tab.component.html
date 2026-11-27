@@ -1,0 +1,171 @@
+@let model = training();
+@let value = result();
+<div
+  id="plan-panel-training"
+  role="tabpanel"
+  aria-labelledby="plan-tab-training"
+  [hidden]="!active()"
+>
+  <header class="training-header">
+    <h3 id="fairy-result-heading" class="plan-tab-heading" tabindex="-1">Training plan</h3>
+    <p>{{ model.goalLabel() }}</p>
+    @if (model.currentSection(); as section) {
+      <p class="metadata">
+        Cycle {{ section.cycleNumber }} of {{ model.cycles().length }} -
+        {{ model.completedSections() }} of {{ model.sections().length }} steps complete
+      </p>
+    }
+  </header>
+  @if (model.busy()) {
+    <p class="notice">
+      @if (model.ratioSearch()) {
+        The simulator is testing the requested food ratio.
+      } @else {
+        The search is still running. Choose "Use this plan now" to start training.
+      }
+    </p>
+  }
+  <div class="training-cycles">
+    @if (model.currentSection(); as section) {
+      <ol class="steps">
+        <li class="current-task">
+          <div class="training-step-heading">
+            <h3 class="next-training-heading" tabindex="-1">
+              {{ section.label }}
+            </h3>
+            <span class="metadata">
+              <ng-container
+                [ngTemplateOutlet]="trainingStepDescription"
+                [ngTemplateOutletContext]="{ $implicit: section }"
+              />
+            </span>
+          </div>
+          <hwh-fairy-training-step
+            [trainingSection]="section"
+            [steps]="value.replay.steps"
+            [current]="true"
+            [completed]="model.completed()"
+            [busy]="model.busy()"
+            [stale]="model.stale()"
+            [lastCompletionStart]="model.lastCompletionStart()"
+            [allowFoodAlternatives]="model.allowFoodAlternatives()"
+            [foodAlternativePreview]="alternativesPreview()"
+            (completeSection)="model.markSection($event)"
+            (completeStep)="model.markIndividualAction($event)"
+            (undoStep)="model.undoTrainingStep($event)"
+            (correctFeeding)="model.correctFeeding.emit()"
+            (checkFoodAlternatives)="model.checkFoodAlternatives.emit($event)"
+          />
+        </li>
+      </ol>
+    } @else {
+      <p class="next-training-heading" tabindex="-1" role="status">
+        @if (value.replay.steps.length) {
+          Selected goals reached. Save to keep your training history.
+        } @else {
+          The current fairy state meets the selected goals.
+        }
+      </p>
+      @if (model.lastCompletionStart() !== null) {
+        <ng-container
+          [ngTemplateOutlet]="undoButton"
+          [ngTemplateOutletContext]="{
+            start: model.lastCompletionStart(),
+            label: 'Undo last Step',
+          }"
+        />
+      }
+    }
+    @if (model.upcomingCycles().length) {
+      <details
+        class="training-overview"
+        #upcoming
+        (toggle)="upcoming.open && renderUpcomingOverview.set(true)"
+      >
+        <summary>Upcoming steps</summary>
+        <div class="details-motion-body">
+          @if (renderUpcomingOverview()) {
+            <ng-container
+              [ngTemplateOutlet]="trainingOverview"
+              [ngTemplateOutletContext]="{
+                $implicit: model.upcomingCycles(),
+                steps: value.replay.steps,
+              }"
+            />
+          }
+        </div>
+      </details>
+    }
+    <ng-container [ngTemplateOutlet]="completedHistory()" />
+  </div>
+</div>
+
+<ng-template #trainingOverview let-cycles let-steps="steps">
+  @for (cycle of cycles; track cycle.number) {
+    <div class="training-cycle">
+      <h4>Cycle {{ cycle.number }}</h4>
+      @for (section of cycle.sections; track section.start) {
+        <details
+          #overviewStep
+          class="overview-step upcoming-step"
+          [open]="openUpcomingStep() === section.start"
+          (toggle)="setUpcomingStep(section.start, overviewStep.open)"
+        >
+          <summary>
+            <strong>{{ section.label }}</strong>
+            <span class="metadata">
+              <ng-container
+                [ngTemplateOutlet]="trainingStepDescription"
+                [ngTemplateOutletContext]="{ $implicit: section }"
+              />
+            </span>
+            @if (section.milestones.length) {
+              <span class="overview-outcome">{{ section.milestones.join(' - ') }}</span>
+            }
+          </summary>
+          <div class="details-motion-body">
+            @if (renderedUpcomingSteps().has(section.start)) {
+              <hwh-fairy-training-step
+                [trainingSection]="section"
+                [steps]="steps"
+                [current]="false"
+                [completed]="model.completed()"
+                [busy]="model.busy()"
+                [stale]="model.stale()"
+                [lastCompletionStart]="model.lastCompletionStart()"
+                [allowFoodAlternatives]="model.allowFoodAlternatives()"
+                [foodAlternativePreview]="alternativesPreview()"
+                (completeSection)="model.markSection($event)"
+                (completeStep)="model.markIndividualAction($event)"
+                (undoStep)="model.undoTrainingStep($event)"
+                (correctFeeding)="model.correctFeeding.emit()"
+                (checkFoodAlternatives)="model.checkFoodAlternatives.emit($event)"
+              />
+            }
+          </div>
+        </details>
+      }
+    </div>
+  }
+</ng-template>
+
+<ng-template #trainingStepDescription let-section>
+  @if (section.last.action.type === 'refresh') {
+    Refresh at level 99
+  } @else {
+    Level {{ section.before.level }} to {{ section.last.state.level }}
+  }
+</ng-template>
+
+<ng-template #undoButton let-start="start" let-label="label">
+  <button
+    type="button"
+    class="undo-step training-confirm-button"
+    [disabled]="model.stale() || model.busy()"
+    [title]="label"
+    [attr.aria-label]="label"
+    (click)="model.undoTrainingStep(start)"
+  >
+    <hwh-icon name="undo" aria-hidden="true" />
+  </button>
+</ng-template>

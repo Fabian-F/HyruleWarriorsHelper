@@ -1,0 +1,294 @@
+<section class="calculate" aria-label="Plan calculation">
+  <div class="calculate-header">
+    <div class="action-context">
+      <strong>{{ goalSummary() }}</strong
+      ><span
+        >{{ inventoryMode() ? 'Use my inventory' : 'Plan food to obtain' }} -
+        {{ allowCrystals() ? 'Crystals allowed' : 'No crystals' }}</span
+      >
+    </div>
+    <div class="actions">
+      @let createPlanHint =
+        planner.running()
+          ? 'A plan calculation is already running.'
+          : planner.result()?.status === 'found' && !stale()
+            ? 'The current plan already matches your settings.'
+            : null;
+      <span
+        class="create-plan-control"
+        [attr.tabindex]="createPlanHint ? 0 : null"
+        [attr.aria-describedby]="createPlanHint ? 'create-plan-hint' : null"
+      >
+        <button
+          type="button"
+          class="primary"
+          (click)="calculate.emit()"
+          [disabled]="createPlanHint !== null"
+        >
+          {{ hasHistory() ? 'Create remaining plan' : 'Create plan' }}
+        </button>
+        @if (createPlanHint) {
+          <span id="create-plan-hint" class="create-plan-hint" role="tooltip">
+            {{ createPlanHint }}
+          </span>
+        }
+      </span>
+      @if (planner.searchingFoodRatio()) {
+        <button type="button" (click)="planner.cancelFoodRatioSearch()">Cancel ratio search</button>
+      } @else if (planner.running() && planner.result()?.status === 'found') {
+        <button type="button" (click)="planner.acceptResult()">Use this plan now</button>
+      } @else if (planner.running()) {
+        <button type="button" (click)="planner.cancel()">Cancel calculation</button>
+      }
+    </div>
+  </div>
+  @let inventory = inventoryPlan();
+  @if (inventory) {
+    <p class="inventory-plan-summary">
+      <strong>{{ inventory.fromStock }}</strong> from inventory -
+      <strong>{{ inventory.toFarm }}</strong> to farm -
+      @if (inventory.farmFamilies) {
+        <strong>{{ inventory.farmFamilies }}</strong> food
+        {{ inventory.farmFamilies === 1 ? 'family' : 'families' }} to farm -
+      }
+      <strong>{{ inventory.refreshes }}</strong>
+      {{ inventory.refreshes === 1 ? 'refresh' : 'refreshes' }}
+      @if (completed()) {
+        remaining
+      }
+    </p>
+  }
+  @if (!inventoryMode()) {
+    <p class="hint">
+      No food inventory specified. The planner assumes unlimited food availability and may heavily
+      favor Gold-tier food. Adjust the Food Ratio setting for more variety.
+    </p>
+  }
+  <div role="status">
+    @if (planner.running()) {
+      <div class="plan-search-status">
+        @if (planner.searchingFoodRatio()) {
+          <strong>Searching for a food-ratio plan</strong>
+          <p>The simulator is testing different food qualities against your training goals.</p>
+        } @else if (planner.result()?.status === 'found') {
+          <strong>Still searching for another plan</strong>
+          <p>
+            {{
+              planner.seekingLessFood()
+                ? 'The simulator is looking for a route that uses less food.'
+                : 'A valid plan is ready while the simulator looks for a cheaper route.'
+            }}
+          </p>
+        } @else {
+          <strong>Searching for a training plan</strong>
+          <p>The simulator is checking feeding and refresh combinations.</p>
+        }
+      </div>
+    }
+  </div>
+  @let plans = planSummaries();
+  @if (!stale() && plans.length > 1) {
+    <fieldset class="plan-choices">
+      <legend>Choose a training plan</legend>
+      @for (choice of plans; track choice.plan; let index = $index) {
+        <label class="check">
+          <input
+            type="radio"
+            name="fairy-training-plan"
+            [checked]="planner.result() === choice.plan"
+            (change)="planner.selectPlan(choice.plan)"
+          />
+          <span>
+            @if (choice.ratio) {
+              Food-ratio plan -
+            } @else {
+              Plan {{ index + 1 }} -
+            }
+            @if (inventory?.choices.get(choice.plan); as costs) {
+              {{ costs.refreshes }} {{ costs.refreshes === 1 ? 'refresh' : 'refreshes' }} -
+              {{ costs.fromStock }} from inventory - {{ costs.toFarm }} to farm
+              @if (costs.farmFamilies) {
+                - {{ costs.farmFamilies }} food
+                {{ costs.farmFamilies === 1 ? 'family' : 'families' }} to farm
+              }
+              @if (unlockedFoodFamilies().length && costs.farmFamilies) {
+                <small class="plan-quality-counts">
+                  {{ costs.unconfirmedFamilies }} without confirmed unlock
+                </small>
+              }
+              @if (costs.difference) {
+                <small class="plan-quality-counts">{{ costs.difference }} vs. current plan</small>
+              }
+            } @else {
+              {{ choice.plan.replay.cost.additionalRefreshes }} refreshes -
+              {{ choice.foodPieces }} food pieces
+            }
+            <small class="plan-quality-counts">
+              Bronze {{ choice.totals.bronze }} - Silver {{ choice.totals.silver }} - Gold
+              {{ choice.totals.gold }} - Crystals {{ choice.totals.crystals }}
+            </small>
+            @if (choice.ratio; as ratio) {
+              <small class="plan-quality-counts">
+                Target Bronze / Silver / Gold {{ ratio.bronze }} / {{ ratio.silver }} /
+                {{ ratio.gold }} |
+                @if (choice.extraPieces > 0) {
+                  +{{ choice.extraPieces }} food vs. starting plan
+                } @else if (choice.extraPieces < 0) {
+                  {{ choice.extraPieces }} food vs. starting plan
+                } @else {
+                  Same number of pieces as the starting plan
+                }
+              </small>
+            }
+          </span>
+        </label>
+      }
+    </fieldset>
+  }
+  @if (canSearchFoodRatio() && (!planner.running() || planner.searchingFoodRatio())) {
+    <details class="state-editor food-ratio-editor">
+      <summary><span class="accordion-heading">Re-Generate with food ratio</span></summary>
+      <div class="accordion-content">
+        <p class="hint">
+          Start from the selected plan and enter relative amounts for your preferred mix, for
+          example 6 bronze, 4 silver and 2 gold. Blank counts as zero. Gratitude Crystals are
+          outside the ratio.
+          @if (inventoryMode()) {
+            The ratio applies only to food you still need to farm. Feedings covered by your
+            inventory stay fixed.
+          }
+        </p>
+        <div class="fields">
+          @for (quality of foodRatioQualities; track quality) {
+            <label>
+              <span class="food-ratio-quality">{{ quality }}</span>
+              <hwh-number-input
+                min="0"
+                [ariaLabel]="quality + ' ratio'"
+                [disabled]="planner.running()"
+                [ngModel]="foodRatio()[quality]"
+                (ngModelChange)="ratioChange.emit({ quality, amount: $event })"
+              />
+            </label>
+          }
+        </div>
+        <button
+          type="button"
+          class="generate-food-ratio"
+          [disabled]="planner.running() || !validFoodRatio() || inventory?.toFarm === 0"
+          (click)="generateFoodRatioPlan.emit()"
+        >
+          Generate alternative
+        </button>
+        @if (inventory?.toFarm === 0) {
+          <p class="hint">Your inventory covers all remaining food in this plan.</p>
+        }
+        <p class="hint" role="status">{{ planner.foodRatioMessage() }}</p>
+      </div>
+    </details>
+  }
+  @if (planner.canContinue() && !planner.running() && !stale()) {
+    <button type="button" class="continue-search" (click)="planner.continueSearch()">
+      Continue searching
+    </button>
+    <p class="hint">
+      @if (planner.result()?.status === 'found') {
+        The current plan stays available while the larger search tries to find a cheaper route.
+      } @else {
+        Reachability is still unknown. Continue starts a new search with a larger budget and
+        preserves your personal limits.
+      }
+    </p>
+  }
+  @let progress = planner.progress();
+  <details class="state-editor search-diagnostics">
+    <summary><span class="accordion-heading">Search diagnostics</span></summary>
+    <div class="accordion-content">
+      @if (progress || planner.running() || planner.elapsedMs() || planner.restarted()) {
+        <div class="diagnostics-status">
+          <span>{{ progress?.phase ?? (planner.running() ? 'Starting search' : 'Search') }}</span>
+          <span
+            >Elapsed <strong>{{ elapsedTime() }}</strong></span
+          >
+        </div>
+        @if (planner.restarted()) {
+          <p class="hint">
+            Search restarted with a larger budget (stage {{ planner.stage() + 1 }}). Earlier search
+            candidates are examined again.
+          </p>
+        }
+        @if (progress) {
+          @let percent = budgetUsed();
+          @if (percent !== null) {
+            <progress
+              class="search-budget"
+              [value]="percent"
+              max="100"
+              aria-label="Search budget used"
+            ></progress>
+          }
+          <p class="hint">
+            @if (percent !== null) {
+              {{ percent }}% of budget used - {{ progress.expandedNodes }} / {{ progress.budget }}
+              {{ progress.unit ?? 'states' }} examined
+            } @else {
+              {{ progress.expandedNodes }} examined
+            }
+            @if (progress.frontierSize) {
+              - {{ progress.frontierSize }} waiting
+            }
+            @if (progress.unresolvedTransitions) {
+              - {{ progress.unresolvedTransitions }} unresolved transitions
+            }
+          </p>
+        }
+      }
+      <label class="check">
+        <input
+          #recordSearchLog
+          type="checkbox"
+          [checked]="planner.searchLog.enabled()"
+          (change)="planner.searchLog.setEnabled(recordSearchLog.checked)"
+        />
+        Record search log
+      </label>
+      <p class="hint">
+        The latest search stays in this tab. The log includes Fairy stats, goals and inventory.
+      </p>
+      @if (planner.searchLog.available()) {
+        <div class="actions search-log-actions">
+          <button type="button" (click)="planner.reviewSearchLog()">
+            {{ planner.searchLog.preview() ? 'Refresh log preview' : 'Review search log' }}
+          </button>
+          @if (planner.searchLog.downloadUrl(); as url) {
+            <button type="button" (click)="planner.searchLog.closeReview()">Close preview</button>
+            <a class="search-log-download" [href]="url" download="fairy-search-log.json">
+              Download search log
+            </a>
+          }
+        </div>
+      }
+      @if (planner.searchLog.preview(); as preview) {
+        <textarea
+          class="search-log-preview"
+          aria-label="Search log JSON preview"
+          rows="10"
+          wrap="off"
+          readonly
+          [value]="preview"
+        ></textarea>
+      }
+    </div>
+  </details>
+  <div aria-live="polite">
+    @if (planner.cancelled()) {
+      <p>Calculation cancelled. You can change the inputs and calculate again.</p>
+    }
+    @if (error(); as error) {
+      <p class="notice" role="alert" tabindex="-1">{{ error }}</p>
+    }
+    @if (planner.error(); as error) {
+      <p class="notice" role="alert" tabindex="-1">{{ error }}</p>
+    }
+  </div>
+</section>

@@ -31,7 +31,14 @@
     [queryParams]="notation.linkParams()"
     >Enemies</a
   >
-  <a class="disabled" role="link" aria-disabled="true" tabindex="0" title="Coming Soon">My Fairy</a>
+  <a
+    routerLink="/my-fairy"
+    routerLinkActive="active"
+    ariaCurrentWhenActive="page"
+    (click)="closeMenu()"
+    [queryParams]="notation.linkParams()"
+    >My Fairy</a
+  >
 </ng-template>
 
 @if (isMenuOpen()) {

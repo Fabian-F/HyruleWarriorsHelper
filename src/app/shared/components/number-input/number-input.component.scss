@@ -1,0 +1,67 @@
+:host {
+  display: flex;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.375rem;
+  background: var(--surface-base);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+:host:focus-within {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+input,
+button {
+  font: inherit;
+  color: var(--white);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+input {
+  appearance: textfield;
+  -moz-appearance: textfield;
+  min-width: 0;
+  width: 100%;
+  padding: 0.5rem 0.25rem;
+  text-align: center;
+}
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input::placeholder {
+  color: var(--accent-subtle);
+  font-size: 0.75rem;
+}
+button {
+  flex: 0 0 var(--number-input-button-width, 2rem);
+  padding: 0;
+  cursor: pointer;
+  color: var(--accent-gold);
+}
+button:first-of-type {
+  order: -1;
+  border-right: 1px solid var(--surface-border);
+}
+button:last-child {
+  border-left: 1px solid var(--surface-border);
+}
+button:hover:not(:disabled) {
+  background: var(--surface-panel);
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: -3px;
+}
+button:disabled,
+input:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

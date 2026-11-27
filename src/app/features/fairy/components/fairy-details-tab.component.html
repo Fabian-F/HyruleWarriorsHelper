@@ -1,0 +1,160 @@
+@let value = result();
+<div
+  [attr.id]="value.status === 'found' ? 'plan-panel-details' : null"
+  [attr.role]="value.status === 'found' ? 'tabpanel' : null"
+  [attr.aria-labelledby]="value.status === 'found' ? 'plan-tab-details' : null"
+  [hidden]="value.status === 'found' && !active()"
+>
+  @if (value.status === 'found') {
+    <section id="fairy-plan-details">
+      <h3 class="plan-tab-heading">Plan quality</h3>
+      <p class="notice" role="status">
+        {{
+          restored()
+            ? 'Saved plan revalidated. Optimality has not been rechecked.'
+            : value.optimality === 'proven-within-limits'
+              ? 'Lowest cost within the selected search limits.'
+              : 'Valid plan. Optimality is not proven.'
+        }}
+      </p>
+      @if (ratioSearch()) {
+        <p>The simulator is testing the requested food ratio.</p>
+      } @else if (busy()) {
+        <p>Calculation running. Select "Use this plan now" to use the current result.</p>
+      }
+      @if (value.quality; as quality) {
+        <table>
+          <caption>
+            Calculated lower bounds compared with this plan
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col">Lower bound</th>
+              <th scope="col">Plan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Additional refreshes</th>
+              <td>{{ quality.minimumRefreshes }}</td>
+              <td>{{ value.replay.cost.additionalRefreshes }}</td>
+            </tr>
+            <tr>
+              <th scope="row">Food pieces</th>
+              <td>{{ quality.minimumFoodPieces }}</td>
+              <td>{{ value.replay.cost.foodPieces }}</td>
+            </tr>
+          </tbody>
+        </table>
+        @if (value.replay.cost.additionalRefreshes === quality.minimumRefreshes) {
+          <p class="metadata">Minimum refresh count reached.</p>
+        }
+        <details>
+          <summary><span class="accordion-heading">Lower-bound calculation</span></summary>
+          <div class="details-motion-body">
+            <div class="accordion-content">
+              <p>The refresh lower bound follows from the remaining skill trait combinations.</p>
+              <p>
+                At most
+                <strong>{{ value.replay.cost.foodPieces - quality.minimumFoodPieces }}</strong>
+                food pieces above the calculated minimum.
+              </p>
+              <p class="metadata">
+                Food bound: starting level {{ quality.startingLevel }}, level 99 before each
+                refresh, level 1 after each refresh, and at most
+                {{ quality.maximumLevelsPerFood }} levels per allowed food. Trait requirements,
+                stock and equipped goals may increase the minimum. Food switches and farming time
+                are not optimized by these bounds.
+              </p>
+            </div>
+          </div>
+        </details>
+      }
+      <h3>Final state</h3>
+      <p>
+        Final level <strong>{{ value.replay.finalState.level }}</strong>
+      </p>
+      <p>
+        Magic: {{ value.replay.finalState.magic.effects[0] ?? 'not learned' }} /
+        {{ value.replay.finalState.magic.effects[1] ?? 'not learned' }}
+      </p>
+      <p>{{ traits(value.replay.finalState) }}</p>
+      <details>
+        <summary><span class="accordion-heading">Known skills at the end</span></summary>
+        <div class="details-motion-body">
+          <div class="accordion-content">
+            <ul>
+              @for (skill of value.replay.finalState.knownSkills ?? []; track skill) {
+                <li>{{ skillName(skill) }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+      </details>
+    </section>
+  }
+  <details>
+    <summary><span class="accordion-heading">Calculation details</span></summary>
+    <div class="details-motion-body">
+      <div class="accordion-content">
+        @let searchUnit =
+          value.statistics.unit === 'phases'
+            ? 'phase candidates'
+            : value.statistics.unit === 'attempts'
+              ? 'search attempts'
+              : 'states';
+        <p class="metadata">
+          {{ value.statistics.expandedNodes }} {{ searchUnit }} examined - limits:
+          {{ value.limits.maxActions }} actions,
+          {{ value.limits.maxAdditionalRefreshes }} additional refreshes,
+          {{ value.limits.maxExpansions }} {{ searchUnit }}.
+        </p>
+        @if (value.status === 'found') {
+          @if (value.searchMethod === 'food-ratio') {
+            <p class="metadata">
+              This search tested level-equivalent feeding changes for your requested food ratio.
+            </p>
+          } @else if (
+            value.costFunction ===
+            'farmed-pieces-then-refreshes-then-food-pieces-then-food-switches'
+          ) {
+            <p class="metadata">This search prioritized farming fewer additional food pieces.</p>
+          } @else if (value.costFunction === 'food-pieces-then-refreshes-then-food-switches') {
+            <p class="metadata">This search prioritized using fewer food pieces.</p>
+          }
+          @if (value.searchMethod === 'guided-phases') {
+            <p class="metadata">
+              Guided phase search evaluates trait combinations and feeding sequences. Each food and
+              refresh in the result is simulated.
+            </p>
+          } @else if (value.searchMethod === 'split-goals') {
+            <p class="metadata">
+              The fallback trains the required skills first, then completes any remaining goals.
+            </p>
+          }
+          @if (value.refinement; as refinement) {
+            <p>
+              {{ refinement.attempts }} local alternatives checked. Food pieces:
+              {{ refinement.initialFoodPieces }} -> {{ value.replay.cost.foodPieces }}.
+            </p>
+          }
+          @if (value.compaction; as compaction) {
+            <p>
+              {{ compaction.removedFoodSwitches }} food switches removed by regrouping and
+              validating the feeding order.
+            </p>
+          }
+          @if (value.unresolvedIssues.length) {
+            <h4>Unresolved transitions</h4>
+            <ul>
+              @for (issue of value.unresolvedIssues; track $index) {
+                <li>{{ describeIssue(issue) }}</li>
+              }
+            </ul>
+          }
+        }
+      </div>
+    </div>
+  </details>
+</div>

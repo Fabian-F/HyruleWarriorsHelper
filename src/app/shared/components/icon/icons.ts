@@ -4,6 +4,8 @@ export type IconName =
   | 'menu'
   | 'chevron-right'
   | 'close'
+  | 'trash'
+  | 'undo'
   | 'checkmark'
   | 'github'
   | 'info-filled'
