@@ -1,0 +1,130 @@
+@use '../../../shared/styles/accordion' as accordion;
+@use '../../../shared/styles/cards' as cards;
+
+@use 'fairy-wizard-step' as wizard;
+
+@include wizard.styles;
+
+.selected-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0.75rem 0;
+  font-size: 0.8rem;
+}
+.selected-skills button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.75rem;
+}
+[hidden] {
+  display: none !important;
+}
+
+.goal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.goal-card {
+  min-width: 0;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+}
+.goal-card h3 {
+  color: var(--accent-gold);
+  margin-top: 0;
+}
+.goal-summary {
+  background: var(--surface-subtle);
+  border: 1px solid var(--accent-gold-muted);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  margin: 1.25rem 0;
+}
+.goal-summary small,
+.goal-summary strong {
+  display: block;
+}
+.goal-summary small {
+  color: var(--accent-gold);
+  margin-bottom: 0.5rem;
+}
+.skill-goals label {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--surface-border);
+}
+.skill-goals small {
+  display: block;
+  color: var(--accent-subtle);
+  margin-top: 0.25rem;
+}
+
+.skill-list {
+  margin-left: 1.5rem;
+}
+.selected-skills button:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.selected-skills button span {
+  margin-left: 0.35rem;
+  color: var(--accent-subtle);
+}
+@media (max-width: 1000px) {
+  .goal-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .goal-card {
+    padding: 0.85rem;
+  }
+}
+
+.goal-presets {
+  border: 1px solid var(--surface-border);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  margin: 1.25rem 0;
+}
+.goal-presets h3 {
+  margin: 0;
+}
+.goal-preset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1rem;
+}
+.goal-preset h4 {
+  margin: 0.5rem 0;
+}
+.goal-preset p {
+  margin: 0.5rem 0;
+}
+.goal-preset details {
+  margin-top: 0.5rem;
+  border: 0;
+  padding: 0;
+}
+.goal-preset button {
+  color: var(--accent-gold);
+  border-color: var(--accent-gold);
+}
+.goal-preset button:hover {
+  background: var(--accent-gold);
+  color: var(--black);
+}
+@media (max-width: 760px) {
+  .goal-summary,
+  .goal-presets {
+    padding: 0.85rem;
+  }
+  .goal-preset {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .goal-preset button {
+    justify-self: start;
+  }
+}

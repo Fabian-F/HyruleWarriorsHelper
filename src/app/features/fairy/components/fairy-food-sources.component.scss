@@ -1,0 +1,48 @@
+@use '../../../shared/styles/accordion' as accordion;
+:host {
+  display: block;
+}
+details {
+  border-top: 1px solid var(--surface-border);
+  padding: 0.5rem 0;
+  overflow-wrap: anywhere;
+}
+summary {
+  cursor: pointer;
+  padding: 0.5rem 0;
+  font-weight: 600;
+}
+h5,
+h6 {
+  font-size: 1rem;
+  margin: 1rem 0 0.5rem;
+}
+p,
+li {
+  line-height: 1.6;
+}
+ul {
+  padding-left: 1.25rem;
+}
+li {
+  margin: 0.35rem 0;
+}
+a {
+  color: var(--accent-gold);
+}
+.metadata {
+  color: var(--accent-subtle);
+  font-size: 0.85rem;
+}
+button {
+  font: inherit;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+details {
+  @include accordion.accordion;
+}
+.accordion-heading {
+  min-width: 0;
+}

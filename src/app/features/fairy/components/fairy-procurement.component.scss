@@ -1,0 +1,123 @@
+:host {
+  display: block;
+}
+p,
+li {
+  line-height: 1.6;
+}
+section {
+  overflow-wrap: anywhere;
+}
+.plan-tab-heading {
+  margin-block-start: 0;
+}
+button {
+  display: block;
+  margin-bottom: 0.75rem;
+  padding: 0.6rem;
+  min-height: 44px;
+  font: inherit;
+  color: var(--white);
+  background: var(--surface-base);
+  border: 1px solid var(--surface-border);
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+.download {
+  display: inline-block;
+  padding: 0.6rem 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  color: var(--accent-gold);
+}
+.download:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+.feeding-order {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding: 0;
+  margin: 0.65rem 0;
+  list-style: none;
+}
+.feeding-item {
+  --food-rarity: var(--accent-subtle);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  align-items: baseline;
+  gap: 0.15rem 0.4rem;
+  min-height: 5.5rem;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--food-rarity) 50%, var(--surface-border));
+  border-radius: 0.45rem;
+  background: color-mix(in srgb, var(--food-rarity) 12%, var(--surface-panel));
+  line-height: 1.35;
+}
+.feeding-item[data-quality='bronze'] {
+  --food-rarity: #ce936f;
+}
+.feeding-item[data-quality='silver'] {
+  --food-rarity: #a9bcd1;
+}
+.feeding-item[data-quality='gold'] {
+  --food-rarity: var(--accent-gold);
+}
+.food-title {
+  grid-column: 1 / -1;
+  font-weight: 600;
+
+  small {
+    display: block;
+    color: var(--accent-subtle);
+    font-weight: 400;
+  }
+}
+.food-quality {
+  align-self: end;
+  color: var(--accent-subtle);
+  font-size: 0.8rem;
+  text-transform: capitalize;
+}
+.food-amount {
+  justify-self: end;
+  align-self: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.procurement-tiles > li {
+  display: flex;
+  min-inline-size: 0;
+}
+.food-requirement-tile {
+  min-height: 44px;
+  margin: 0;
+  text-align: start;
+  grid-template-rows: auto auto;
+  align-content: start;
+
+  &:hover {
+    border-color: var(--food-rarity);
+  }
+
+  .food-amount {
+    color: var(--accent-subtle);
+  }
+
+  .stock-covered {
+    color: var(--accent-gold);
+  }
+}

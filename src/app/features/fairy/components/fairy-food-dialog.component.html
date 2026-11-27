@@ -1,0 +1,61 @@
+<dialog
+  #foodDialog
+  class="food-dialog"
+  closedby="any"
+  aria-labelledby="food-dialog-heading"
+  (close)="closed.emit()"
+>
+  <header>
+    <h3 id="food-dialog-heading">
+      @if (selectedFood(); as food) {
+        {{ food.name }} - {{ food.quality }}
+        @if (food.crystal) {
+          - {{ food.element }}
+        }
+      } @else {
+        Food sources
+      }
+    </h3>
+    <button type="button" autofocus aria-label="Close food sources" (click)="foodDialog.close()">
+      <hwh-icon name="close" aria-hidden="true" />
+    </button>
+  </header>
+  @if (selectedFood(); as food) {
+    <section class="food-dialog-stock" aria-label="Food needed and in stock">
+      <span class="food-stock-label">Amounts</span>
+      <div class="food-stock-amounts">
+        @if (canEditStock()) {
+          <hwh-number-input
+            min="0"
+            placeholder="-"
+            [ariaLabel]="'Stock: ' + food.name + ' ' + food.quality"
+            [ngModel]="food.currentStock"
+            (ngModelChange)="updateEnteredStock.emit({ id: food.foodId, quantity: $event })"
+          />
+        } @else {
+          <strong>{{ food.currentStock ?? '-' }}</strong>
+        }
+        <span>/</span>
+        <strong>{{ food.quantity }}</strong>
+      </div>
+      <span class="food-stock-label food-stock-shortage">
+        @if (food.missing !== null) {
+          {{ food.missing }} to obtain
+        }
+      </span>
+    </section>
+    @if (food.crystal) {
+      <p>
+        Gratitude Crystals come from other fairies. Their production uses a separate training route.
+      </p>
+    } @else if (food.quality !== '?') {
+      <hwh-fairy-food-sources
+        [foodId]="food.foodId"
+        [name]="food.name"
+        [qualities]="[food.quality]"
+        [inline]="true"
+      />
+    }
+    <ng-content />
+  }
+</dialog>

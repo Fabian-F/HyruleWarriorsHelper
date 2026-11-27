@@ -1,0 +1,90 @@
+@use '../../../shared/styles/cards' as cards;
+
+button {
+  display: block;
+  margin-bottom: 0.75rem;
+  padding: 0.6rem;
+  min-height: 44px;
+  font: inherit;
+  color: var(--white);
+  background: var(--surface-base);
+  border: 1px solid var(--surface-border);
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+.food-dialog {
+  @include cards.card;
+  padding-block-start: 0;
+  box-sizing: border-box;
+  inline-size: min(36rem, calc(100% - 2rem));
+  max-block-size: calc(100dvh - 2rem);
+  color: var(--white);
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    background: rgb(0 0 0 / 65%);
+  }
+
+  > header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.25rem 0.5rem;
+    border-block-end: 1px solid var(--surface-border);
+    background-color: var(--surface-base);
+
+    h3 {
+      margin: 0;
+    }
+
+    button {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      inline-size: 44px;
+      padding: 0;
+      margin: 0;
+    }
+  }
+}
+.food-dialog-stock {
+  display: grid;
+  gap: 0.35rem;
+  margin-block: 1rem;
+}
+
+.food-stock-label {
+  color: var(--accent-subtle);
+  font-size: 0.85rem;
+}
+
+.food-stock-shortage {
+  min-block-size: 1lh;
+}
+
+.food-stock-amounts {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  font-size: 1.25rem;
+
+  hwh-number-input {
+    max-inline-size: 8rem;
+    font-size: 1rem;
+  }
+}

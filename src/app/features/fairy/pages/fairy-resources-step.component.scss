@@ -1,0 +1,210 @@
+@use '../../../shared/styles/accordion' as accordion;
+
+@use 'fairy-wizard-step' as wizard;
+
+@include wizard.styles;
+
+.state-editor {
+  @include accordion.motion;
+}
+
+.food-panel {
+  margin-top: 1.25rem;
+}
+.inventory-panel {
+  margin-top: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--surface-border);
+}
+.inventory-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-top: 1rem;
+  gap: 0.75rem 1rem;
+
+  .inventory-search {
+    display: flex;
+    flex: 1 1 16rem;
+    align-items: center;
+    max-width: 26rem;
+    min-height: 44px;
+    min-width: 0;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  input {
+    min-width: 0;
+  }
+
+  hwh-fairy-screenshot-dialog {
+    margin-inline-start: auto;
+  }
+}
+
+.inventory-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+
+  .check {
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+    white-space: nowrap;
+  }
+}
+
+.inventory-card {
+  --number-input-button-width: 1.35rem;
+  background: var(--surface-panel);
+}
+
+.inventory-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3.25rem;
+  margin-bottom: 0.65rem;
+}
+
+.inventory-food-icon {
+  flex: none;
+  object-fit: contain;
+}
+
+.inventory-card-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  h3 {
+    margin: 0 0 0.2rem;
+    font-size: 0.95rem;
+  }
+}
+
+.inventory-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  color: var(--accent-subtle);
+  font-size: 0.75rem;
+}
+
+.inventory-unlock {
+  flex: none;
+  font-size: 0.8rem;
+}
+
+.inventory-card .food-quality-options {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.5rem), 1fr));
+}
+
+.inventory-quality {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  min-height: 1.35rem;
+  margin: 0 0 0.2rem;
+  font-size: 0.8rem;
+  text-transform: capitalize;
+
+  &[data-quality='bronze'] {
+    color: #e9b587;
+  }
+  &[data-quality='silver'] {
+    color: #c6d3e5;
+  }
+  &[data-quality='gold'] {
+    color: var(--accent-gold);
+  }
+}
+
+.food-families {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.food-family-options {
+  min-width: 0;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.5rem;
+}
+.food-family-heading {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+.food-quality-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.food-quality-options .check,
+.inventory-families .check {
+  gap: 0.35rem;
+  text-transform: capitalize;
+}
+
+.resource-options {
+  display: grid;
+  grid-template-areas:
+    'mode-label'
+    'mode-select'
+    'mode-hint'
+    'crystal-option'
+    'crystal-hint';
+  gap: 0.5rem 1.5rem;
+  margin-block: 0.75rem;
+
+  > label,
+  > .hint {
+    margin: 0;
+  }
+}
+.planning-mode-label {
+  grid-area: mode-label;
+}
+#fairy-planning-mode {
+  grid-area: mode-select;
+}
+#fairy-planning-mode-hint {
+  grid-area: mode-hint;
+  display: grid;
+
+  > span {
+    grid-area: 1 / 1;
+  }
+  > [aria-hidden='true'] {
+    visibility: hidden;
+  }
+}
+.crystal-option {
+  grid-area: crystal-option;
+  align-self: center;
+  align-items: center;
+}
+.crystal-hint {
+  grid-area: crystal-hint;
+}
+@media (min-width: 48rem) {
+  .resource-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'mode-label .'
+      'mode-select crystal-option'
+      'mode-hint crystal-hint';
+  }
+}
+.refresh-limit-input {
+  max-width: 12rem;
+}

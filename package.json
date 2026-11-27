@@ -13,7 +13,14 @@
     "generate:tile-ids": "tsx scripts/generation/write-map-tile-ids.ts",
     "validate:data": "tsx scripts/validation/validate-data.ts",
     "spellcheck": "cspell \"src/**/*.{ts,html,scss}\" --no-progress",
-    "generate:map-overviews": "tsx scripts/generation/write-map-overviews.ts"
+    "generate:map-overviews": "tsx scripts/generation/write-map-overviews.ts",
+    "benchmark:fairy": "tsx scripts/benchmarks/fairy-planner.ts",
+    "benchmark:fairy-reference": "tsx scripts/benchmarks/fairy-refresh-reference.ts",
+    "benchmark:fairy-inventory": "tsx scripts/benchmarks/fairy-mixed-inventory.ts",
+    "benchmark:fairy-demand": "tsx scripts/benchmarks/fairy-food-demand.ts",
+    "benchmark:fairy-refinement": "tsx scripts/benchmarks/fairy-refinement.ts",
+    "benchmark:fairy-practical": "tsx scripts/benchmarks/fairy-practical.ts",
+    "benchmark:fairy:check": "node --import tsx scripts/benchmarks/fairy-regression.ts"
   },
   "private": true,
   "packageManager": "npm@12.0.2",

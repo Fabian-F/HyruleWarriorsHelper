@@ -1,0 +1,58 @@
+<section class="procurement" aria-labelledby="fairy-food-requirements-heading">
+  <h3 id="fairy-food-requirements-heading" class="plan-tab-heading">
+    @if (allowFarming()) {
+      Food from inventory and to farm
+    } @else {
+      {{
+        remainingInventory() === null ? 'Food to obtain' : 'Food consumption from your inventory'
+      }}
+    }
+  </h3>
+  <p>
+    <strong>{{ requiredPieces() }}</strong> food pieces in
+    <strong>{{ requirements().length }}</strong> variants for the remaining steps.
+  </p>
+  @if (requirements().length) {
+    <ul class="feeding-order procurement-tiles" aria-label="Food for the remaining steps">
+      @for (food of requirements(); track food.foodId) {
+        <li>
+          <button
+            type="button"
+            class="feeding-item food-requirement-tile"
+            [attr.data-quality]="food.quality"
+            [attr.aria-label]="foodRequirementLabel(food)"
+            aria-haspopup="dialog"
+            (click)="openFood.emit(food.foodId)"
+          >
+            <span class="food-title">
+              {{ food.name }}
+              @if (food.crystal) {
+                <small>{{ food.element }}</small>
+                @if (food.missing !== null && food.missing > 0) {
+                  <small>{{ food.missing }} to obtain</small>
+                }
+              }
+            </span>
+            <span class="food-quality">{{ food.quality }}</span>
+            <strong
+              class="food-amount"
+              [class.stock-covered]="food.currentStock !== null && food.missing === 0"
+            >
+              @if (food.currentStock !== null) {
+                {{ food.currentStock }} /
+              }
+              {{ food.quantity }}
+            </strong>
+          </button>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p>No food is needed for the remaining steps.</p>
+  }
+  @if (showDownload()) {
+    <a class="download" [href]="downloadUrl()" download="my-fairy-food-requirements.txt"
+      >Download food list (.txt)</a
+    >
+  }
+</section>

@@ -5,6 +5,10 @@ html {
   font-family: 'Inter', sans-serif;
 }
 
+html:has(.food-dialog[open]) {
+  overflow: hidden;
+}
+
 .font-mono {
   font-family: 'JetBrains Mono', monospace;
 }

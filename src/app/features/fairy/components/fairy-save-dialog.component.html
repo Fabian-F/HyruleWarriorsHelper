@@ -1,0 +1,114 @@
+<dialog
+  #saveDialog
+  class="save-dialog"
+  aria-labelledby="save-dialog-heading"
+  (close)="closed.emit()"
+>
+  <h2 id="save-dialog-heading">Save My Fairy</h2>
+  <p class="hint">Compared with your saved draft on this browser.</p>
+  <dl class="save-changes">
+    @for (change of changes(); track change.label) {
+      <div>
+        <dt>{{ change.label }}</dt>
+        <dd [class.has-changes]="change.status !== 'Unchanged'">{{ change.status }}</dd>
+      </div>
+    }
+  </dl>
+  <label class="check">
+    <input
+      type="checkbox"
+      [ngModel]="autoSaveAfterStep() === true"
+      (ngModelChange)="autoSaveChanged.emit($event)"
+    />
+    Automatically save completed steps
+  </label>
+  <details class="state-editor save-transfer-accordion">
+    <summary><span class="accordion-heading">Import and export</span></summary>
+    <div class="details-motion-body">
+      <div class="accordion-content">
+        <div class="save-transfers">
+          <section aria-labelledby="plan-transfer-heading">
+            <h3 id="plan-transfer-heading">Full plan</h3>
+            <div class="actions">
+              <button type="button" [disabled]="busy()" (click)="planFile.click()">
+                Import plan
+              </button>
+              <button type="button" [disabled]="busy()" (click)="exportData.emit('plan')">
+                Export plan
+              </button>
+              <input
+                #planFile
+                type="file"
+                hidden
+                aria-label="Import plan"
+                accept=".json,application/json"
+                [disabled]="busy()"
+                (change)="importFile.emit({ kind: 'plan', input: planFile })"
+              />
+            </div>
+          </section>
+          <section aria-labelledby="inventory-transfer-heading">
+            <h3 id="inventory-transfer-heading">Food Inventory only</h3>
+            <div class="actions">
+              <button type="button" [disabled]="busy()" (click)="inventoryFile.click()">
+                Import inventory
+              </button>
+              <button type="button" (click)="exportData.emit('inventory')">Export inventory</button>
+              <input
+                #inventoryFile
+                type="file"
+                hidden
+                aria-label="Import food inventory"
+                accept=".json,application/json"
+                [disabled]="busy()"
+                (change)="importFile.emit({ kind: 'inventory', input: inventoryFile })"
+              />
+            </div>
+          </section>
+        </div>
+        @if (pendingKind(); as kind) {
+          <div class="notice import-notice">
+            <p>
+              {{
+                kind === 'plan'
+                  ? 'This import replaces the current fairy, goals, inventory, training history and plan.'
+                  : 'This import replaces the current food inventory.'
+              }}
+            </p>
+            <div class="actions">
+              <button type="button" (click)="discardImport.emit()">Discard import</button>
+              <button
+                type="button"
+                class="primary"
+                [disabled]="busy()"
+                (click)="applyImport.emit()"
+              >
+                Apply import
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </details>
+  <p class="hint" role="status">{{ storageMessage() }}</p>
+  <div class="actions">
+    <button
+      type="button"
+      class="delete-draft"
+      aria-label="Delete saved fairy and plan"
+      [disabled]="!canDelete()"
+      (click)="deleteDraft.emit()"
+    >
+      <hwh-icon name="trash" />
+      Delete
+    </button>
+    <button type="button" (click)="saveDialog.close()">Cancel</button>
+    <button type="button" [disabled]="!hasSavedDraft() || busy()" (click)="restoreDraft.emit()">
+      Restore saved draft
+    </button>
+    <button type="button" class="primary" [disabled]="busy()" (click)="saveDraft.emit()">
+      Save
+    </button>
+  </div>
+</dialog>

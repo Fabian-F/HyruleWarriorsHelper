@@ -1,0 +1,222 @@
+@let section = trainingSection();
+@let isCurrent = current();
+<div class="training-step-body">
+  @if (section.last.action.type === 'refresh') {
+    @if (section.last.action.swap; as swap) {
+      <p class="refresh-instruction">
+        Swap <strong>{{ swap.remove }}</strong> to <strong>{{ swap.add }}</strong>
+      </p>
+    } @else {
+      <p class="refresh-instruction">Keep the current traits.</p>
+    }
+    @if (section.start === 0 && section.before.magic.effects.includes(null)) {
+      <p class="refresh-instruction">
+        This refresh clears unknown magic effects so the plan can predict the new effects from feeding.
+      </p>
+    }
+  } @else {
+    @if (isCurrent) {
+      <p class="metadata">
+        @if (completed() > section.start) {
+          Partly completed -
+        }
+        Feed in order.
+      </p>
+    }
+    <ol class="feeding-order">
+      @for (food of section.foods; track $index) {
+        <li class="feeding-item" [attr.data-quality]="food.quality">
+          <span class="food-order-number" aria-hidden="true">{{ $index + 1 }}</span>
+          <span class="food-title">
+            {{ food.name }}
+            @if (food.element) {
+              <small>{{ food.element }}</small>
+            }
+          </span>
+          <span class="food-quality">{{ food.quality }}</span>
+          <strong class="food-amount">x {{ food.quantity }}</strong>
+        </li>
+      }
+    </ol>
+  }
+  @if (section.milestones.length || isCurrent) {
+    <div class="training-step-footer">
+      @if (section.milestones.length) {
+        <p class="milestone"><strong>Result:</strong> {{ section.milestones.join(' - ') }}</p>
+      }
+      @if (isCurrent) {
+        <div class="training-step-buttons">
+          @if (section.last.action.type === 'feed') {
+            <button type="button" [disabled]="stale() || busy()" (click)="correctFeeding.emit()">
+              Fed something else?
+            </button>
+          }
+          @if (lastCompletionStart() !== null) {
+            <ng-container
+              [ngTemplateOutlet]="undoButton"
+              [ngTemplateOutletContext]="{ start: lastCompletionStart(), label: 'Undo last Step' }"
+            />
+          }
+          <button
+            type="button"
+            [disabled]="stale() || busy()"
+            class="complete-section training-confirm-button"
+            [title]="section.last.action.type === 'refresh' ? 'Confirm refresh' : 'Confirm feeding'"
+            [attr.aria-label]="
+              section.last.action.type === 'refresh' ? 'Confirm refresh' : 'Confirm feeding'
+            "
+            (click)="completeSection.emit(section.end)"
+          >
+            <hwh-icon name="checkmark" aria-hidden="true" />
+          </button>
+        </div>
+      }
+    </div>
+  }
+</div>
+<div class="training-step-actions">
+  <details
+    class="exact-actions"
+    #exactDetails
+    (toggle)="exactDetails.open && renderActionDetails.set(true)"
+  >
+    <summary>
+      <span class="accordion-heading">Individual actions and values</span>
+    </summary>
+    <div class="details-motion-body">
+      @if (renderActionDetails()) {
+        <div class="accordion-content exact-action-grid">
+          <ol class="individual-actions" aria-label="Individual actions">
+            @for (step of steps().slice(section.start, section.end); track $index) {
+              @let actionIndex = section.start + $index;
+              @let canCheckAlternatives =
+                actionIndex >= completed() &&
+                isGoldFeeding(actionIndex) &&
+                allowFoodAlternatives() &&
+                !busy() &&
+                !stale();
+              @let canConfirm = isCurrent && actionIndex === completed();
+              <li [class.next-individual-action]="isCurrent && actionIndex === completed()">
+                <div class="individual-action-heading">
+                  <span class="action-number" aria-hidden="true">{{ actionIndex + 1 }}</span>
+                  <strong>
+                    @if (step.action.type === 'feed') {
+                      {{ foodName(step.action.foodId) }} x 1
+                    } @else {
+                      Refresh
+                    }
+                  </strong>
+                  <span class="metadata"
+                    >Level {{ step.before.level }} to {{ step.state.level }}</span
+                  >
+                  @if (canCheckAlternatives || canConfirm) {
+                    <div class="individual-action-controls">
+                      @if (canCheckAlternatives) {
+                        <button
+                          type="button"
+                          class="individual-alternatives-button"
+                          [title]="'Check alternatives for ' + section.label"
+                          [attr.aria-label]="
+                            'Check alternatives for action ' + ($index + 1) + ' in ' + section.label
+                          "
+                          (click)="checkFoodAlternatives.emit(actionIndex)"
+                        >
+                          Alternatives
+                        </button>
+                      }
+                      @if (canConfirm) {
+                        <button
+                          type="button"
+                          [disabled]="stale() || busy()"
+                          class="individual-action training-confirm-button"
+                          title="Mark next individual action completed"
+                          aria-label="Mark next individual action completed"
+                          (click)="completeStep.emit(actionIndex)"
+                        >
+                          <hwh-icon name="checkmark" aria-hidden="true" />
+                        </button>
+                      }
+                    </div>
+                  }
+                </div>
+                @if (actionIndex < completed()) {
+                  <span class="metadata">Completed</span>
+                }
+                @if (canCheckAlternatives) {
+                  <div class="alternative-outlet">
+                    <ng-container
+                      [ngTemplateOutlet]="foodAlternativePreview()"
+                      [ngTemplateOutletContext]="{ $implicit: actionIndex }"
+                    />
+                  </div>
+                }
+              </li>
+            }
+          </ol>
+          <div class="step-value-comparison">
+            <ng-container
+              [ngTemplateOutlet]="valueComparison"
+              [ngTemplateOutletContext]="{
+                $implicit: comparisonRows(section.before, section.last.state),
+                title: 'Step values',
+              }"
+            />
+            @if (section.last.action.type === 'refresh') {
+              <details class="stored-base-comparison">
+                <summary>Stored bases</summary>
+                <div class="details-motion-body">
+                  <ng-container
+                    [ngTemplateOutlet]="valueComparison"
+                    [ngTemplateOutletContext]="{
+                      $implicit: comparisonRows(section.before, section.last.state, true),
+                      title: 'Stored base values',
+                    }"
+                  />
+                </div>
+              </details>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </details>
+</div>
+
+<ng-template #undoButton let-start="start" let-label="label">
+  <button
+    type="button"
+    class="undo-step training-confirm-button"
+    [disabled]="stale() || busy()"
+    [title]="label"
+    [attr.aria-label]="label"
+    (click)="undoStep.emit(start)"
+  >
+    <hwh-icon name="undo" aria-hidden="true" />
+  </button>
+</ng-template>
+
+<ng-template #valueComparison let-rows let-title="title">
+  <table class="step-values">
+    <caption>
+      {{
+        title
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Value</th>
+        <th scope="col">Before</th>
+        <th scope="col">After</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.label) {
+        <tr>
+          <th scope="row">{{ row.label }}</th>
+          <td>{{ row.before }}</td>
+          <td [class.value-changed]="row.before !== row.after">{{ row.after }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ng-template>

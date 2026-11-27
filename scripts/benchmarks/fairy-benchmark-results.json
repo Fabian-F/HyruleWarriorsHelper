@@ -1,0 +1,991 @@
+{
+  "version": 1,
+  "reference": {
+    "planner/one-food-level-99": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 0,
+        "foodPieces": 98,
+        "foodSwitches": 0
+      }
+    },
+    "planner/six-foods-level-50": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 0,
+        "foodPieces": 17,
+        "foodSwitches": 0
+      }
+    },
+    "planner/loyla-crystal-build": {
+      "status": "search-limit"
+    },
+    "planner/all-foods-level-50": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 0,
+        "foodPieces": 17,
+        "foodSwitches": 0
+      }
+    },
+    "reference/adventure": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "reference/great-sea": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "reference/master-quest": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "reference/termina": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 376,
+        "foodSwitches": 0
+      }
+    },
+    "reference/twilight": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 378,
+        "foodSwitches": 0
+      }
+    },
+    "reference/neris": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 378,
+        "foodSwitches": 0
+      }
+    },
+    "reference/becka": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 376,
+        "foodSwitches": 0
+      }
+    },
+    "reference/loyla": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 368,
+        "foodSwitches": 0
+      }
+    },
+    "inventory/250": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 379,
+        "foodSwitches": 17
+      }
+    },
+    "inventory/200": {
+      "status": "search-limit"
+    },
+    "inventory/150": {
+      "status": "search-limit"
+    },
+    "inventory/100": {
+      "status": "search-limit"
+    },
+    "demand/ordinary/30": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 22,
+        "foodPieces": 894,
+        "foodSwitches": 133
+      }
+    },
+    "demand/crystals/30": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 368,
+        "foodSwitches": 0
+      }
+    },
+    "refinement/0": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 368,
+        "foodSwitches": 0
+      }
+    },
+    "refinement/16": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 368,
+        "foodSwitches": 0
+      }
+    },
+    "refinement/32": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 364,
+        "foodSwitches": 0
+      }
+    },
+    "refinement/64": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 364,
+        "foodSwitches": 0
+      }
+    },
+    "refinement/128": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 364,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/adventure-a3-fire": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/adventure-f3-lightning": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/adventure-h7-light": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/adventure-l8-darkness": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 364,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/adventure-n1-darkness": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/adventure-p7-water": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/grand-travels-i7-water": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 376,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/great-sea-a1-darkness": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/great-sea-b6-lightning": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/great-sea-d2-light": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/great-sea-j4-water": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/great-sea-n6-fire": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/koholint-island-g6-light": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 378,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/master-quest-b4-lightning": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/master-quest-f5-darkness": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/master-quest-k8-water": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/master-quest-l2-light": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/master-quest-n5-fire": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/termina-e4-water": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 376,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/termina-i3-lightning": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 376,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/termina-k7-fire": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 376,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/twilight-c7-darkness": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 378,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/twilight-f1-light": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 378,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-ordinary/adventure-a3-fire": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 19,
+        "foodPieces": 740,
+        "foodSwitches": 127
+      }
+    },
+    "practical/all-skills-ordinary/grand-travels-i7-water": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 14,
+        "foodPieces": 619,
+        "foodSwitches": 106
+      }
+    },
+    "practical/all-skills-ordinary/koholint-island-g6-light": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 14,
+        "foodPieces": 612,
+        "foodSwitches": 126
+      }
+    },
+    "practical/small-goal/fire-dream-sphere": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 1,
+        "foodPieces": 39,
+        "foodSwitches": 3
+      }
+    },
+    "practical/farming/fire-dream-sphere-food-families": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 1,
+        "foodPieces": 38,
+        "farmedPieces": 38,
+        "farmedFamilies": 2,
+        "foodSwitches": 2
+      }
+    },
+    "practical/farming/fire-dream-sphere-unlocked-families": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 1,
+        "foodPieces": 40,
+        "farmedPieces": 40,
+        "farmedFamilies": 2,
+        "unconfirmedFamilies": 0,
+        "foodSwitches": 2
+      }
+    },
+    "practical/small-goal/neris-two-skills": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 3,
+        "foodPieces": 108,
+        "foodSwitches": 10
+      }
+    },
+    "practical/level/fire-50": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 0,
+        "foodPieces": 17,
+        "foodSwitches": 0
+      }
+    },
+    "practical/magic/fire-double-bombos-50": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 0,
+        "foodPieces": 17,
+        "foodSwitches": 0
+      }
+    },
+    "practical/magic/fire-skill-and-bombos": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 1,
+        "foodPieces": 50,
+        "foodSwitches": 2
+      }
+    },
+    "practical/inventory/fire-bombos-and-known-skill": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 0,
+        "foodPieces": 17,
+        "foodSwitches": 0
+      }
+    },
+    "practical/inventory/fire-dream-sphere-mixed-food": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 1,
+        "foodPieces": 52,
+        "foodSwitches": 5
+      }
+    },
+    "practical/inventory/untrainable-skill": {
+      "status": "unreachable-within-limits"
+    },
+    "practical/inventory/insufficient-level": {
+      "status": "unreachable-within-limits"
+    },
+    "practical/ordinary-stock/fire-level-25-double-bombos": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 0,
+        "foodPieces": 15,
+        "foodSwitches": 2
+      }
+    },
+    "practical/ordinary-stock/fire-level-94-reset-magic": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 1,
+        "foodPieces": 32,
+        "foodSwitches": 4
+      }
+    },
+    "practical/ordinary-stock/fire-level-94-reset-magic-with-farming": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 1,
+        "foodPieces": 32,
+        "farmedPieces": 0,
+        "farmedFamilies": 0,
+        "foodSwitches": 4
+      }
+    },
+    "practical/ordinary-stock/fire-dream-sphere-five-gold": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 1,
+        "foodPieces": 72,
+        "foodSwitches": 8
+      }
+    },
+    "practical/constraint/no-refreshes-all-skills": {
+      "status": "search-limit"
+    }
+  },
+  "best": {
+    "planner/one-food-level-99": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 0,
+        "foodPieces": 98,
+        "foodSwitches": 0
+      }
+    },
+    "planner/six-foods-level-50": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 0,
+        "foodPieces": 17,
+        "foodSwitches": 0
+      }
+    },
+    "planner/loyla-crystal-build": {
+      "status": "search-limit"
+    },
+    "planner/all-foods-level-50": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 0,
+        "foodPieces": 17,
+        "foodSwitches": 0
+      }
+    },
+    "reference/adventure": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "reference/great-sea": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "reference/master-quest": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "reference/termina": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 376,
+        "foodSwitches": 0
+      }
+    },
+    "reference/twilight": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 378,
+        "foodSwitches": 0
+      }
+    },
+    "reference/neris": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 378,
+        "foodSwitches": 0
+      }
+    },
+    "reference/becka": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 376,
+        "foodSwitches": 0
+      }
+    },
+    "reference/loyla": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 368,
+        "foodSwitches": 0
+      }
+    },
+    "inventory/250": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 379,
+        "foodSwitches": 17
+      }
+    },
+    "inventory/200": {
+      "status": "search-limit"
+    },
+    "inventory/150": {
+      "status": "search-limit"
+    },
+    "inventory/100": {
+      "status": "search-limit"
+    },
+    "demand/ordinary/30": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 22,
+        "foodPieces": 894,
+        "foodSwitches": 133
+      }
+    },
+    "demand/crystals/30": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 368,
+        "foodSwitches": 0
+      }
+    },
+    "refinement/0": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 368,
+        "foodSwitches": 0
+      }
+    },
+    "refinement/16": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 368,
+        "foodSwitches": 0
+      }
+    },
+    "refinement/32": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 364,
+        "foodSwitches": 0
+      }
+    },
+    "refinement/64": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 364,
+        "foodSwitches": 0
+      }
+    },
+    "refinement/128": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 364,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/adventure-a3-fire": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/adventure-f3-lightning": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/adventure-h7-light": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/adventure-l8-darkness": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 364,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/adventure-n1-darkness": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/adventure-p7-water": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/grand-travels-i7-water": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 376,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/great-sea-a1-darkness": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/great-sea-b6-lightning": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/great-sea-d2-light": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/great-sea-j4-water": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/great-sea-n6-fire": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/koholint-island-g6-light": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 378,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/master-quest-b4-lightning": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/master-quest-f5-darkness": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/master-quest-k8-water": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/master-quest-l2-light": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/master-quest-n5-fire": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 10,
+        "foodPieces": 345,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/termina-e4-water": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 376,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/termina-i3-lightning": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 376,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/termina-k7-fire": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 376,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/twilight-c7-darkness": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 378,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-crystals/twilight-f1-light": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 11,
+        "foodPieces": 378,
+        "foodSwitches": 0
+      }
+    },
+    "practical/all-skills-ordinary/adventure-a3-fire": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 19,
+        "foodPieces": 740,
+        "foodSwitches": 127
+      }
+    },
+    "practical/all-skills-ordinary/grand-travels-i7-water": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 14,
+        "foodPieces": 619,
+        "foodSwitches": 106
+      }
+    },
+    "practical/all-skills-ordinary/koholint-island-g6-light": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 14,
+        "foodPieces": 612,
+        "foodSwitches": 126
+      }
+    },
+    "practical/small-goal/fire-dream-sphere": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 1,
+        "foodPieces": 39,
+        "foodSwitches": 3
+      }
+    },
+    "practical/small-goal/neris-two-skills": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 3,
+        "foodPieces": 108,
+        "foodSwitches": 10
+      }
+    },
+    "practical/level/fire-50": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 0,
+        "foodPieces": 17,
+        "foodSwitches": 0
+      }
+    },
+    "practical/magic/fire-double-bombos-50": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 0,
+        "foodPieces": 17,
+        "foodSwitches": 0
+      }
+    },
+    "practical/magic/fire-skill-and-bombos": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 1,
+        "foodPieces": 50,
+        "foodSwitches": 2
+      }
+    },
+    "practical/inventory/fire-bombos-and-known-skill": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 0,
+        "foodPieces": 17,
+        "foodSwitches": 0
+      }
+    },
+    "practical/inventory/untrainable-skill": {
+      "status": "unreachable-within-limits"
+    },
+    "practical/inventory/insufficient-level": {
+      "status": "unreachable-within-limits"
+    },
+    "practical/constraint/no-refreshes-all-skills": {
+      "status": "search-limit"
+    },
+    "practical/inventory/fire-dream-sphere-mixed-food": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 1,
+        "foodPieces": 52,
+        "foodSwitches": 5
+      }
+    },
+    "practical/farming/fire-dream-sphere-food-families": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 1,
+        "foodPieces": 38,
+        "farmedPieces": 38,
+        "farmedFamilies": 2,
+        "foodSwitches": 2
+      }
+    },
+    "practical/farming/fire-dream-sphere-unlocked-families": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 1,
+        "foodPieces": 40,
+        "farmedPieces": 40,
+        "farmedFamilies": 2,
+        "unconfirmedFamilies": 0,
+        "foodSwitches": 2
+      }
+    },
+    "practical/ordinary-stock/fire-level-25-double-bombos": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 0,
+        "foodPieces": 15,
+        "foodSwitches": 2
+      }
+    },
+    "practical/ordinary-stock/fire-level-94-reset-magic": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 1,
+        "foodPieces": 32,
+        "foodSwitches": 4
+      }
+    },
+    "practical/ordinary-stock/fire-level-94-reset-magic-with-farming": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 1,
+        "foodPieces": 32,
+        "farmedPieces": 0,
+        "farmedFamilies": 0,
+        "foodSwitches": 4
+      }
+    },
+    "practical/ordinary-stock/fire-dream-sphere-five-gold": {
+      "status": "found",
+      "cost": {
+        "additionalRefreshes": 1,
+        "foodPieces": 72,
+        "foodSwitches": 8
+      }
+    }
+  }
+}

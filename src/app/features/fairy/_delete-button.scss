@@ -1,0 +1,22 @@
+@mixin delete-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #fda4af;
+  border-color: #fda4af;
+
+  hwh-icon {
+    width: 1.15rem;
+    height: 1.15rem;
+    color: inherit;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: #fda4af;
+    background-color: rgb(244 63 94 / 12%);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}

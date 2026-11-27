@@ -1,0 +1,73 @@
+@mixin accordion {
+  border: 1px solid var(--surface-border);
+  border-radius: 0.75rem;
+  padding: 0;
+  margin-top: 1rem;
+  > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    list-style: none;
+    cursor: pointer;
+    font-weight: 600;
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &::after {
+      content: '+';
+      flex: 0 0 1rem;
+      margin-left: auto;
+      text-align: center;
+      font:
+        1.25rem var(--font-jetbrains-mono),
+        monospace;
+      color: var(--accent-gold);
+    }
+    &:hover {
+      color: var(--accent-gold);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 3px;
+    }
+  }
+  &[open] > summary {
+    color: var(--accent-gold);
+    border-bottom: 1px solid var(--surface-border);
+    &::after {
+      content: '-';
+    }
+  }
+  > .accordion-content,
+  > .state-editor-content {
+    padding: 0 1rem 1rem;
+  }
+}
+
+@mixin motion {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+      &::details-content {
+        display: grid;
+        grid-template-rows: minmax(0, 0fr);
+        overflow: clip;
+        opacity: 0;
+        transition:
+          grid-template-rows 220ms ease,
+          opacity 220ms ease,
+          content-visibility 220ms allow-discrete;
+      }
+
+      &[open]::details-content {
+        grid-template-rows: minmax(0, 1fr);
+        opacity: 1;
+      }
+
+      > .details-motion-body {
+        min-block-size: 0;
+        overflow: clip;
+      }
+    }
+  }
+}

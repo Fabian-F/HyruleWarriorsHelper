@@ -1,0 +1,46 @@
+:host {
+  display: block;
+}
+[hidden] {
+  display: none !important;
+}
+p,
+li {
+  line-height: 1.6;
+}
+button {
+  display: block;
+  margin-bottom: 0.75rem;
+  padding: 0.6rem;
+  min-height: 44px;
+  font: inherit;
+  color: var(--white);
+  background: var(--surface-base);
+  border: 1px solid var(--surface-border);
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+.food-alternatives {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  margin-block: 0.4rem;
+
+  > button {
+    margin: 0;
+  }
+
+  > div {
+    inline-size: 100%;
+    max-inline-size: 27rem;
+  }
+}

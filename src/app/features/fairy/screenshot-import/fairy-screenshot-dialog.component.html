@@ -1,0 +1,188 @@
+<button type="button" aria-haspopup="dialog" [disabled]="disabled()" (click)="open()">
+  Import from screenshots
+</button>
+@if (status()) {
+  <p role="status" class="import-status">{{ status() }}</p>
+}
+
+<dialog
+  #dialog
+  [class.review-dialog]="stage() === 'review'"
+  aria-labelledby="fairy-screenshot-heading"
+  (cancel)="$event.preventDefault(); close()"
+>
+  <h2 id="fairy-screenshot-heading">Import from screenshots</h2>
+  @switch (stage()) {
+    @case ('select') {
+      <div class="upload-intro">
+        <p>Upload screenshots of your food list in My Fairy.</p>
+        <p class="upload-note">Images are processed locally in your browser.</p>
+      </div>
+      <label class="screenshot-picker">
+        Screenshots
+        <input type="file" accept="image/*" multiple (change)="choose(picker)" #picker />
+      </label>
+      @if (files().length) {
+        <ul class="files" role="list" aria-label="Selected screenshots">
+          @for (file of files(); track $index) {
+            <li>
+              <hwh-icon name="checkmark" />
+              <span>{{ file.name }}</span>
+            </li>
+          }
+        </ul>
+      }
+      @if (error()) {
+        <p role="alert">{{ error() }}</p>
+      }
+      <div class="actions">
+        <button type="button" (click)="close()">Cancel</button>
+        <button type="button" class="primary" [disabled]="!files().length" (click)="start()">
+          Next
+        </button>
+      </div>
+    }
+    @case ('reading') {
+      <p role="status">Analyzing screenshots ({{ processed() }} of {{ files().length }})</p>
+      <progress
+        [value]="processed()"
+        [max]="files().length"
+        aria-label="Screenshots analyzed"
+      ></progress>
+      <div class="actions">
+        <button type="button" (click)="close()">Cancel</button>
+      </div>
+    }
+    @case ('review') {
+      @if (crystalsBlocked()) {
+        <div class="crystal-notice">
+          <p>Gratitude Crystals were detected. Enable Gratitude Crystals to import and use them.</p>
+          <div class="actions">
+            <button type="button" class="primary" (click)="enableCrystals.emit()">
+              Enable Gratitude Crystals
+            </button>
+            <button type="button" (click)="skipCrystals()">Skip Gratitude Crystals</button>
+          </div>
+        </div>
+      }
+      <p aria-live="polite">
+        @if (reviewRows().length) {
+          {{ reviewRows().length }}
+          {{ reviewRows().length === 1 ? 'entry needs' : 'entries need' }} review.
+        } @else {
+          {{ accepted().length }} inventory amounts ready to import.
+        }
+      </p>
+      @for (image of failed(); track image.key) {
+        <div class="failed-image">
+          <p>
+            Could not find food tiles in <strong>{{ image.name }}</strong
+            >.
+          </p>
+          @if (image.preview) {
+            <details>
+              <summary>View screenshot</summary>
+              <img class="failed-preview" [src]="image.preview" alt="Selected screenshot" />
+            </details>
+          }
+          <button type="button" (click)="skipImage(image.key)">Skip image</button>
+        </div>
+      }
+      <div class="review-grid">
+        @for (row of reviewRows(); track row.key) {
+          @let foodId = foodIdFor(row);
+          @let conflict = foodId && conflicts().has(foodId);
+          <fieldset>
+            @if (conflict) {
+              <legend>Conflicting amounts</legend>
+            }
+            <div class="review-row">
+              <div class="review-food">
+                <img [src]="row.preview" width="64" height="64" alt="Food tile from screenshot" />
+                <label>
+                  Food family
+                  <select [ngModel]="row.family" (ngModelChange)="edit(row, { family: $event })">
+                    <option [ngValue]="null">Choose food family</option>
+                    @for (family of families; track family.id) {
+                      <option [ngValue]="family.id">{{ family.name }}</option>
+                    }
+                  </select>
+                </label>
+              </div>
+              <label>
+                Quality
+                <select [ngModel]="row.quality" (ngModelChange)="edit(row, { quality: $event })">
+                  <option [ngValue]="null">Choose quality</option>
+                  @for (quality of qualitiesFor(row.family); track quality) {
+                    <option [ngValue]="quality">{{ quality }}</option>
+                  }
+                </select>
+              </label>
+              <label>
+                Quantity
+                <hwh-number-input
+                  min="0"
+                  [ariaLabel]="'Quantity: ' + row.name"
+                  [ngModel]="row.quantity"
+                  (ngModelChange)="edit(row, { quantity: $event })"
+                />
+              </label>
+            </div>
+            @if (foodId) {
+              <p class="current-stock">Current stock {{ currentQuantities()[foodId] ?? 0 }}</p>
+            }
+            @if (row.additionalPreviews.length) {
+              <details class="matching-previews">
+                <summary>Matching tiles ({{ row.additionalPreviews.length }})</summary>
+                @for (tile of row.additionalPreviews; track tile.preview) {
+                  <img
+                    [src]="tile.preview"
+                    width="64"
+                    height="64"
+                    [alt]="'Food tile from ' + tile.name"
+                  />
+                }
+              </details>
+            }
+            <div class="actions entry-actions">
+              <button
+                type="button"
+                class="skip-entry"
+                aria-label="Skip entry"
+                title="Skip entry"
+                (click)="skip(row)"
+              >
+                <hwh-icon name="trash" />
+              </button>
+              <button
+                type="button"
+                class="primary"
+                [disabled]="!canConfirm(row)"
+                (click)="confirm(row)"
+              >
+                {{ conflict ? 'Use this amount' : 'Confirm entry' }}
+              </button>
+            </div>
+          </fieldset>
+        }
+      </div>
+      <div class="actions">
+        <button type="button" (click)="close()">Cancel</button>
+        <button
+          type="button"
+          class="primary"
+          [disabled]="
+            disabled() ||
+            crystalsBlocked() ||
+            !!reviewRows().length ||
+            !!failed().length ||
+            !accepted().length
+          "
+          (click)="apply()"
+        >
+          Apply to inventory
+        </button>
+      </div>
+    }
+  }
+</dialog>

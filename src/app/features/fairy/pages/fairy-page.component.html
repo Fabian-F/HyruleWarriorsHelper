@@ -1,0 +1,160 @@
+<main class="fairy-page">
+  <header class="page-heading">
+    <h1>My Fairy</h1>
+    <button
+      type="button"
+      class="save-button"
+      [class.unsaved]="hasUnsavedChanges()"
+      [attr.aria-label]="
+        hasUnsavedChanges()
+          ? 'Unsaved changes - Save or restore My Fairy'
+          : 'Save or restore My Fairy'
+      "
+      [title]="hasUnsavedChanges() ? 'Unsaved changes - Save or restore' : 'Save or restore'"
+      aria-haspopup="dialog"
+      (click)="openSaveDialog(saveDialog)"
+    >
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-2 2Z" />
+        <path d="M7 3v6h10V3M7 21v-8h10v8" />
+      </svg>
+    </button>
+  </header>
+  <hwh-fairy-save-dialog
+    #saveDialog
+    [changes]="saveChanges()"
+    [autoSaveAfterStep]="autoSaveAfterStep()"
+    [busy]="planner.running()"
+    [pendingKind]="pendingImport()?.kind ?? null"
+    [storageMessage]="storageMessage()"
+    [canDelete]="!!savedDraft() || autoSaveAfterStep() !== null"
+    [hasSavedDraft]="!!savedDraft()"
+    (closed)="resetImport()"
+    (autoSaveChanged)="setAutoSaveAfterStep($event)"
+    (importFile)="prepareImport($event.kind, $event.input)"
+    (exportData)="exportFairyData($event)"
+    (discardImport)="resetImport()"
+    (applyImport)="applyImport()"
+    (deleteDraft)="confirmDeleteDraft()"
+    (restoreDraft)="restoreDraft() && saveDialog.close()"
+    (saveDraft)="saveDraft() && saveDialog.close()"
+  />
+  <dialog
+    #autoSaveDialog
+    class="save-dialog auto-save-dialog"
+    aria-labelledby="auto-save-dialog-heading"
+    aria-describedby="auto-save-dialog-description"
+  >
+    <h2 id="auto-save-dialog-heading">Automatically save completed steps?</h2>
+    <p id="auto-save-dialog-description">
+      Save your fairy, training history and remaining plan after this step and every completed step
+      that follows. You can change this setting in Save My Fairy.
+    </p>
+    <div class="actions">
+      <button type="button" (click)="chooseAutoSaveAfterStep(false)">No thanks</button>
+      <button type="button" class="primary" (click)="chooseAutoSaveAfterStep(true)">
+        Enable auto-save
+      </button>
+    </div>
+  </dialog>
+  <dialog #feedingCorrection class="save-dialog" aria-labelledby="feeding-correction-heading">
+    <h2 id="feeding-correction-heading">Fed something else?</h2>
+    <p>Enter what you actually fed. The system will recalculate the remaining plan with the same goals.</p>
+    <div class="fields">
+      <label>
+        Food
+        <select [ngModel]="correctionFood()" (ngModelChange)="correctionFood.set($event)">
+          <option [ngValue]="null">Choose food</option>
+          @for (food of correctionFoods; track food.id) {
+            <option [ngValue]="food.id">
+              {{ food.name }} - {{ food.quality }}
+              @if (food.kind === 'gratitude-crystal') {
+                ({{ food.personalityElement }})
+              }
+            </option>
+          }
+        </select>
+      </label>
+      <label>
+        Quantity
+        <hwh-number-input
+          min="1"
+          max="99"
+          ariaLabel="Actual feeding quantity"
+          [ngModel]="correctionQuantity()"
+          (ngModelChange)="correctionQuantity.set($event)"
+        />
+      </label>
+    </div>
+    @let preview = correctionPreview();
+    @if (preview?.replay; as replay) {
+      @if (replay.status === 'simulated') {
+        <div class="notice">
+          <p><strong>Level {{ state().level }} -> {{ replay.finalState.level }}</strong></p>
+          <p>
+            @for (trait of replay.finalState.activeTraits; track trait.trait; let last = $last) {
+              {{ trait.trait }} {{ trait.value }}{{ last ? '' : ' | ' }}
+            }
+          </p>
+          @if (replay.finalState.magic.effects.join(' / '); as magic) {
+            @if (replay.finalState.magic.effects[0] || replay.finalState.magic.effects[1]) {
+              <p>Magic {{ magic }}</p>
+            }
+          }
+        </div>
+      } @else {
+        <p class="hint">If the result is uncertain, close this dialog and enter the observed values under Fairy
+          state.</p>
+        <ul class="notice" aria-live="polite">
+          @for (issue of replay.issues; track $index) {
+            <li>{{ correctionIssue(issue) }}</li>
+          }
+        </ul>
+      }
+    }
+    <div class="actions">
+      <button type="button" (click)="feedingCorrection.close()">Cancel</button>
+      <button
+        type="button"
+        class="primary"
+        [disabled]="preview?.replay?.status !== 'simulated'"
+        (click)="confirmFeedingCorrection(feedingCorrection)"
+      >
+        Record feeding and replan
+      </button>
+    </div>
+  </dialog>
+  <nav class="wizard-nav" aria-label="My Fairy steps">
+    @for (item of wizardSteps; track item.id; let i = $index) {
+      <button
+        type="button"
+        [attr.aria-current]="step() === item.id ? 'step' : null"
+        [attr.aria-controls]="'step-' + item.id"
+        (click)="goToStep(item.id)"
+      >
+        <span class="step-number">{{ i + 1 }}</span
+        ><span
+      ><strong>{{ item.label }}</strong
+      ><small>{{ item.hint }}</small></span
+      >
+      </button>
+    }
+  </nav>
+  <hwh-fairy-state-step [model]="this" />
+  <hwh-fairy-goals-step [model]="this" />
+  <hwh-fairy-resources-step [model]="this" />
+  <hwh-fairy-plan-step
+    [model]="this"
+    (feedingCorrectionRequested)="openFeedingCorrection(feedingCorrection)"
+  />
+</main>

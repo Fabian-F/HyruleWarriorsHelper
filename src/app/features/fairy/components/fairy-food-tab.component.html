@@ -1,0 +1,81 @@
+@let model = food();
+@let value = result();
+<div id="plan-panel-food" role="tabpanel" aria-labelledby="plan-tab-food" [hidden]="!active()">
+  <hwh-fairy-procurement
+    [requirements]="model.requirements()"
+    [remainingInventory]="value.replay.remainingInventory"
+    [requiredPieces]="model.requiredPieces()"
+    [allowFarming]="value.replay.cost.farmedPieces !== undefined"
+    [showDownload]="!model.stale() && !model.busy()"
+    [downloadUrl]="model.procurementDownload()"
+    (openFood)="openFoodDialog($event, foodDialog)"
+  />
+  <hwh-fairy-food-dialog
+    #foodDialog
+    [selectedFood]="selectedFood()"
+    [canEditStock]="
+      model.allowFoodAlternatives() && !model.stale() && value.replay.remainingInventory === null
+    "
+    (updateEnteredStock)="model.updateEnteredStock.emit($event)"
+    (closed)="selectedFoodId.set(null)"
+  >
+    @if (selectedFood(); as food) {
+      @if (!food.crystal && food.quality === 'gold') {
+        @if (
+          model.allowFoodAlternatives() &&
+          !model.busy() &&
+          !model.stale() &&
+          food.missing !== null &&
+          food.missing > 0
+        ) {
+          <div class="food-alternatives missing-food-alternatives">
+            <button
+              type="button"
+              [disabled]="model.missingFoodAlternatives()?.busy"
+              (click)="model.checkMissingFoodAlternatives.emit(food.foodId)"
+            >
+              Find replacements for missing gold
+            </button>
+            @if (model.missingFoodAlternatives(); as scan) {
+              @if (scan.foodId === food.foodId) {
+                <div aria-live="polite">
+                  @if (scan.busy) {
+                    <p>Checking remaining gold feedings...</p>
+                  } @else {
+                    <hwh-fairy-food-replacements
+                      [candidates]="model.missingFoodOptions()"
+                      [showStep]="true"
+                      [editStock]="true"
+                      (updateEnteredStock)="model.updateEnteredStock.emit($event)"
+                      (applyFoodAlternative)="model.applyFoodAlternative.emit($event)"
+                    />
+                  }
+                </div>
+              }
+            }
+          </div>
+        }
+        @if (food.firstStep !== undefined) {
+          <ng-container
+            [ngTemplateOutlet]="foodAlternativeControls"
+            [ngTemplateOutletContext]="{ $implicit: food.firstStep }"
+          />
+        }
+      }
+    }
+  </hwh-fairy-food-dialog>
+</div>
+
+<ng-template #foodAlternativeControls let-index>
+  @if (model.allowFoodAlternatives() && !model.busy() && !model.stale()) {
+    <div class="food-alternatives">
+      <button type="button" (click)="model.checkFoodAlternatives.emit(index)">
+        Check alternatives for {{ model.trainingStepLabel(index) }}
+      </button>
+      <ng-container
+        [ngTemplateOutlet]="alternativesPreview()"
+        [ngTemplateOutletContext]="{ $implicit: index }"
+      />
+    </div>
+  }
+</ng-template>

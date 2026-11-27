@@ -1,0 +1,106 @@
+@if (inline()) {
+  <ng-container [ngTemplateOutlet]="sourceContent" />
+} @else {
+  <details (toggle)="load($any($event.target).open)">
+    <summary>
+      <span class="accordion-heading">{{ name() }} - How to obtain</span>
+    </summary>
+    <div class="accordion-content"><ng-container [ngTemplateOutlet]="sourceContent" /></div>
+  </details>
+}
+
+<ng-template #sourceContent>
+  @if (loading()) {
+    <p role="status">Loading food sources...</p>
+  }
+  @if (failed()) {
+    <p role="status">Food sources could not be loaded.</p>
+    <button type="button" (click)="load(true)">Try again</button>
+  }
+  @if (loaded()) {
+    @if (source(); as value) {
+      <h5>Unlock this food</h5>
+      <p>
+        If not yet unlocked, collect it once from a brown jar at one of these locations and finish
+        the battle. This unlocks the food family for bronze, silver and gold enemy drops.
+      </p>
+      <ul>
+        @for (spot of value.locations; track spot.mapId + '/' + spot.tileId) {
+          <li>
+            <a
+              [queryParams]="notation.linkParams()"
+              [routerLink]="['/maps', spot.mapId, spot.tileId]"
+              target="_blank"
+              rel="noopener"
+            >
+              {{ mapName(spot.mapId) }} - {{ notation.format(spot.tileId) }}</a
+            >
+            - {{ spot.location }}
+          </li>
+        }
+      </ul>
+      <h5>Collect more</h5>
+      <p>
+        These jars always contain gold food. They become available again after further battles. They
+        do not directly provide bronze or silver food.
+      </p>
+      <p>
+        After unlocking the food, the following enemies can drop the required quality. Drops are
+        random; the quality and quantity are not guaranteed.
+      </p>
+      @for (group of drops(); track group.quality) {
+        <h6>{{ inline() ? 'Enemy sources' : group.quality + ' food - enemy sources' }}</h6>
+        <ul>
+          @for (enemy of group.enemies; track enemy.id) {
+            <li>
+              <a
+                [queryParams]="notation.linkParams()"
+                [routerLink]="['/enemies', enemy.id]"
+                target="_blank"
+                rel="noopener"
+              >
+                {{ enemy.name }}{{ inline() ? '' : ' - all known farming locations' }}
+              </a>
+              <ul>
+                @for (spot of enemy.locations; track $index) {
+                  <li>
+                    @if (spot.type === 'adventure') {
+                      <a
+                        [queryParams]="notation.linkParams()"
+                        [routerLink]="['/maps', spot.mapId, spot.tileId]"
+                        target="_blank"
+                        rel="noopener"
+                        >{{ mapName(spot.mapId) }} - {{ notation.format(spot.tileId) }}</a
+                      >
+                    } @else if (spot.type === 'legend') {
+                      <a
+                        [routerLink]="['/legend', spot.missionId]"
+                        [queryParams]="notation.linkParams()"
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        Legend Mode - {{ spot.title }}</a
+                      >
+                    } @else {
+                      Challenge Mode - {{ spot.title }}
+                    }
+                    @if (spot.notes) {
+                      - {{ spot.notes }}
+                    }
+                  </li>
+                }
+              </ul>
+            </li>
+          }
+        </ul>
+      }
+      <p class="metadata">
+        Locations are examples from the enemy farming list, not a ranking of food yield. Minor
+        enemies that only drop bronze food are not included here. Links open in a new tab so your
+        training plan stays available.
+      </p>
+    } @else {
+      <p>No documented sources are available for this food.</p>
+    }
+  }
+</ng-template>

@@ -1,0 +1,71 @@
+@use '../../../shared/styles/cards' as cards;
+
+section {
+  overflow-wrap: anywhere;
+}
+:host > section {
+  border-top: 1px solid var(--surface-border);
+  padding-block-start: 1rem;
+}
+h2 {
+  @include cards.section-heading;
+}
+p,
+li {
+  line-height: 1.6;
+}
+.notice {
+  color: var(--accent-gold);
+  border-left: 3px solid currentColor;
+  padding-left: 1rem;
+}
+.metadata {
+  color: var(--accent-subtle);
+  font-size: 0.85rem;
+}
+.stale {
+  border-color: var(--accent-gold-muted);
+}
+
+[hidden] {
+  display: none !important;
+}
+.result-nav {
+  display: flex;
+  align-items: stretch;
+  gap: 0.25rem;
+  margin: 1.25rem 0 -1px;
+  position: relative;
+  z-index: 1;
+}
+.result-nav button {
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  color: var(--accent-subtle);
+  background: var(--surface-panel);
+  border: 1px solid var(--surface-border);
+  border-radius: 0.5rem 0.5rem 0 0;
+  font: inherit;
+  cursor: pointer;
+}
+.result-nav [aria-selected='true'] {
+  border-bottom-color: var(--surface-base);
+  background: var(--surface-base);
+  color: var(--accent-gold);
+}
+.result-nav button:hover {
+  color: var(--accent-gold);
+}
+.result-nav button:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: -4px;
+}
+@media (max-width: 600px) {
+  .result-nav button {
+    flex: 1 1 0;
+    padding: 0.65rem 0.5rem;
+    font-size: 0.8rem;
+  }
+}

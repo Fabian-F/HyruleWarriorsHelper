@@ -1,0 +1,95 @@
+@let value = result();
+@if (value.status === 'found') {
+  @if (stale()) {
+    <p class="notice" role="status">Inputs have changed. Recalculate before following this plan.</p>
+  }
+  <div class="result-nav" role="tablist" aria-label="Plan views">
+    @for (item of tabs; track item.id; let i = $index) {
+      <button
+        type="button"
+        role="tab"
+        [id]="'plan-tab-' + item.id"
+        [attr.aria-selected]="tab() === item.id"
+        [attr.aria-controls]="'plan-panel-' + item.id"
+        [tabIndex]="tab() === item.id ? 0 : -1"
+        (click)="selectTab(item.id)"
+        (keydown)="tabKey($event, i)"
+      >
+        {{ item.label }}
+      </button>
+    }
+  </div>
+}
+<section
+  [attr.aria-labelledby]="value.status === 'found' ? 'plan-tab-' + tab() : 'fairy-result-heading'"
+  [class.stale]="stale()"
+>
+  @if (value.status === 'found') {
+    <hwh-fairy-training-tab
+      [training]="this"
+      [result]="value"
+      [alternativesPreview]="foodAlternativePreview"
+      [completedHistory]="completedHistory()"
+      [active]="tab() === 'training'"
+    />
+    <hwh-fairy-food-tab
+      [food]="this"
+      [result]="value"
+      [alternativesPreview]="foodAlternativePreview"
+      [active]="tab() === 'food'"
+    />
+  } @else {
+    <h2 id="fairy-result-heading" tabindex="-1">
+      {{
+        value.status === 'incomplete' &&
+        value.issues.length === 1 &&
+        value.issues[0].field === 'magic.tie'
+          ? 'No plan without a magic tie found'
+          : statuses[value.status]
+      }}
+    </h2>
+    @if (value.status === 'search-limit') {
+      @if (value.searchMethod === 'guided-phases') {
+        <p>
+          No complete route was found with this feeding policy and the selected limits. Other food
+          orders may work. Continue searching if offered, or adjust your goals or resources.
+        </p>
+      } @else {
+        <p>
+          No plan was found within this search. Reachability is still unknown. Continue searching if
+          offered, or adjust your goals or resources.
+        </p>
+      }
+    }
+    @if (value.status === 'unreachable-within-limits') {
+      <p>
+        No solution exists in this bounded search space. This does not prove that your goal is
+        impossible beyond these limits.
+      </p>
+    }
+    <ul>
+      @for (issue of value.issues; track $index) {
+        <li>{{ describeIssue(issue) }}</li>
+      }
+    </ul>
+  }
+  <hwh-fairy-details-tab
+    [result]="value"
+    [active]="tab() === 'details'"
+    [restored]="restored()"
+    [busy]="busy()"
+    [ratioSearch]="ratioSearch()"
+  />
+</section>
+
+<ng-template #foodAlternativePreview let-index>
+  @if (foodAlternatives()?.index === index) {
+    <div class="step-alternative-preview" aria-live="polite">
+      <hwh-fairy-food-replacements
+        [candidates]="stepFoodOptions()"
+        (updateEnteredStock)="updateEnteredStock.emit($event)"
+        (applyFoodAlternative)="applyFoodAlternative.emit($event)"
+      />
+    </div>
+  }
+</ng-template>

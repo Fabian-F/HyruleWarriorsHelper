@@ -1,0 +1,206 @@
+@let page = model();
+<div id="step-goals" class="step-view" [hidden]="page.step() !== 'goals'">
+  <section class="panel" aria-labelledby="fairy-goal-heading">
+    <h2 id="fairy-goal-heading" tabindex="-1">2 - Training goals</h2>
+    <p class="step-intro">
+      Select skills, magic effects and a minimum final level. Learned and equipped skills are
+      separate targets.
+    </p>
+    <div class="goal-summary" aria-live="polite">
+      <small>Selected goals</small><strong>{{ page.goalSummary() }}</strong>
+    </div>
+    <section class="goal-presets" aria-labelledby="goal-presets-heading">
+      <h3 id="goal-presets-heading">Goal presets</h3>
+      <p class="hint">
+        Applying a preset replaces the settings below. Individual goals remain editable.
+      </p>
+      @for (suggestion of page.suggestedBuilds; track suggestion.id) {
+        <article class="goal-preset">
+          <div>
+            <h4>{{ suggestion.name }}</h4>
+            <p>{{ suggestion.description }}</p>
+            <details>
+              <summary>Preset details</summary>
+              <p class="hint">{{ suggestion.guidance }}</p>
+            </details>
+          </div>
+          <button type="button" (click)="page.applyBuild(suggestion.id)">
+            Use {{ suggestion.name }}
+          </button>
+        </article>
+      }
+    </section>
+    <div class="goal-grid">
+      <section class="goal-card">
+        <h3>Learn skills</h3>
+        <p class="hint">Permanently learn any number of skills. Already learned skills are kept.</p>
+        <label class="check"
+          ><input
+            type="checkbox"
+            [ngModel]="page.allSkills()"
+            (ngModelChange)="page.allSkills.set($event); page.changed()"
+          />Learn all 39 skills</label
+        >
+        @if (!page.allSkills()) {
+          <label
+            >Find a learning goal<input
+              type="search"
+              [ngModel]="page.skillQuery()"
+              (ngModelChange)="page.skillQuery.set($event)"
+              placeholder="Skill or description"
+          /></label>
+          <div class="choices skill-goals skill-list">
+            @for (skill of page.visibleSkills(); track skill.id) {
+              <label
+                class="check"
+                [title]="page.requiredForEquipment(skill.id) ? 'Required for equipped goal' : ''"
+                ><input
+                  type="checkbox"
+                  [ngModel]="
+                    page.targetSkills().includes(skill.id) || page.requiredForEquipment(skill.id)
+                  "
+                  [disabled]="page.requiredForEquipment(skill.id)"
+                  (ngModelChange)="page.toggleTarget(skill.id, $event)"
+                /><span
+                  ><strong>{{ skill.name }}</strong
+                  ><small>{{ skill.description }}</small>
+                  @if (page.requiredForEquipment(skill.id)) {
+                    <small>Required for equipped goal</small>
+                  }
+                </span></label
+              >
+            } @empty {
+              <p>No matching skills.</p>
+            }
+          </div>
+          <div class="selected-skills">
+            @for (skill of page.selectedSkills(); track skill.id) {
+              <button
+                type="button"
+                (click)="page.toggleTarget(skill.id, false)"
+                [disabled]="page.requiredForEquipment(skill.id)"
+                [title]="
+                  page.requiredForEquipment(skill.id)
+                    ? 'Required for equipped goal'
+                    : 'Remove learning goal'
+                "
+                [attr.aria-label]="
+                  page.requiredForEquipment(skill.id)
+                    ? skill.name + ': required for equipped goal'
+                    : 'Remove ' + skill.name
+                "
+              >
+                {{ skill.name }}
+                @if (page.requiredForEquipment(skill.id)) {
+                  <span>(equipped)</span>
+                } @else {
+                  <hwh-icon name="close" />
+                }
+              </button>
+            }
+          </div>
+        }
+      </section>
+      <section class="goal-card">
+        <h3>Fairy magic</h3>
+        <p class="hint">
+          Finish with two magic effects. Choose the same effect twice for a double effect.
+        </p>
+        <label class="check"
+          ><input
+            type="checkbox"
+            [ngModel]="page.targetMagic()"
+            (ngModelChange)="page.targetMagic.set($event); page.changed()"
+          />Finish with a specific magic pair</label
+        >
+        @if (page.targetMagic()) {
+          <button
+            type="button"
+            (click)="page.firstMagic.set('bombos'); page.secondMagic.set('bombos'); page.changed()"
+          >
+            Double Bombos
+          </button>
+          <div class="fields">
+            <label
+              >First effect<select
+                [ngModel]="page.firstMagic()"
+                (ngModelChange)="page.firstMagic.set($event); page.changed()"
+              >
+                @for (effect of page.magicEffects; track effect) {
+                  <option [ngValue]="effect">{{ effect }}</option>
+                }
+              </select></label
+            >
+            <label
+              >Second effect<select
+                [ngModel]="page.secondMagic()"
+                (ngModelChange)="page.secondMagic.set($event); page.changed()"
+              >
+                @for (effect of page.magicEffects; track effect) {
+                  <option [ngValue]="effect">{{ effect }}</option>
+                }
+              </select></label
+            >
+          </div>
+        }
+        <h3>Final level</h3>
+        <p class="hint">Optional minimum level at the end of the plan.</p>
+        <label
+          >Minimum final level (optional)
+          <hwh-number-input
+            min="1"
+            max="99"
+            [ngModel]="page.targetLevel()"
+            (ngModelChange)="page.targetLevel.set($event); page.changed()"
+            placeholder="No level goal"
+          />
+        </label>
+      </section>
+      <section class="goal-card">
+        <h3>Equipped skills</h3>
+        <p class="hint">
+          Reserve enough skill slots at the final level. You can learn more than four skills
+          overall.
+        </p>
+        <label class="check"
+          ><input
+            type="checkbox"
+            [ngModel]="page.build()"
+            (ngModelChange)="page.build.set($event); page.changed()"
+          />Finish with selected skills equipped</label
+        >
+        @if (page.build()) {
+          <p>{{ page.equippedSkills().length }} / 4 equipped goals</p>
+          <div class="choices skill-list">
+            @for (skill of page.skills; track skill.id) {
+              <label class="check"
+                ><input
+                  type="checkbox"
+                  [ngModel]="page.equippedSkills().includes(skill.id)"
+                  (ngModelChange)="page.toggleEquipped(skill.id, $event)"
+                  [disabled]="
+                    page.equippedSkills().length >= 4 && !page.equippedSkills().includes(skill.id)
+                  "
+                />{{ skill.name }}</label
+              >
+            }
+          </div>
+          <p class="hint">
+            Selected equipped skills are included in learning goals automatically and cannot be
+            removed there while required for equipment.
+          </p>
+        }
+      </section>
+    </div>
+  </section>
+  <div class="step-actions">
+    <button type="button" (click)="page.goToStep('fairy', true)">
+      <hwh-icon class="back-arrow" name="arrow" />
+      Fairy state
+    </button>
+    <button type="button" class="primary next" (click)="page.goToStep('resources', true)">
+      Next: Resources &amp; Settings
+      <hwh-icon name="arrow" />
+    </button>
+  </div>
+</div>

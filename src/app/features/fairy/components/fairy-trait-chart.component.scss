@@ -1,0 +1,163 @@
+:host {
+  display: block;
+}
+.chart-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.9fr);
+  gap: 2rem;
+  align-items: center;
+}
+figure {
+  margin: 0;
+  min-width: 0;
+}
+svg {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+.grid {
+  fill: none;
+  stroke: var(--surface-border);
+}
+.axis {
+  stroke: var(--surface-border);
+}
+.shape {
+  fill: #6bdec34d;
+  stroke: #80e5cb;
+  stroke-width: 2;
+  pointer-events: none;
+}
+.value {
+  fill: #80e5cb;
+}
+.bound {
+  fill: var(--surface-base);
+  stroke: var(--accent-gold);
+  stroke-width: 2;
+  stroke-dasharray: 3 2;
+}
+.axis-label {
+  cursor: grab;
+  touch-action: none;
+  transition: transform 160ms ease-out;
+}
+.axis-label rect {
+  fill: var(--surface-panel);
+  stroke: var(--surface-border);
+}
+.axis-label.swap-preview rect {
+  stroke: var(--accent-gold);
+  stroke-width: 2;
+}
+text {
+  fill: var(--white);
+  font-size: 14px;
+  text-transform: capitalize;
+}
+.label-value {
+  fill: var(--accent-gold);
+  font-weight: 600;
+}
+
+figcaption,
+p {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--accent-subtle);
+}
+h3 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+ol {
+  list-style: none;
+  padding: 0;
+}
+li {
+  cursor: grab;
+}
+.trait-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--surface-border);
+  padding: 0.5rem 0;
+}
+.reordering .trait-row {
+  background: var(--surface-base);
+  pointer-events: none;
+  transition: transform 160ms ease-out;
+}
+strong {
+  flex: 1;
+  text-transform: capitalize;
+  font-size: 0.9rem;
+}
+.reading {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-gold);
+}
+button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.5rem;
+  background: var(--surface-base);
+  color: var(--white);
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+button:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+.dragging {
+  z-index: 1;
+  outline: 1px dashed var(--accent-gold);
+  outline-offset: -1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .axis-label,
+  .reordering .trait-row {
+    transition: none;
+  }
+}
+.status {
+  min-height: 1.5em;
+}
+@media (max-width: 760px) {
+  .chart-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+  svg {
+    max-width: 24rem;
+  }
+}
+
+@media (max-width: 600px) {
+  text {
+    font-size: 18px;
+  }
+}
+
+hwh-icon {
+  color: inherit;
+}
+.up-arrow {
+  transform: rotate(-90deg);
+}
+.down-arrow {
+  transform: rotate(90deg);
+}
