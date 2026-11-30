@@ -11,8 +11,8 @@ export const lakeHyliaMap = {
   viewBox: { x: 162, y: 49, width: 455, height: 670 },
   keeps: [
     {
-      id: 'kings-hall',
-      name: "King's Hall",
+      id: 'mine-keep',
+      name: 'Mine Keep',
       bounds: { x: 462 / 768, y: 102 / 768, width: 56 / 768, height: 56 / 768 },
     },
     {
