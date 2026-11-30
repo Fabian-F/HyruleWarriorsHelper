@@ -1234,8 +1234,8 @@ export const terminaMap = {
             type: 'fairy',
             content: { kind: 'fairy-clothing', clothingId: 'top-deku-dress' },
             text: 'Fairy Top - Deku Dress',
-            location: 'Mine Keep',
-            keepId: 'mine-keep',
+            location: "King's Hall",
+            keepId: 'kings-hall',
           },
           {
             type: 'fairy',
