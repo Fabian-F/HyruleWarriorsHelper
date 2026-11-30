@@ -1677,8 +1677,8 @@ export const masterQuestMap = {
             type: 'fairy',
             content: { kind: 'fairy-clothing', clothingId: 'bottom-skyloft-skirt' },
             text: 'Fairy Bottoms - Skyloft Skirt',
-            location: 'Mine Keep',
-            keepId: 'mine-keep',
+            location: "King's Hall",
+            keepId: 'kings-hall',
           },
           {
             type: 'fairy',
