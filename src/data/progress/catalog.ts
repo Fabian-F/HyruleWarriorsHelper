@@ -8905,7 +8905,7 @@ const entries10: readonly ProgressEntry[] = [
       {
         source: { type: 'adventure', mapId: 'master-quest', tileId: 'E6' },
         kind: 'treasure',
-        detail: "King's Hall",
+        detail: 'Mine Keep',
       },
       {
         source: { type: 'adventure', mapId: 'master-quest', tileId: 'K4' },
@@ -8992,7 +8992,7 @@ const entries10: readonly ProgressEntry[] = [
       {
         source: { type: 'adventure', mapId: 'adventure', tileId: 'J5' },
         kind: 'treasure',
-        detail: "King's Hall",
+        detail: 'Mine Keep',
       },
     ],
   },
@@ -9804,7 +9804,7 @@ const entries11: readonly ProgressEntry[] = [
       {
         source: { type: 'adventure', mapId: 'termina', tileId: 'G8' },
         kind: 'treasure',
-        detail: "King's Hall",
+        detail: 'Mine Keep',
       },
     ],
   },
@@ -14649,7 +14649,7 @@ const entries14: readonly ProgressEntry[] = [
       {
         source: { type: 'adventure', mapId: 'koholint-island', tileId: 'L2' },
         kind: 'treasure',
-        detail: "King's Hall",
+        detail: 'Mine Keep',
       },
     ],
   },
@@ -19875,7 +19875,7 @@ const entries19: readonly ProgressEntry[] = [
       {
         source: { type: 'adventure', mapId: 'adventure', tileId: 'P6' },
         kind: 'treasure',
-        detail: "King's Hall",
+        detail: 'Mine Keep',
       },
     ],
   },

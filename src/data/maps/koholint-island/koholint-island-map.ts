@@ -1120,7 +1120,7 @@ export const koholintIslandMap = {
             occurrenceId: 'heart-container-1',
             characterId: 'tetra',
             location: 'Mine Keep',
-            keepId: 'kings-hall',
+            keepId: 'mine-keep',
           },
         ],
         skulltulas: [
@@ -2720,8 +2720,8 @@ export const koholintIslandMap = {
             type: 'heart-container',
             occurrenceId: 'heart-container-1',
             characterId: 'marin',
-            location: "King's Hall",
-            keepId: 'kings-hall',
+            location: 'Mine Keep',
+            keepId: 'mine-keep',
           },
           {
             type: 'fairy',
@@ -3457,7 +3457,7 @@ export const koholintIslandMap = {
             content: { kind: 'fairy-clothing', clothingId: 'decoration-musical-aura' },
             text: 'Fairy Decoration - Musical Aura',
             location: 'Mine Keep',
-            keepId: 'kings-hall',
+            keepId: 'mine-keep',
           },
           {
             type: 'fairy',
