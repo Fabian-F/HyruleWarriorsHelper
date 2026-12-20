@@ -38,8 +38,8 @@ export interface MapSize {
 }
 
 export function getMapSize(mapDefinition: MapDefinition): MapSize {
-  let heighestRow = 0;
-  let heighestColumn = 0;
+  let highestRow = 0;
+  let highestColumn = 0;
 
   const tileIds = [
     ...mapDefinition.tiles.map((tile) => tile.id),
@@ -48,16 +48,16 @@ export function getMapSize(mapDefinition: MapDefinition): MapSize {
   tileIds.forEach((id) => {
     const coordinates = getTileCoordinates(id);
 
-    if (coordinates.row > heighestRow) {
-      heighestRow = coordinates.row;
+    if (coordinates.row > highestRow) {
+      highestRow = coordinates.row;
     }
-    if (coordinates.column > heighestColumn) {
-      heighestColumn = coordinates.column;
+    if (coordinates.column > highestColumn) {
+      highestColumn = coordinates.column;
     }
   });
 
   return {
-    rows: heighestRow + 1,
-    columns: heighestColumn + 1,
+    rows: highestRow + 1,
+    columns: highestColumn + 1,
   };
 }

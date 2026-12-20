@@ -18,7 +18,7 @@ export const outfits = [
   { id: 'era-of-twilight-armor', name: 'Era of Twilight Armor' },
   { id: 'era-of-twilight-robes', name: 'Era of Twilight Robes' },
   { id: 'era-of-twilight-tunic', name: 'Era of Twilight Tunic' },
-  { id: 'fierce-diety-link-costume', name: 'Fierce Diety Link Costume' },
+  { id: 'fierce-deity-link-costume', name: 'Fierce Deity Link Costume' },
   { id: 'giants-mask-costume', name: "Giant's Mask Costume" },
   { id: 'goron-mask-costume', name: 'Goron Mask Costume' },
   { id: 'goron-tunic', name: 'Goron Tunic' },

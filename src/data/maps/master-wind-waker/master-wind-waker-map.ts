@@ -646,7 +646,7 @@ export const masterWindWakerMap = {
             type: 'outfit',
             characterId: 'darunia',
             outfitId: 'standard-outfit-wind-waker',
-            outfitName: 'Standard Outift (Wind Waker)',
+            outfitName: 'Standard Outfit (Wind Waker)',
           },
           {
             type: 'item-card',
@@ -2451,7 +2451,7 @@ export const masterWindWakerMap = {
         minutes: 15,
         damage: 149,
       },
-      additionalRule: 'Engless Night Rule: No Healing!',
+      additionalRule: 'Endless Night Rule: No Healing!',
       blockades: [],
       quizAnswers: ['lizalfos', 'wizzro', 'cia'],
       search: [],
@@ -2495,7 +2495,7 @@ export const masterWindWakerMap = {
         minutes: 15,
         damage: 199,
       },
-      additionalRule: 'Engless Night Rule: No Special Attacks!',
+      additionalRule: 'Endless Night Rule: No Special Attacks!',
       blockades: [],
       search: [
         {
@@ -2533,7 +2533,7 @@ export const masterWindWakerMap = {
         minutes: 15,
         damage: 199,
       },
-      additionalRule: 'Engless Night Rule: No Fairy Magic!',
+      additionalRule: 'Endless Night Rule: No Fairy Magic!',
       blockades: ['south'],
       search: [
         {
@@ -3102,7 +3102,7 @@ export const masterWindWakerMap = {
     {
       id: 'K1',
       battleAreaId: 'death-mountain',
-      challenge: "Challenge Battle: Put an end to the enemy's divisibe plan! Lv.5",
+      challenge: "Challenge Battle: Put an end to the enemy's divisive plan! Lv.5",
       difficulty: 'red',
       rewards: {
         aRank: {

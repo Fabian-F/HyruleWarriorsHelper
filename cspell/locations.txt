@@ -4,3 +4,10 @@ Koholint
 Snowhead
 Skyloft
 Kokiri
+Cliffside
+Eldin
+Faron
+Northmost
+Phirone
+Ranelle
+Zephir

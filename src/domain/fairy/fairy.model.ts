@@ -79,7 +79,7 @@ export type FairyClothingId =
   | 'decoration-destiny-necklace'
   | 'decoration-dreamer-aura'
   | 'decoration-farores-aura'
-  | 'decoration-fierce-diety-facepaint'
+  | 'decoration-fierce-deity-facepaint'
   | 'decoration-goron-facepaint'
   | 'decoration-insect-aura'
   | 'decoration-island-aura'

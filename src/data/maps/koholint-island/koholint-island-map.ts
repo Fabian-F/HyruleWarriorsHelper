@@ -256,7 +256,7 @@ export const koholintIslandMap = {
             type: 'outfit',
             characterId: 'zant',
             outfitId: 'standard-outfit-koholint',
-            outfitName: 'Standard Outift (Koholint)',
+            outfitName: 'Standard Outfit (Koholint)',
           },
           {
             type: 'item-card',
@@ -1106,6 +1106,7 @@ export const koholintIslandMap = {
     {
       id: 'E5',
       battleAreaId: 'lake-hylia',
+      keepNameOverrides: { 'kings-hall': 'Mine Keep' },
       challenge: 'Adventure Battle: Defeat the commanders of two armies! Lv.1',
       difficulty: 'yellow',
       rewards: {
@@ -1663,6 +1664,7 @@ export const koholintIslandMap = {
         ],
       },
       requirements: {
+        kills: 1200,
         minutes: 15,
         damage: 149,
       },
@@ -2570,7 +2572,7 @@ export const koholintIslandMap = {
         ],
       },
       requirements: {
-        kills: 1299,
+        kills: 1200,
         minutes: 15,
         damage: 149,
       },
@@ -2621,7 +2623,7 @@ export const koholintIslandMap = {
     {
       id: 'K5',
       battleAreaId: 'faron-woods',
-      challenge: 'Adventure Battle: Defeat the warrriors of Twilight! Lv.1',
+      challenge: 'Adventure Battle: Defeat the warriors of Twilight! Lv.1',
       difficulty: 'purple',
       rewards: {},
       requirements: {
@@ -3429,6 +3431,7 @@ export const koholintIslandMap = {
     {
       id: 'N5',
       battleAreaId: 'lake-hylia',
+      keepNameOverrides: { 'kings-hall': 'Mine Keep' },
       challenge: "Adventure Battle: Take on the warriors of Majora's Mask! Lv.2",
       difficulty: 'blue',
       rewards: {

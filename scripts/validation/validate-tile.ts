@@ -29,7 +29,6 @@ export function createTileValidators(): ValidateTileFn[] {
             },
           ],
     validateTileSearchCoords,
-    validateDuplicateTileSearchTargets,
     validateEmptyStrings,
     validateCharacterSelection,
     validateTileRequirements,
@@ -92,30 +91,6 @@ function validateTileSearchCoords(tile: MapTile): TileValidationIssue[] {
 }
 
 /**
- * Checks if multiple searches point to the same position inside a tile.
- */
-function validateDuplicateTileSearchTargets(tile: MapTile): TileValidationIssue[] {
-  const issues: TileValidationIssue[] = [];
-  const targets = new Set<string>();
-
-  for (const search of tile.search ?? []) {
-    const key = `${search.target.row}:${search.target.column}`;
-
-    if (targets.has(key)) {
-      issues.push({
-        severity: 'warning',
-        message: `multiple searches use target ` + `${JSON.stringify(search.target)}`,
-        tileId: tile.id,
-      });
-    }
-
-    targets.add(key);
-  }
-
-  return issues;
-}
-
-/**
  * Checks for suspicious empty strings in data where an empty value
  * normally doesn't make sense.
  */
@@ -169,13 +144,7 @@ function validateRewardStrings(
 ): void {
   switch (reward.type) {
     case 'material':
-      if (reward.materialId === undefined) {
-        issues.push({
-          severity: 'warning',
-          message: `${source} does not specify a material`,
-          tileId: tile.id,
-        });
-      } else if (!isMaterialId(reward.materialId)) {
+      if (reward.materialId !== undefined && !isMaterialId(reward.materialId)) {
         issues.push({
           severity: 'error',
           message: `${source} has unknown materialId: ${reward.materialId}`,

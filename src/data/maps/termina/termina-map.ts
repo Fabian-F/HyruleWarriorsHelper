@@ -247,8 +247,8 @@ export const terminaMap = {
           {
             type: 'outfit',
             characterId: 'link',
-            outfitId: 'fierce-diety-link-costume',
-            outfitName: 'Fierce Diety Link Costume',
+            outfitId: 'fierce-deity-link-costume',
+            outfitName: 'Fierce Deity Link Costume',
           },
           {
             type: 'item-card',
@@ -300,8 +300,8 @@ export const terminaMap = {
         treasure: [
           {
             type: 'fairy',
-            content: { kind: 'fairy-clothing', clothingId: 'decoration-fierce-diety-facepaint' },
-            text: 'Fairy Decoration - Fierce Diety Facepaint',
+            content: { kind: 'fairy-clothing', clothingId: 'decoration-fierce-deity-facepaint' },
+            text: 'Fairy Decoration - Fierce Deity Facepaint',
             location: 'North Square',
             keepId: 'north-square',
           },

@@ -36,6 +36,7 @@ export type Reward =
     }
   | {
       readonly type: 'material';
+      /** Omitted when the reward guarantees a material but the drop is random. */
       readonly materialId?: MaterialId;
     }
   | {

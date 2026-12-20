@@ -3590,7 +3590,7 @@ export const masterQuestMap = {
       },
       requirements: {
         minutes: 7,
-        damage: 199,
+        damage: 149,
       },
       additionalRule: 'Master Quest Rule: No Healing!',
       blockades: ['south'],

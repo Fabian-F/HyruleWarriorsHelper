@@ -24,11 +24,18 @@ export async function validateCharacters(): Promise<ValidationIssue[]> {
     severity: 'error',
     message,
   }));
-  for (const discrepancy of badgeRequirementsSource.totalDiscrepancies) {
-    issues.push({
-      severity: 'warning',
-      message: `Badge source TOTAL mismatch for ${discrepancy.materialId}: source ${discrepancy.sourceTotal}, character rows ${discrepancy.characterSum}; character values preserved.`,
-    });
+  for (const { materialId, quantity } of badgeRequirementsSource.verifiedTotals) {
+    const total = characterBadgeRequirements.reduce(
+      (sum, entry) =>
+        sum + (entry.materials.find((item) => item.materialId === materialId)?.quantity ?? 0),
+      0,
+    );
+    if (total !== quantity) {
+      issues.push({
+        severity: 'warning',
+        message: `Badge total for ${materialId} is ${total}, expected ${quantity}.`,
+      });
+    }
   }
   const error = (message: string) => issues.push({ severity: 'error', message });
   const image = (path: string) => {

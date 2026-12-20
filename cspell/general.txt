@@ -40,3 +40,8 @@ Gero
 Odolwa
 Gerudo
 Greatfish
+arank
+playstyle
+respawning
+unlockable
+unlockables

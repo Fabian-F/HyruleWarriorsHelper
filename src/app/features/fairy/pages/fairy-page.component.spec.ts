@@ -716,7 +716,7 @@ describe('My Fairy generator page integration', () => {
     expect(restored.historySteps()).toEqual(page.historySteps());
   });
 
-  it('rejects malformed or unsimulatable execution history', () => {
+  it('rejects execution history that is malformed or cannot be simulated', () => {
     const { page, workers } = setup();
     page.targetLevel.set(2);
     page.toggleFood('weird-egg-bronze', true);

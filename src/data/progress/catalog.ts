@@ -8594,7 +8594,7 @@ const entries10: readonly ProgressEntry[] = [
       {
         source: { type: 'adventure', mapId: 'adventure', tileId: 'N3' },
         kind: 'treasure',
-        detail: 'West Boulder Keep',
+        detail: 'W. Boulder Keep',
       },
       {
         source: { type: 'adventure', mapId: 'adventure', tileId: 'O6' },
@@ -9062,10 +9062,10 @@ const entries10: readonly ProgressEntry[] = [
     ],
   },
   {
-    key: 'fairy-clothing:decoration-fierce-diety-facepaint',
-    canonicalKey: 'fairy-clothing:decoration-fierce-diety-facepaint',
+    key: 'fairy-clothing:decoration-fierce-deity-facepaint',
+    canonicalKey: 'fairy-clothing:decoration-fierce-deity-facepaint',
     category: 'fairy-clothing',
-    label: 'Fierce Diety Facepaint',
+    label: 'Fierce Deity Facepaint',
     locations: [
       {
         source: { type: 'adventure', mapId: 'termina', tileId: 'C1' },
@@ -14848,7 +14848,7 @@ const entries14: readonly ProgressEntry[] = [
         source: { type: 'legend', missionId: 'a-new-disturbance' },
         kind: 'treasure',
         detail:
-          'Bomb a boulder in a dead end found by taking an offshoot path north of the Star Island Keep.',
+          'Bomb a boulder in a dead end found by taking an offshoot path north of the Star Island.',
       },
     ],
   },
@@ -15005,7 +15005,7 @@ const entries14: readonly ProgressEntry[] = [
       {
         source: { type: 'legend', missionId: 'march-of-the-demon-king' },
         kind: 'treasure',
-        detail: 'Bomb the boulder in the Fairy Keep.',
+        detail: 'Bomb the boulder in the Fairy Fountain.',
       },
     ],
   },
@@ -15146,7 +15146,7 @@ const entries14: readonly ProgressEntry[] = [
       {
         source: { type: 'legend', missionId: 'the-invasion-begins' },
         kind: 'treasure',
-        detail: 'Bomb a boulder found east of Hyrule Castle Keep just past the empty room.',
+        detail: 'Bomb a boulder found east of Hyrule Castle just past the empty room.',
       },
     ],
   },
@@ -15203,7 +15203,7 @@ const entries14: readonly ProgressEntry[] = [
       {
         source: { type: 'legend', missionId: 'the-shadow-king' },
         kind: 'treasure',
-        detail: 'Bomb the boulder east of the Enemy Keep.',
+        detail: 'Bomb the boulder east of the Enemy Base.',
       },
     ],
   },
@@ -19655,7 +19655,7 @@ const entries19: readonly ProgressEntry[] = [
       {
         source: { type: 'adventure', mapId: 'adventure', tileId: 'L1' },
         kind: 'treasure',
-        detail: 'Stronghold Keep',
+        detail: 'Stronghold',
       },
     ],
   },
@@ -20045,7 +20045,7 @@ const entries19: readonly ProgressEntry[] = [
       {
         source: { type: 'legend', missionId: 'a-new-disturbance' },
         kind: 'treasure',
-        detail: 'Capture the Star Island Keep.',
+        detail: 'Capture the Star Island.',
       },
     ],
   },
@@ -20283,7 +20283,7 @@ const entries19: readonly ProgressEntry[] = [
       {
         source: { type: 'legend', missionId: 'the-demon-lord-s-plan' },
         kind: 'treasure',
-        detail: 'Capture the East Temple.',
+        detail: 'Capture the East Temple Keep.',
       },
     ],
   },
@@ -20339,7 +20339,7 @@ const entries19: readonly ProgressEntry[] = [
       {
         source: { type: 'legend', missionId: 'the-invasion-begins' },
         kind: 'treasure',
-        detail: 'Capture the Goddess Fountain Keep.',
+        detail: 'Capture the Fairy Fountain.',
       },
     ],
   },
@@ -21522,10 +21522,10 @@ const entries20: readonly ProgressEntry[] = [
     locations: [{ source: { type: 'adventure', mapId: 'twilight', tileId: 'F5' }, kind: 'clear' }],
   },
   {
-    key: 'outfit:link:fierce-diety-link-costume',
-    canonicalKey: 'outfit:link:fierce-diety-link-costume',
+    key: 'outfit:link:fierce-deity-link-costume',
+    canonicalKey: 'outfit:link:fierce-deity-link-costume',
     category: 'outfit',
-    label: 'Fierce Diety Link Costume',
+    label: 'Fierce Deity Link Costume',
     characterId: 'link',
     locations: [{ source: { type: 'adventure', mapId: 'termina', tileId: 'B3' }, kind: 'clear' }],
   },

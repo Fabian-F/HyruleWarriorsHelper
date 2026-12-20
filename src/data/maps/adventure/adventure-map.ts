@@ -3653,7 +3653,7 @@ export const adventureMap = {
     {
       id: 'K8',
       battleAreaId: 'temple-of-souls',
-      challenge: 'Challenge Battle: Watch out! All atacks are devastating! Lv.11',
+      challenge: 'Challenge Battle: Watch out! All attacks are devastating! Lv.11',
       difficulty: 'blue',
       rewards: {
         aRank: {
@@ -3681,7 +3681,6 @@ export const adventureMap = {
     {
       id: 'L1',
       battleAreaId: 'death-mountain',
-      keepNameOverrides: { 'stronghold': "Stronghold Keep" },
       challenge: 'Adventure Battle: Defeat the mountain beast!',
       difficulty: 'yellow',
       rewards: {
@@ -3703,7 +3702,7 @@ export const adventureMap = {
             type: 'heart-piece',
             occurrenceId: 'heart-piece-1',
             characterId: 'skull-kid',
-            location: 'Stronghold Keep',
+            location: 'Stronghold',
             keepId: 'stronghold',
           },
         ],
@@ -4429,7 +4428,7 @@ export const adventureMap = {
       requirements: {
         kills: 1600,
         minutes: 15,
-        damage: 149,
+        damage: 199,
       },
       search: [
         {
@@ -4473,7 +4472,7 @@ export const adventureMap = {
             type: 'fairy',
             content: { kind: 'fairy-clothing', clothingId: 'accessory-zora-earrings' },
             text: 'Fairy Accessory - Zora Earrings',
-            location: 'West Boulder Keep',
+            location: 'W. Boulder Keep',
             keepId: 'west-boulder-keep',
           },
         ],

@@ -16,7 +16,7 @@ export type OutfitId =
   | 'era-of-twilight-armor'
   | 'era-of-twilight-robes'
   | 'era-of-twilight-tunic'
-  | 'fierce-diety-link-costume'
+  | 'fierce-deity-link-costume'
   | 'giants-mask-costume'
   | 'goron-mask-costume'
   | 'goron-tunic'

@@ -80,7 +80,7 @@ export const fairyClothing = [
   { id: 'decoration-destiny-necklace', name: 'Destiny Necklace', slot: 'decoration' },
   { id: 'decoration-dreamer-aura', name: 'Dreamer Aura', slot: 'decoration' },
   { id: 'decoration-farores-aura', name: "Farore's Aura", slot: 'decoration' },
-  { id: 'decoration-fierce-diety-facepaint', name: 'Fierce Diety Facepaint', slot: 'decoration' },
+  { id: 'decoration-fierce-deity-facepaint', name: 'Fierce Deity Facepaint', slot: 'decoration' },
   { id: 'decoration-goron-facepaint', name: 'Goron Facepaint', slot: 'decoration' },
   { id: 'decoration-insect-aura', name: 'Insect Aura', slot: 'decoration' },
   { id: 'decoration-island-aura', name: 'Island Aura', slot: 'decoration' },

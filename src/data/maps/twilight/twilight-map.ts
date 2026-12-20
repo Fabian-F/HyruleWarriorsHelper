@@ -3533,7 +3533,7 @@ export const twilightMap = {
           {
             id: 'skulltula-1',
             description:
-              'KO 1000 enemies. Located in the path north then west from the Tunnel Square before the dropoff.',
+              'KO 1000 enemies. Located in the path north then west from the Tunnel Square before the drop-off.',
           },
           {
             id: 'skulltula-2',

@@ -31,7 +31,34 @@
       "name": "hyrule-warriors",
       "path": "./cspell/general.txt",
       "addWords": true
+    },
+    {
+      "name": "project",
+      "path": "./cspell/project.txt",
+      "addWords": true
     }
   ],
-  "dictionaries": ["characters", "enemies", "items", "locations", "materials", "hyrule-warriors"]
+  "dictionaries": [
+    "characters",
+    "enemies",
+    "items",
+    "locations",
+    "materials",
+    "hyrule-warriors",
+    "project"
+  ],
+  "overrides": [
+    {
+      "filename": "src/app/features/fairy/screenshot-import/fairy-digit-templates.ts",
+      "ignoreRegExpList": [
+        "/'[A-Za-z0-9+/]{36}'/g"
+      ]
+    },
+    {
+      "filename": "src/**/*.ts",
+      "ignoreRegExpList": [
+        "/\\b(?:great-fairys-tears|top-witchs-dress)\\b/g"
+      ]
+    }
+  ]
 }

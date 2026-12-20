@@ -301,7 +301,7 @@ export const loruleMap = {
         ],
       },
       requirements: {
-        kills: 1200,
+        kills: 1600,
         minutes: 15,
         damage: 199,
       },
@@ -2707,7 +2707,7 @@ export const loruleMap = {
         ],
       },
       requirements: {
-        kills: 1200,
+        kills: 1600,
         minutes: 15,
         damage: 199,
       },
@@ -2738,7 +2738,7 @@ export const loruleMap = {
       difficulty: 'red',
       rewards: {},
       requirements: {
-        kills: 1200,
+        kills: 1600,
         minutes: 15,
         damage: 199,
       },
@@ -3687,7 +3687,7 @@ export const loruleMap = {
             type: 'outfit',
             characterId: 'ruto',
             outfitId: 'standard-outfit-lorule',
-            outfitName: 'Standard Outift (Lorule)',
+            outfitName: 'Standard Outfit (Lorule)',
           },
           {
             type: 'item-card',

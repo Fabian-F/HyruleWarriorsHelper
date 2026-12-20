@@ -4222,7 +4222,7 @@ export const grandTravelsMap = {
           {
             type: 'fairy',
             content: { kind: 'fairy-food', foodId: 'great-fairys-tears' },
-            text: 'Fairy Food - Great Fairys Tears',
+            text: "Fairy Food - Great Fairy's Tears",
             location: 'Eastern Tree [Pot]',
             keepId: 'eastern-tree',
           },

@@ -12,7 +12,7 @@ export const forsakenFortressMap = {
   keeps: [
     {
       id: 'star-island',
-      name: 'Star Island',
+      name: 'Star Island Keep',
       bounds: { x: 198 / 768, y: 632 / 768, width: 56 / 768, height: 56 / 768 },
     },
     {
@@ -57,7 +57,7 @@ export const forsakenFortressMap = {
     },
     {
       id: 'windfall-island',
-      name: 'Windfall Island',
+      name: 'Windfall Shops',
       bounds: { x: 660 / 768, y: 664 / 768, width: 56 / 768, height: 56 / 768 },
     },
   ],

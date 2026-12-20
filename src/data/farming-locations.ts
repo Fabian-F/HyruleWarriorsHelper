@@ -1220,7 +1220,7 @@ export const farmingLocations = [
     recommended: false,
     notes: '75+ Dinolfos, disappear between rounds',
     type: 'challenge',
-    title: "Ganon's Fury: Survival Battle LV.3",
+    title: "Ganon's Fury: Survival Battle LV.1",
   },
   {
     enemyId: 'dinolfos',

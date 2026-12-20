@@ -3,8 +3,13 @@ export const badgeRequirementsSource = {
   url: 'https://docs.google.com/spreadsheets/d/1d6Spep2Qryhi1Om_lY_iLV21DsB-fTsu_0ZNtLIKCyk/edit?gid=299625837#gid=299625837',
   sheet: 'Badge Requirements',
   importedOn: '2026-10-16',
-  totalDiscrepancies: [
-    { materialId: 'hylian-captain-gauntlet', sourceTotal: 24, characterSum: 25 },
+  // The spreadsheet lists 24, but its character rows agree with the guide below.
+  verifiedTotals: [
+    {
+      materialId: 'hylian-captain-gauntlet',
+      quantity: 25,
+      url: 'https://gamefaqs.gamespot.com/switch/230454-hyrule-warriors-definitive-edition/faqs/73095/badge-list',
+    },
   ],
   scope: 'Total badge requirements per character; individual badge recipes are not provided.',
 } as const;
