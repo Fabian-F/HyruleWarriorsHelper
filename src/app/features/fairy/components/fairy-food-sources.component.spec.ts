@@ -2,7 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { expect, it, vi } from 'vitest';
 import { FARMING_LOCATIONS_LOADER } from '../../../core/farming-loader.token';
-import { FairyFoodSourcesComponent } from './fairy-food-sources.component';
+import { fairyFoodSources } from '../../../../data/fairy/food-sources';
+import { FAIRY_FOOD_SOURCES_LOADER, FairyFoodSourcesComponent } from './fairy-food-sources.component';
 
 function setup(
   loader = vi.fn().mockResolvedValue([
@@ -24,23 +25,29 @@ function setup(
     },
   ]),
 ) {
+  const loadSources = vi.fn().mockResolvedValue(fairyFoodSources);
   TestBed.configureTestingModule({
     imports: [FairyFoodSourcesComponent],
-    providers: [provideRouter([]), { provide: FARMING_LOCATIONS_LOADER, useValue: loader }],
+    providers: [
+      provideRouter([]),
+      { provide: FARMING_LOCATIONS_LOADER, useValue: loader },
+      { provide: FAIRY_FOOD_SOURCES_LOADER, useValue: loadSources },
+    ],
   });
   const fixture = TestBed.createComponent(FairyFoodSourcesComponent);
   fixture.componentRef.setInput('foodId', 'hot-spring-water-gold');
   fixture.componentRef.setInput('name', 'Hot Spring Water');
   fixture.componentRef.setInput('qualities', ['gold']);
   fixture.detectChanges();
-  return { fixture, loader };
+  return { fixture, loader, loadSources };
 }
 it('loads on demand, links to existing tiles, and changes enemy sources with the required quality', async () => {
-  const { fixture, loader } = setup();
+  const { fixture, loader, loadSources } = setup();
   const component = fixture.componentInstance;
   expect(loader).not.toHaveBeenCalled();
   await component.load(false);
   expect(loader).not.toHaveBeenCalled();
+  expect(loadSources).not.toHaveBeenCalled();
   await component.load(true);
   fixture.detectChanges();
   const root: HTMLElement = fixture.nativeElement;
@@ -58,6 +65,7 @@ it('loads on demand, links to existing tiles, and changes enemy sources with the
   expect(root.querySelector('a[href="/enemies/big-poe"]')).not.toBeNull();
   await component.load(true);
   expect(loader).toHaveBeenCalledTimes(1);
+  expect(loadSources).toHaveBeenCalledTimes(1);
 });
 it('keeps load failures recoverable', async () => {
   const loader = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce([]);

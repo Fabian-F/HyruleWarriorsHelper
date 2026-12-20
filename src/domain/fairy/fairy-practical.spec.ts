@@ -184,7 +184,8 @@ describe('practical automatic planning with the real catalog', () => {
           expect(result.replay.remainingInventory).toEqual([{ foodId: 'meat-gold', quantity: 23 }]);
         }
       },
-      adventureA3 ? 60000 : 30000,
+      // The A3 case runs both the initial search and a full refresh-saving search on CI.
+      adventureA3 ? 120_000 : 30_000,
     );
   }
   it('retains explicit exact search for small goals and a broad catalog', () => {

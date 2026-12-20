@@ -6,6 +6,7 @@ import {
   computed,
   effect,
   inject,
+  InjectionToken,
   input,
   signal,
   untracked,
@@ -25,6 +26,13 @@ import {
 import type { FarmingLocation } from '../../../../domain/farming-location.model';
 import type { MapId } from '../../../../domain/maps/map.model';
 
+export const FAIRY_FOOD_SOURCES_LOADER = new InjectionToken<
+  () => Promise<readonly FairyFoodSource[]>
+>('Fairy food sources loader', {
+  providedIn: 'root',
+  factory: () => async () => (await import('../../../../data/fairy/food-sources')).fairyFoodSources,
+});
+
 @Component({
   selector: 'hwh-fairy-food-sources',
   imports: [RouterLink, NgTemplateOutlet],
@@ -35,6 +43,7 @@ import type { MapId } from '../../../../domain/maps/map.model';
 export class FairyFoodSourcesComponent {
   readonly notation = inject(TileNotationService);
   private readonly loadFarming = inject(FARMING_LOCATIONS_LOADER);
+  private readonly loadSources = inject(FAIRY_FOOD_SOURCES_LOADER);
   readonly foodId = input.required<FairyFoodId>();
   readonly name = input.required<string>();
   readonly qualities = input.required<readonly FairyFoodQuality[]>();
@@ -77,11 +86,8 @@ export class FairyFoodSourcesComponent {
     this.loading.set(true);
     this.failed.set(false);
     try {
-      const [data, farming] = await Promise.all([
-        import('../../../../data/fairy/food-sources'),
-        this.loadFarming(),
-      ]);
-      this.sources.set(data.fairyFoodSources);
+      const [sources, farming] = await Promise.all([this.loadSources(), this.loadFarming()]);
+      this.sources.set(sources);
       this.farming.set(farming);
       this.loaded.set(true);
     } catch {
