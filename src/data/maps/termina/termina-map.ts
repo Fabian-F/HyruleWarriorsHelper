@@ -2916,6 +2916,7 @@ export const terminaMap = {
       },
       requirements: {
         kills: 1600,
+        minutes: 15,
         damage: 199,
       },
       blockades: ['north', 'east', 'west'],

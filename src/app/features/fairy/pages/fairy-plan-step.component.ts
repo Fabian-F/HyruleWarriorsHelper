@@ -49,7 +49,11 @@ type StepModel = Pick<
   imports: [NgTemplateOutlet, IconComponent, FairyPlanSearchComponent, FairyResultComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './fairy-plan-step.component.html',
-  styleUrl: './fairy-plan-step.component.scss',
+  styleUrls: [
+    '../fairy-controls.scss',
+    './fairy-wizard-step.scss',
+    './fairy-plan-step.component.scss',
+  ],
 })
 export class FairyPlanStepComponent {
   readonly renderCompletedHistory = signal(false);

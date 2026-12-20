@@ -3400,7 +3400,7 @@ export const adventureMap = {
     {
       id: 'K1',
       battleAreaId: 'sealed-grounds',
-      challenge: 'Challenge Battle: Defend the allied keeps! Lv.2',
+      challenge: 'Adventure Battle: Defend the allied keeps! Lv.2',
       difficulty: 'blue',
       rewards: {
         aRank: {

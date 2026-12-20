@@ -20,7 +20,7 @@
       </div>
       <label class="screenshot-picker">
         Screenshots
-        <input type="file" accept="image/*" multiple (change)="choose(picker)" #picker />
+        <input class="hwh-file-picker" type="file" accept="image/*" multiple (change)="choose(picker)" #picker />
       </label>
       @if (files().length) {
         <ul class="files" role="list" aria-label="Selected screenshots">

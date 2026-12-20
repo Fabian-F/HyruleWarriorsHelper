@@ -1,0 +1,32 @@
+@let weapon = weaponData();
+<article class="weapon-card" [class.is-selected]="expanded()">
+  <button
+    type="button"
+    class="weapon-card-select"
+    [id]="'weapon-card-' + weapon.id"
+    [attr.aria-expanded]="expanded()"
+    [attr.aria-controls]="expanded() ? 'weapon-panel-' + weapon.id : null"
+    (click)="toggleRequested.emit()"
+  >
+    @let image = weaponSrc(weapon.id);
+    @if (!missingImages().has(image)) {
+      <img [src]="image" alt="" width="80" height="80" (error)="hideMissingImage(image)" />
+    }
+    <span class="weapon-card-name">{{ weapon.name }}</span>
+    <hwh-element-tag [element]="weapon.element" />
+    <span class="weapon-card-action"
+      >{{ expanded() ? 'Hide details' : 'View details' }}
+      <hwh-icon name="chevron-right" />
+    </span>
+  </button>
+  <button
+    type="button"
+    class="weapon-copy"
+    [attr.aria-label]="'Copy link to ' + weapon.name"
+    [title]="'Copy link to ' + weapon.name"
+    (click)="copyLink()"
+  >
+    <hwh-icon [name]="copied() ? 'checkmark' : 'copy'" />
+  </button>
+  <span class="weapon-copy-status" role="status">{{ copyStatus() }}</span>
+</article>

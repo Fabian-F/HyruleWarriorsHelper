@@ -79,12 +79,12 @@
 @if (open()) {
   <div
     id="map-search-filters"
-    class="filter-panel"
+    class="filter-panel hwh-card"
     (keydown.escape)="$event.stopPropagation(); close()"
   >
     <div class="panel-heading">
-      <strong>Tile Filter</strong>
-      <button class="close-button" type="button" (click)="close()" aria-label="Close filters">
+      <strong class="hwh-heading">Tile Filter</strong>
+      <button class="close-button hwh-close" type="button" (click)="close()" aria-label="Close filters">
         <hwh-icon name="close" />
       </button>
     </div>
@@ -100,7 +100,7 @@
     </label>
     <div class="filter-columns">
       <fieldset>
-        <legend>Characters</legend>
+        <legend class="hwh-heading">Characters</legend>
         <input
           #characterInput
           type="search"
@@ -123,7 +123,7 @@
         </div>
       </fieldset>
       <fieldset>
-        <legend>Reward types</legend>
+        <legend class="hwh-heading">Reward types</legend>
         @for (option of kinds; track option.id) {
           <label>
             <input
@@ -137,7 +137,7 @@
       </fieldset>
     </div>
     <fieldset>
-      <legend>Enemies - Farming</legend>
+      <legend class="hwh-heading">Enemies - Farming</legend>
       <p id="farming-filter-hint">
         Known farming spots only, not a complete list of enemies on each tile. Selected enemies are
         alternatives.
@@ -171,7 +171,7 @@
       </div>
     </fieldset>
     <fieldset>
-      <legend>Item Cards</legend>
+      <legend class="hwh-heading">Item Cards</legend>
       <label>
         <input
           #enabled
@@ -220,7 +220,7 @@
       }
     </fieldset>
     <fieldset>
-      <legend>Battle Areas</legend>
+      <legend class="hwh-heading">Battle Areas</legend>
       <p>Selected Battle Areas are alternatives. Other filters narrow the results.</p>
       <div class="options">
         @for (area of battleAreas; track area.id) {

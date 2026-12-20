@@ -88,6 +88,16 @@ export async function validateMapOverviews(
     }
     if (overview.preview) {
       try {
+        for (const id of characters) {
+          const path = join('public/map-previews/portraits', `${id}.webp`);
+          const { width, height } = getWebpSize(readFileSync(path));
+          if (width > 84 || height > 84) report(map.id, `Oversized portrait: ${id}.`);
+        }
+        const small = getWebpSize(readFileSync(join('public/map-previews', `${map.id}-640.webp`)));
+        const expectedHeight = Math.round((overview.preview.height * 640) / overview.preview.width);
+        if (small.width !== 640 || small.height !== expectedHeight) {
+          report(map.id, `Unexpected small preview size: ${small.width}x${small.height}.`);
+        }
         const actual = getWebpSize(readFileSync(join('public', overview.preview.src)));
         if (actual.width !== overview.preview.width || actual.height !== overview.preview.height) {
           report(
@@ -98,7 +108,7 @@ export async function validateMapOverviews(
       } catch (error) {
         report(
           map.id,
-          `Cannot read preview ${overview.preview.src}: ${error instanceof Error ? error.message : String(error)}`,
+          `Cannot read preview assets for ${map.id}: ${error instanceof Error ? error.message : String(error)}`,
         );
       }
     }

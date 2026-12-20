@@ -14,6 +14,9 @@ export class MapSettingsService {
 
   readonly showBlockades = computed(() => this.params().get('blockades') !== 'false');
   readonly showDifficulties = computed(() => this.params().get('difficulties') === 'true');
+  readonly hideImages = computed(
+    () => this.showDifficulties() && this.params().get('hideImages') === 'true',
+  );
   readonly showPositions = computed(() => {
     const value = this.params().get('positions');
     return value === 'true' || value === 'column-row' || value === 'row-column';
@@ -23,7 +26,7 @@ export class MapSettingsService {
   }
 
   setShowDifficulties(shown: boolean): Promise<boolean> {
-    return this.setParameter('difficulties', shown ? 'true' : null);
+    return this.setParameters({ difficulties: shown ? 'true' : null, hideImages: null });
   }
 
   setShowPositions(shown: boolean): Promise<boolean> {

@@ -709,7 +709,7 @@ export const twilightMap = {
     {
       id: 'C6',
       battleAreaId: 'valley-of-seers',
-      challenge: 'Adventure Battle: Protect the bombchu! Lv.9',
+      challenge: 'Challenge Battle: Protect the bombchu! Lv.9',
       difficulty: 'red',
       rewards: {
         clear: [
@@ -937,7 +937,7 @@ export const twilightMap = {
     {
       id: 'D3',
       battleAreaId: 'sealed-grounds',
-      challenge: 'Adventure Battle: Protect the bombchu! Lv.6',
+      challenge: 'Challenge Battle: Protect the bombchu! Lv.6',
       difficulty: 'orange',
       rewards: {},
       requirements: {

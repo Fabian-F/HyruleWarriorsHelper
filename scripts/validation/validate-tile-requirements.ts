@@ -13,26 +13,36 @@ const expectedRequirements = {
 } satisfies Record<TileDifficulty, { kills: number; damage: number }>;
 
 export function validateTileRequirements(tile: MapTile): TileValidationIssue[] {
+  const adventure = tile.challenge.startsWith('Adventure Battle:');
+  const challenge = tile.challenge.startsWith('Challenge Battle:');
+  const quiz = challenge && /\bquiz\b/i.test(tile.challenge);
+  const koContest =
+    challenge && /Win the KO competition|Rack up your KO count/i.test(tile.challenge);
+  const rupeeContest = challenge && /Win the Rupee competition/i.test(tile.challenge);
+  const noGuarding = tile.additionalRule?.endsWith('No Guarding!');
   const expected = expectedRequirements[tile.difficulty];
   const issues: TileValidationIssue[] = [];
+  const warn = (message: string) => issues.push({ severity: 'warning', tileId: tile.id, message });
 
-  for (const requirement of ['kills', 'damage'] as const) {
-    const actual = tile.requirements[requirement];
-    if (actual === undefined) continue;
+  if (!adventure && !challenge) warn('Unknown battle type in challenge title');
 
-    // Quiz missions require three defeats regardless of difficulty.
-    if (requirement === 'kills' && actual === 3 && /\bquiz\b/i.test(tile.challenge)) {
-      continue;
-    }
+  // Contests can end on a timer. No Guarding missions can omit the damage limit.
+  const required = {
+    kills: adventure || quiz || koContest,
+    minutes: !koContest && !rupeeContest,
+    damage: !noGuarding,
+  };
 
-    if (actual !== expected[requirement]) {
-      issues.push({
-        severity: 'warning',
-        tileId: tile.id,
-        message: `A-rank ${requirement} requirement is ${actual}; expected ${expected[requirement]} for ${tile.difficulty} difficulty`,
-      });
+  for (const key of ['kills', 'minutes', 'damage'] as const) {
+    const actual = tile.requirements[key];
+    if (actual === undefined) {
+      if (required[key]) warn(`Missing A-rank ${key} requirement`);
+    } else if (!Number.isSafeInteger(actual) || actual <= 0) {
+      warn(`Invalid A-rank ${key} requirement: ${actual}`);
+    } else if (key !== 'minutes') {
+      const target = key === 'kills' && quiz ? 3 : expected[key];
+      if (actual !== target) warn(`A-rank ${key} requirement is ${actual}; expected ${target}`);
     }
   }
-
   return issues;
 }

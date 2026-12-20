@@ -117,6 +117,7 @@
               <span>{{ fullTileSearch.description }}</span>
             </div>
           } @else {
+            <img [src]="getItemCardSrc(fullTileSearch.itemCardGroupId)" alt="" />
             <div class="full-tile-search">
               <span>{{ fullTileSearch.itemCardGroupId }}</span>
               <span>{{ fullTileSearch.description }}</span>

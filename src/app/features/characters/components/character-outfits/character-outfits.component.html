@@ -15,7 +15,7 @@
         <div class="outfit-media">
           @if (outfit.id; as id) {
             @let image = outfitSrc(characterId(), id);
-            @if (!missingImages().has(image)) {
+            @if (outfit.imageAvailable !== false && !missingImages().has(image)) {
               <img
                 class="outfit-artwork"
                 [src]="image"

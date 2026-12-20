@@ -148,7 +148,7 @@ const autoSavePreferenceKey = 'hwh.my-fairy.auto-save-after-step';
   providers: [FairyPlannerService],
   host: { '(window:beforeunload)': 'confirmBeforeUnload($event)' },
   templateUrl: './fairy-page.component.html',
-  styleUrl: './fairy-page.component.scss',
+  styleUrls: ['../fairy-controls.scss', './fairy-page.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FairyPageComponent implements OnInit {
@@ -871,6 +871,8 @@ export class FairyPageComponent implements OnInit {
   readonly storageMessage = signal<string | null>(null);
   readonly autoSaveAfterStep = signal<boolean | null>(null);
   readonly autoSaveFailure = signal<string | null>(null);
+  // Only auto-save over the exact draft we loaded or saved. Null means no draft existed.
+  private lastDraftRaw: string | null | undefined;
   private readonly autoSaveDialog = viewChild<ElementRef<HTMLDialogElement>>('autoSaveDialog');
 
   setAutoSaveAfterStep(enabled: boolean): void {
@@ -892,7 +894,7 @@ export class FairyPageComponent implements OnInit {
   }
 
   private autoSaveTrainingProgress(): void {
-    if (this.autoSaveAfterStep() && !this.saveDraft()) {
+    if (this.autoSaveAfterStep() && !this.saveDraft(true)) {
       this.autoSaveFailure.set(this.storageMessage());
     }
   }
@@ -1028,11 +1030,20 @@ export class FairyPageComponent implements OnInit {
     }
     dialog.showModal();
   }
-  saveDraft(): boolean {
+  saveDraft(automatic = false): boolean {
     const draft = this.currentDraft();
     const plan = draft.plan;
     try {
-      window.localStorage.setItem(FAIRY_DRAFT_KEY, JSON.stringify(draft));
+      const storage = window.localStorage;
+      if (automatic && storage.getItem(FAIRY_DRAFT_KEY) !== this.lastDraftRaw) {
+        this.storageMessage.set(
+          'Auto-save paused. The saved draft changed or could not be loaded. Review it in Save My Fairy before saving manually.',
+        );
+        return false;
+      }
+      const raw = JSON.stringify(draft);
+      storage.setItem(FAIRY_DRAFT_KEY, raw);
+      this.lastDraftRaw = raw;
       this.autoSaveFailure.set(null);
       this.savedDraft.set(structuredClone(draft));
       this.savedRevision.set(this.revision());
@@ -1052,7 +1063,9 @@ export class FairyPageComponent implements OnInit {
   restoreDraft(automatic = false): boolean {
     let loaded;
     try {
-      loaded = loadFairyDraft(window.localStorage);
+      const raw = window.localStorage.getItem(FAIRY_DRAFT_KEY);
+      loaded = raw === null ? { status: 'missing' as const } : parseFairyDraft(raw);
+      if (loaded.status === 'loaded' || (automatic && raw === null)) this.lastDraftRaw = raw;
     } catch {
       this.storageMessage.set('Browser storage is unavailable.');
       return false;
@@ -1062,9 +1075,7 @@ export class FairyPageComponent implements OnInit {
       this.storageMessage.set(
         loaded.status === 'missing'
           ? 'No saved inputs on this browser.'
-          : loaded.status === 'invalid'
-            ? 'Saved inputs are damaged or use an unsupported version. They have not been loaded or overwritten.'
-            : 'Browser storage is unavailable.',
+          : 'Saved inputs are damaged or use an unsupported version. They have not been loaded or overwritten.',
       );
       return false;
     }
@@ -1225,6 +1236,7 @@ export class FairyPageComponent implements OnInit {
   deleteDraft(): void {
     try {
       window.localStorage.removeItem(FAIRY_DRAFT_KEY);
+      this.lastDraftRaw = null;
       this.savedDraft.set(null);
       this.savedRevision.set(null);
       this.autoSaveAfterStep.set(null);

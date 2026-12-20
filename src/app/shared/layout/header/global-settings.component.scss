@@ -1,45 +1,12 @@
-@use '../../styles/switch';
-
-:host {
-  display: block;
-  flex-shrink: 0;
-}
-
-.global-settings {
-  position: relative;
-}
-
 summary {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  padding: 0.375rem;
   border: 0;
-  border-radius: 0.25rem;
   background: transparent;
-  color: var(--accent-subtle);
-  list-style: none;
-  cursor: pointer;
   -webkit-user-select: none;
   user-select: none;
-  transition:
-    color 180ms ease,
-    background-color 180ms ease;
 
   hwh-icon {
-    color: inherit;
     transition: transform 280ms ease-out;
   }
-
-  &::-webkit-details-marker {
-    display: none;
-  }
-}
-
-summary:focus-visible {
-  color: var(--accent-gold);
-  background: var(--surface-subtle);
 }
 
 .settings-panel {
@@ -69,7 +36,6 @@ summary:focus-visible {
 }
 
 .wake-lock-toggle {
-  @include switch.setting;
   padding-inline: 0;
   min-height: 44px;
   width: 100%;
@@ -191,11 +157,6 @@ button:focus-visible {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  summary:hover {
-    background: var(--surface-subtle);
-  }
-
-  summary:hover,
   .notation-options:hover .notation-option:not(.active) {
     color: var(--accent-gold);
   }

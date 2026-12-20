@@ -47,7 +47,7 @@ const icons = new Map(
 export async function loadScreenshotIcons(assetBase: string): Promise<IconTemplate[]> {
   return Promise.all(
     [...icons].map(async ([id, { family, quality }]) => {
-      const response = await fetch(new URL(`${id}.png`, assetBase));
+      const response = await fetch(new URL(`${id}.webp`, assetBase));
       if (!response.ok) throw new Error(`Could not load food icon ${id}`);
       const icon = await createImageBitmap(await response.blob());
       try {

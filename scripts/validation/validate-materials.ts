@@ -32,7 +32,7 @@ export function validateMaterials(): MaterialsValidationIssue[] {
     if (!material.name.trim()) report('materials', `Empty name: ${material.id}`);
     if (
       !existsSync(
-        `public/materials/${material.imageAvailable === false ? material.tier : material.id}.png`,
+        `public/materials/${material.imageAvailable === false ? material.tier : material.id}.webp`,
       )
     )
       report('materials', `Missing image: ${material.id}`);
@@ -40,7 +40,7 @@ export function validateMaterials(): MaterialsValidationIssue[] {
   for (const enemy of enemies) {
     if (enemyIds.has(enemy.id)) report('enemies', `Duplicate enemy ID: ${enemy.id}`);
     enemyIds.add(enemy.id);
-    if (!existsSync(`public/enemies/${enemy.id}.png`))
+    if (!existsSync(`public/enemies/${enemy.id}.webp`))
       report('enemies', `Missing image: ${enemy.id}`);
     for (const [tier, id] of Object.entries(enemy.drops)) {
       const material = materialsById.get(id);

@@ -1,3 +1,4 @@
+import { FeedingOrderComponent } from './feeding-order.component';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -18,11 +19,11 @@ import type { FairyTrainingSection } from './fairy-result.model';
 
 @Component({
   selector: 'hwh-fairy-training-step',
-  imports: [NgTemplateOutlet, IconComponent],
+  imports: [FeedingOrderComponent, NgTemplateOutlet, IconComponent],
   host: { '[class.current]': 'current()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './fairy-training-step.component.html',
-  styleUrl: './fairy-training-step.component.scss',
+  styleUrls: ['./fairy-details-motion.scss', './fairy-training-step.component.scss'],
 })
 export class FairyTrainingStepComponent {
   readonly trainingSection = input.required<FairyTrainingSection>();

@@ -23,21 +23,7 @@
         Feed in order.
       </p>
     }
-    <ol class="feeding-order">
-      @for (food of section.foods; track $index) {
-        <li class="feeding-item" [attr.data-quality]="food.quality">
-          <span class="food-order-number" aria-hidden="true">{{ $index + 1 }}</span>
-          <span class="food-title">
-            {{ food.name }}
-            @if (food.element) {
-              <small>{{ food.element }}</small>
-            }
-          </span>
-          <span class="food-quality">{{ food.quality }}</span>
-          <strong class="food-amount">x {{ food.quantity }}</strong>
-        </li>
-      }
-    </ol>
+    <ol hwhFeedingOrder class="feeding-order" [foods]="section.foods"></ol>
   }
   @if (section.milestones.length || isCurrent) {
     <div class="training-step-footer">

@@ -31,7 +31,7 @@ type TabModel = Pick<
   imports: [NgTemplateOutlet, IconComponent, FairyTrainingStepComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './fairy-training-tab.component.html',
-  styleUrl: './fairy-training-tab.component.scss',
+  styleUrls: ['./fairy-details-motion.scss', './fairy-training-tab.component.scss'],
 })
 export class FairyTrainingTabComponent {
   readonly training = input.required<TabModel>();

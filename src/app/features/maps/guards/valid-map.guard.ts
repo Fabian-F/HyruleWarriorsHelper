@@ -15,5 +15,5 @@ export const validMapGuard: CanActivateFn = (route) => {
 };
 
 export function isMapId(value: string): value is MapId {
-  return value in mapLoaders;
+  return Object.hasOwn(mapLoaders, value);
 }

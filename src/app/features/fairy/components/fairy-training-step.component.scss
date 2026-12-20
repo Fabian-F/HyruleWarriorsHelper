@@ -1,5 +1,3 @@
-@use '../../../shared/styles/accordion' as accordion;
-
 :host {
   display: block;
 }
@@ -14,15 +12,13 @@ summary {
 :host(.current) .training-step-body > p {
   margin: 0.4rem 0;
 }
-details {
-  @include accordion.motion;
-}
 
 p,
 li {
   line-height: 1.6;
 }
-.metadata {
+.metadata,
+.exact-actions {
   color: var(--accent-subtle);
   font-size: 0.85rem;
 }
@@ -54,77 +50,18 @@ table {
 }
 caption {
   text-align: left;
-  color: var(--accent-subtle);
+  color: var(--white);
+  font-weight: 600;
   padding-bottom: 0.5rem;
 }
 th,
 td {
-  padding: 0.6rem;
+  padding: 0.3rem 0.25rem;
   text-align: left;
   border-bottom: 1px solid var(--surface-border);
 }
 thead th {
   color: var(--accent-gold);
-}
-.feeding-order {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  padding: 0;
-  margin: 0.65rem 0;
-  list-style: none;
-}
-.feeding-item {
-  --food-rarity: var(--accent-subtle);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: auto 1fr auto;
-  align-items: baseline;
-  gap: 0.15rem 0.4rem;
-  min-height: 5.5rem;
-  max-inline-size: 100%;
-  box-sizing: border-box;
-  padding: 0.45rem 0.6rem;
-  border: 1px solid color-mix(in srgb, var(--food-rarity) 50%, var(--surface-border));
-  border-radius: 0.45rem;
-  background: color-mix(in srgb, var(--food-rarity) 12%, var(--surface-panel));
-  line-height: 1.35;
-}
-.feeding-item[data-quality='bronze'] {
-  --food-rarity: #ce936f;
-}
-.feeding-item[data-quality='silver'] {
-  --food-rarity: #a9bcd1;
-}
-.feeding-item[data-quality='gold'] {
-  --food-rarity: var(--accent-gold);
-}
-.food-order-number {
-  color: var(--accent-subtle);
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-}
-.food-title {
-  grid-column: 1 / -1;
-  font-weight: 600;
-
-  small {
-    display: block;
-    color: var(--accent-subtle);
-    font-weight: 400;
-  }
-}
-.food-quality {
-  align-self: end;
-  color: var(--accent-subtle);
-  font-size: 0.8rem;
-  text-transform: capitalize;
-}
-.food-amount {
-  justify-self: end;
-  align-self: end;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 }
 .training-step-footer {
   display: flex;
@@ -168,15 +105,11 @@ thead th {
   border-color: var(--accent-gold);
 }
 .exact-actions {
-  color: var(--accent-subtle);
-  font-size: 0.85rem;
   max-width: 100%;
 
   > .details-motion-body > .accordion-content {
     margin-inline-start: 0.75rem;
   }
-}
-.exact-actions {
   border-top: 1px solid var(--surface-border);
   margin: 0;
 
@@ -289,16 +222,6 @@ thead th {
 }
 .step-values {
   font-variant-numeric: tabular-nums;
-
-  caption {
-    color: var(--white);
-    font-weight: 600;
-  }
-
-  th,
-  td {
-    padding: 0.3rem 0.25rem;
-  }
 
   th[scope='row'] {
     font-weight: 500;

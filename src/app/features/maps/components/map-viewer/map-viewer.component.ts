@@ -685,7 +685,15 @@ export class MapViewerComponent {
     }
 
     const currentTarget = this.snapTarget() || this.focusedTileId();
-    if (!currentTarget) return;
+    if (!currentTarget) {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      const first = this.map().tiles.find(
+        (tile) => !this.searchActive() || this.matchingTiles().has(tile.id),
+      );
+      if (first) this.focusTile(first.id);
+      return;
+    }
 
     let direction: TileDirection | undefined;
 

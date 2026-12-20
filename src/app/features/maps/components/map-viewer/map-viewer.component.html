@@ -2,6 +2,9 @@
   #viewport
   class="map-viewport"
   tabindex="0"
+  role="region"
+  aria-label="Adventure map"
+  aria-description="Press Enter or Space to open the first matching tile. Use arrow keys to move and Escape to close."
   (wheel)="onWheel($event)"
   (pointerdown)="onPointerDown($event)"
   (pointermove)="onPointerMove($event)"

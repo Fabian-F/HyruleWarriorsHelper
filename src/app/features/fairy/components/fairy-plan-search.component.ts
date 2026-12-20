@@ -53,7 +53,7 @@ function inventoryCosts(plan: PlanSummary['plan'], completed: number, unlocked: 
   imports: [FormsModule, NumberInputComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './fairy-plan-search.component.html',
-  styleUrl: './fairy-plan-search.component.scss',
+  styleUrls: ['../fairy-controls.scss', './fairy-plan-search.component.scss'],
 })
 export class FairyPlanSearchComponent {
   readonly planner = inject(FairyPlannerService);

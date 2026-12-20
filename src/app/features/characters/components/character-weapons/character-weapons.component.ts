@@ -1,3 +1,4 @@
+import { WeaponCardComponent } from '../character-weapon/weapon-card.component';
 import {
   afterRenderEffect,
   ChangeDetectionStrategy,
@@ -15,7 +16,7 @@ import { CharacterWeaponComponent } from '../character-weapon/character-weapon.c
 
 @Component({
   selector: 'hwh-character-weapons',
-  imports: [CharacterWeaponComponent],
+  imports: [CharacterWeaponComponent, WeaponCardComponent],
   templateUrl: './character-weapons.component.html',
   styleUrl: './character-weapons.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

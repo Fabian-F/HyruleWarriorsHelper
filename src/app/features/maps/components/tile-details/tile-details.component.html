@@ -96,14 +96,14 @@
   </section>
 } @else {
   <div class="left side">
-    <hwh-tile-header class="details-card" [tile]="tile()" />
-    <hwh-tile-mission class="details-card" [tile]="tile()" />
+    <hwh-tile-header class="hwh-card details-card" [tile]="tile()" />
+    <hwh-tile-mission class="hwh-card details-card" [tile]="tile()" />
   </div>
   <div class="center">
     <hwh-tile-detail-map [tile]="tile()" [mapId]="mapId()" />
   </div>
   <div class="right side">
-    <div #rewardsCard class="details-card detail-tabs-card">
+    <div #rewardsCard class="hwh-card details-card detail-tabs-card">
       <ng-container [ngTemplateOutlet]="detailContent" />
     </div>
   </div>

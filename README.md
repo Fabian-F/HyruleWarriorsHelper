@@ -1,59 +1,50 @@
-# HyruleWarriorsHelper
+# Hyrule Warriors Helper
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.7.
+A companion for Hyrule Warriors: Definitive Edition. Look up missions, rewards and
+farming locations, plan My Fairy training and track progress in your browser.
 
-## Development server
+## Run locally
 
-To start a local development server, run:
+Use Node.js 24 and npm. From the project root, run
 
-```bash
-ng serve
+```sh
+npm ci
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open [localhost:4200](http://localhost:4200).
 
-## Code scaffolding
+## Update game data
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Edit the source files in [src/data](src/data). For example, to correct a reward
+on Koholint Island, open [koholint-island-map.ts](src/data/maps/koholint-island/koholint-island-map.ts),
+find the tile by its `id` and update its `rewards`. Legend Mode missions are in
+[missions.ts](src/data/legend/missions.ts). Images are stored in [public](public).
 
-```bash
-ng generate component component-name
+Keep IDs stable so existing progress still works. If a saved progress key must
+change, add the old and new keys to [key-migrations.ts](src/data/progress/key-migrations.ts).
+
+To rebuild derived data, install Python 3 with Pillow and WebP support.
+The generator calls `python3` from your PATH. Then run
+
+```sh
+npm run generate:data
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+This regenerates map tile IDs, map summaries and preview images, character
+reward locations and the progress catalog. It then validates the data and
+prints any warnings. Review the generated changes alongside your source edits.
 
-```bash
-ng generate --help
+To check the data without rewriting files, run
+
+```sh
+npm run validate:data -- --warnings
 ```
 
-## Building
+## Checks and build
 
-To build the project run:
-
-```bash
-ng build
+```sh
+npm run spellcheck
+npm test -- --watch=false
+npm run build
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

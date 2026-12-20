@@ -1,12 +1,12 @@
 <details #settingsMenu class="global-settings" (keydown.escape)="closeWithEscape($event)">
-  <summary hwhToolHover aria-label="Global settings" title="Global settings" (click)="rotateGear()">
+  <summary class="hwh-header-action" hwhToolHover aria-label="Global settings" title="Global settings" (click)="rotateGear()">
     <hwh-icon name="settings-filled" [style.transform]="'rotate(' + gearRotation() + 'deg)'" />
   </summary>
   <div class="settings-panel" role="group" aria-label="Global settings">
     <div class="wake-lock-setting">
       <button
         type="button"
-        class="wake-lock-toggle"
+        class="wake-lock-toggle hwh-switch"
         role="switch"
         [attr.aria-checked]="wakeLock.enabled()"
         [disabled]="!wakeLock.supported"

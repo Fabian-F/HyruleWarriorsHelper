@@ -24,6 +24,15 @@ def main():
         result.load()
         if result.size != image.size:
             raise ValueError(f"Unexpected preview dimensions: {target}")
+    small = image.copy()
+    small.thumbnail((640, 880), Image.Resampling.LANCZOS)
+    small.save(target.with_stem(target.stem + "-640"), "WEBP", quality=78, method=6)
+    portraits = target.parent / "portraits"
+    portraits.mkdir(exist_ok=True)
+    for character in layout["characterUnlocks"]:
+        with Image.open(Path("public/enemies") / (character + ".webp")) as portrait:
+            portrait.thumbnail((84, 84), Image.Resampling.LANCZOS)
+            portrait.save(portraits / (character + ".webp"), "WEBP", quality=90, method=6)
     print(json.dumps({"src": f"map-previews/{target.name}", "width": image.width, "height": image.height}))
 
 

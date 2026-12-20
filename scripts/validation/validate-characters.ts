@@ -6,7 +6,7 @@ import {
 import { getBadgeRequirementIssues } from './validate-badge-requirements';
 import { existsSync, readdirSync } from 'node:fs';
 import { characters, isCharacterId } from '../../src/data/characters';
-import { outfits } from '../../src/data/characters/outfits';
+import { getOutfit, outfits } from '../../src/data/characters/outfits';
 import { recommendedBuilds } from '../../src/data/characters/recommended-builds';
 import { weapons } from '../../src/data/weapons';
 import { getBuildIssues } from '../../src/domain/characters/recommended-builds';
@@ -46,15 +46,16 @@ export async function validateCharacters(): Promise<ValidationIssue[]> {
     if (seen.has(character.id)) error(`Duplicate character: ${character.id}`);
     seen.add(character.id);
     if (!character.name.trim()) error(`Empty character name: ${character.id}`);
-    image(`enemies/${character.id}.png`);
+    image(`enemies/${character.id}.webp`);
   }
+  for (const weapon of weapons) image(`weapons/${weapon.id}.webp`);
   if (existsSync('public/weapons')) {
     for (const file of readdirSync('public/weapons', { withFileTypes: true })) {
       if (file.isDirectory() && file.name === '_unlabeled') continue;
       if (
         !file.isFile() ||
-        !file.name.endsWith('.png') ||
-        !weapons.some((weapon) => `${weapon.id}.png` === file.name)
+        !file.name.endsWith('.webp') ||
+        !weapons.some((weapon) => `${weapon.id}.webp` === file.name)
       ) {
         error(`Invalid weapon type image: ${file.name}`);
       }
@@ -68,11 +69,24 @@ export async function validateCharacters(): Promise<ValidationIssue[]> {
     error('Character reward index is outdated. Run npm run generate:character-rewards.');
   }
   const outfitKeys = new Set<string>();
+  const usedOutfits = new Set<string>();
   for (const { reward } of rewards) {
     if (reward.type !== 'outfit') continue;
-    if (!outfits.some((outfit) => outfit.id === reward.outfitId))
+    if (!outfits.some((outfit) => outfit.id === reward.outfitId)) {
       error(`Unknown outfit ID for reward: ${reward.characterId}/${reward.outfitId}`);
-    else outfitKeys.add(`${reward.characterId}/${reward.outfitId}.webp`);
+      continue;
+    }
+    usedOutfits.add(reward.outfitId);
+    const outfit = getOutfit(reward.outfitId);
+    if (outfit.name !== reward.outfitName) error(`Incorrect outfit name: ${reward.outfitId}`);
+    if (outfit.imageAvailable !== false) {
+      const key = `${reward.characterId}/${reward.outfitId}.webp`;
+      outfitKeys.add(key);
+      image(`outfits/${key}`);
+    }
+  }
+  for (const outfit of outfits) {
+    if (!usedOutfits.has(outfit.id)) error(`Unused outfit ID: ${outfit.id}`);
   }
   if (existsSync('public/outfits')) {
     for (const folder of readdirSync('public/outfits', { withFileTypes: true })) {

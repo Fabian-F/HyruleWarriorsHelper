@@ -2361,6 +2361,7 @@ export const masterWindWakerMap = {
         },
       },
       requirements: {
+        minutes: 7,
         damage: 199,
       },
       additionalRule: "Great Sea Rule: Don't Get Hit!",
@@ -3341,6 +3342,7 @@ export const masterWindWakerMap = {
       },
       requirements: {
         kills: 1600,
+        minutes: 15,
         damage: 199,
       },
       additionalRule: 'Endless Night Rule: No Focus Spirit!',

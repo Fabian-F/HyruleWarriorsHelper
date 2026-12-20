@@ -24,7 +24,12 @@ import { characters } from '../../../../data/characters';
   imports: [ToolHoverDirective, RouterLink, IconComponent],
   template: `
     <details #menu (keydown.escape)="escape($event)">
-      <summary hwhToolHover [attr.aria-label]="tooltip()" [title]="tooltip()">
+      <summary
+        class="hwh-header-action"
+        hwhToolHover
+        [attr.aria-label]="tooltip()"
+        [title]="tooltip()"
+      >
         <span
           class="progress-indicator"
           [class.active]="showRing()"
@@ -54,6 +59,7 @@ import { characters } from '../../../../data/characters';
         @if (progress.enabled()) {
           <button
             type="button"
+            class="hwh-switch"
             role="switch"
             [attr.aria-checked]="progress.visible()"
             [disabled]="busy()"
@@ -100,7 +106,7 @@ import { characters } from '../../../../data/characters';
       </div>
     </details>
   `,
-  styleUrl: './progress-menu.component.scss',
+  styleUrls: ['./header-menu.scss', './progress-menu.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class.in-navigation]': 'inNavigation()',

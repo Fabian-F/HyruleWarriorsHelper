@@ -49,3 +49,37 @@
     }
   }
 }
+
+:host(.tile-outgoing),
+:host(.tile-incoming) {
+  grid-area: 1 / 1;
+}
+
+:host(.tile-outgoing) {
+  animation: tile-outgoing 450ms ease-out both;
+}
+:host(.tile-incoming) {
+  animation: tile-incoming 450ms ease-out both;
+}
+
+@keyframes tile-outgoing {
+  to {
+    transform: translate(calc(-1 * var(--navigation-x, 0%)), calc(-1 * var(--navigation-y, 0%)));
+  }
+}
+
+@keyframes tile-incoming {
+  from {
+    transform: translate(var(--navigation-x, 0%), var(--navigation-y, 0%));
+  }
+  to {
+    transform: translate(0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.tile-outgoing),
+  :host(.tile-incoming) {
+    animation: none;
+  }
+}

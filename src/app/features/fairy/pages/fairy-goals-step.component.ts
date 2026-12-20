@@ -35,7 +35,11 @@ type StepModel = Pick<
   imports: [FormsModule, IconComponent, NumberInputComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './fairy-goals-step.component.html',
-  styleUrl: './fairy-goals-step.component.scss',
+  styleUrls: [
+    '../fairy-controls.scss',
+    './fairy-wizard-step.scss',
+    './fairy-goals-step.component.scss',
+  ],
 })
 export class FairyGoalsStepComponent {
   readonly model = input.required<StepModel>();

@@ -1062,7 +1062,7 @@ export const grandTravelsMap = {
     {
       id: 'D3',
       battleAreaId: 'wind-and-earth-temples',
-      challenge: 'Thwart the supercharged enemies! Lv. 11',
+      challenge: 'Challenge Battle: Thwart the supercharged enemies! Lv.11',
       difficulty: 'blue',
       rewards: {
         clear: [
@@ -4256,7 +4256,7 @@ export const grandTravelsMap = {
     {
       id: 'N6',
       battleAreaId: 'skyloft',
-      challenge: 'Challenge Battle: Defeat the Copycat Soldiers! Lv.8',
+      challenge: 'Adventure Battle: Defeat the disorderly forces! Lv.1',
       difficulty: 'orange',
       rewards: {
         aRank: {

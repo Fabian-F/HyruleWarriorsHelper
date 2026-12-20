@@ -1,6 +1,6 @@
-<main class="maps-overview">
+<main class="maps-overview hwh-page">
   <header class="page-heading">
-    <h1>Adventure Maps</h1>
+    <h1 class="hwh-page-title">Adventure Maps</h1>
     <div class="overview-totals">
       @if (progress.enabled() && progress.visible()) {
         @if (totalProgress(); as value) {
@@ -30,11 +30,22 @@
         <div class="map-cover">
           @if (map.preview; as preview) {
             <img
+              loading="lazy"
+              [attr.fetchpriority]="index === 0 ? 'high' : null"
+              sizes="(max-width: 899px) calc(100vw - 64px), min(46vw, 660px)"
+              [attr.srcset]="
+                'map-previews/' +
+                map.id +
+                '-640.webp 640w, ' +
+                preview.src +
+                ' ' +
+                preview.width +
+                'w'
+              "
               [src]="preview.src"
               [width]="preview.width"
               [height]="preview.height"
               alt=""
-              [attr.loading]="index < 2 ? 'eager' : 'lazy'"
               decoding="async"
             />
           } @else {
@@ -78,67 +89,7 @@
             [scope]="progress.statisticsIndex()?.maps.get(map.id)"
             [label]="map.name + ' recorded progress'"
           />
-          <dl class="statistics">
-            @for (stat of statistics; track stat.key) {
-              <div class="statistic" [class.empty]="map.statistics[stat.key] === 0">
-                @if (stat.key === 'characters') {
-                  <dt>
-                    <span class="character-portraits">
-                      @for (character of map.characterPortraits; track character.id) {
-                        <img
-                          [src]="character.src"
-                          [alt]="character.name"
-                          [title]="character.name"
-                          width="28"
-                          height="28"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      } @empty {
-                        <span class="no-characters" aria-label="No character unlocks">-</span>
-                      }
-                    </span>
-                    <span>Characters</span>
-                  </dt>
-                  <dd>{{ map.statistics.characters }}</dd>
-                } @else {
-                  <dt>
-                    <img
-                      class="stat-image"
-                      [class.fairy-image]="stat.key === 'fairies'"
-                      [src]="stat.image"
-                      alt=""
-                      width="32"
-                      height="32"
-                      decoding="async"
-                    />
-                    <span>{{ stat.label }}</span>
-                  </dt>
-                  <dd>{{ map.statistics[stat.key] }}</dd>
-                }
-                @if (map.statistics[stat.key] > 0) {
-                  <a
-                    class="filter-link"
-                    [routerLink]="['/maps', map.id]"
-                    [queryParams]="notation.linkParams({ searchKinds: stat.filter })"
-                    [attr.aria-label]="
-                      'Show ' +
-                      stat.label +
-                      ' on ' +
-                      map.name +
-                      (stat.key === 'characters' ? ': ' + map.characterNames : '')
-                    "
-                    [title]="
-                      'Show ' +
-                      stat.label +
-                      ' on this map' +
-                      (stat.key === 'characters' ? ': ' + map.characterNames : '')
-                    "
-                  ></a>
-                }
-              </div>
-            }
-          </dl>
+          <dl hwhMapStatistics class="statistics" [overview]="map"></dl>
         </div>
       </article>
     }

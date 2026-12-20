@@ -1,7 +1,3 @@
-@use 'fairy-wizard-step' as wizard;
-
-@include wizard.styles;
-
 @property --fairy-search-angle {
   syntax: '<angle>';
   inherits: false;

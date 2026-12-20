@@ -38,7 +38,7 @@
                 <img [src]="materialSrc(material.id)" alt="" width="72" height="72" />
                 <strong>{{ material.name }}</strong>
               } @else {
-                <img [src]="'materials/' + slot.tier + '.png'" alt="" width="72" height="72" />
+                <img [src]="'materials/' + slot.tier + '.webp'" alt="" width="72" height="72" />
                 <strong>No {{ slot.tier }} material</strong>
               }
             </article>

@@ -1,4 +1,10 @@
-<img class="tile-image" [src]="imgSrc()" alt="" draggable="false" />
+<img
+  class="tile-image"
+  [style.visibility]="settings.hideImages() ? 'hidden' : null"
+  [src]="imgSrc()"
+  alt=""
+  draggable="false"
+/>
 
 @for (blockade of tile().blockades ?? []; track blockade) {
   <div

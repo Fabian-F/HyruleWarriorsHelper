@@ -1,45 +1,7 @@
-@use '../../styles/switch';
-:host {
-  display: block;
-  flex-shrink: 0;
-}
-details {
-  position: relative;
-}
 summary {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 2.25rem;
   height: 2.25rem;
-  box-sizing: border-box;
-  padding: 0.375rem;
-  border-radius: 0.25rem;
-  color: var(--accent-subtle);
-  cursor: pointer;
-  list-style: none;
-  transition:
-    color 180ms ease,
-    background-color 180ms ease;
-  hwh-icon {
-    color: inherit;
-  }
-  &::-webkit-details-marker {
-    display: none;
-  }
 }
-summary:focus-visible {
-  color: var(--accent-gold);
-  background: var(--surface-subtle);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  summary:hover {
-    color: var(--accent-gold);
-    background: var(--surface-subtle);
-  }
-}
-
 .progress-indicator {
   position: relative;
   display: grid;
@@ -175,7 +137,6 @@ a:hover {
   color: var(--accent-gold);
 }
 button {
-  @include switch.setting;
   padding-inline: 0;
   min-height: 44px;
   width: 100%;

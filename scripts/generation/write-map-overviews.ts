@@ -30,7 +30,9 @@ async function main(): Promise<void> {
         `Missing tile images: ${map.id}/${missingMissions.map((tile) => tile.id).join(', ')}`,
       );
     }
+    const characterUnlocks = getMapCharacterUnlocks(map);
     const layout = {
+      characterUnlocks,
       id: map.id,
       ...size,
       tiles: availableIds.map((id) => ({ id, ...getTileCoordinates(id) })),
@@ -48,7 +50,7 @@ async function main(): Promise<void> {
     overviews.push({
       id: map.id,
       statistics,
-      characterUnlocks: getMapCharacterUnlocks(map),
+      characterUnlocks,
       preview,
     });
     console.log(`${map.id}: ${JSON.stringify(statistics)}`);

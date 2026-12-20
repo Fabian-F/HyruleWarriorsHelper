@@ -81,4 +81,5 @@ export type OutfitId =
 export interface Outfit {
   readonly id: OutfitId;
   readonly name: string;
+  readonly imageAvailable?: false;
 }

@@ -262,7 +262,7 @@
         [src]="
           'assets/fairy-food/' +
           (family.id === 'chu-jelly' ? 'chu-jelly-bronze' : family.id) +
-          '.png'
+          '.webp'
         "
         width="44"
         height="44"
@@ -355,7 +355,7 @@
   <span class="inventory-quality" [attr.data-quality]="food.quality">
     @if (food.id.startsWith('chu-jelly-')) {
       <img
-        [src]="'assets/fairy-food/' + food.id + '.png'"
+        [src]="'assets/fairy-food/' + food.id + '.webp'"
         width="20"
         height="20"
         alt=""

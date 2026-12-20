@@ -1,0 +1,60 @@
+@let map = overview();
+@for (stat of statistics; track stat.key) {
+  <div class="statistic" [class.empty]="map.statistics[stat.key] === 0">
+    @if (stat.key === 'characters') {
+      <dt>
+        <span class="character-portraits">
+          @for (character of characterPortraits(); track character.id) {
+            <img
+              [src]="character.src"
+              [alt]="character.name"
+              [title]="character.name"
+              width="28"
+              height="28"
+              loading="lazy"
+              decoding="async"
+            />
+          } @empty {
+            <span class="no-characters" aria-label="No character unlocks">-</span>
+          }
+        </span>
+        <span>Characters</span>
+      </dt>
+      <dd>{{ map.statistics.characters }}</dd>
+    } @else {
+      <dt>
+        <img
+          class="stat-image"
+          [class.fairy-image]="stat.key === 'fairies'"
+          [src]="stat.image"
+          alt=""
+          width="32"
+          height="32"
+          decoding="async"
+        />
+        <span>{{ stat.label }}</span>
+      </dt>
+      <dd>{{ map.statistics[stat.key] }}</dd>
+    }
+    @if (map.statistics[stat.key] > 0) {
+      <a
+        class="filter-link"
+        [routerLink]="['/maps', map.id]"
+        [queryParams]="notation.linkParams({ searchKinds: stat.filter })"
+        [attr.aria-label]="
+          'Show ' +
+          stat.label +
+          ' on ' +
+          map.name +
+          (stat.key === 'characters' ? ': ' + characterNames() : '')
+        "
+        [title]="
+          'Show ' +
+          stat.label +
+          ' on this map' +
+          (stat.key === 'characters' ? ': ' + characterNames() : '')
+        "
+      ></a>
+    }
+  </div>
+}

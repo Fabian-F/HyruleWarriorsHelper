@@ -1,5 +1,6 @@
 @use './app/features/characters/components/character-weapon/build-info';
 @use './fonts';
+@use './app/shared/styles/controls';
 
 html {
   font-family: 'Inter', sans-serif;

@@ -1,6 +1,6 @@
 import { ToolHoverDirective } from '../../directives/tool-hover.directive';
 import { TileNotationService } from '../../../core/tile-notation.service';
-import { NgTemplateOutlet } from '@angular/common';
+import { HeaderNavigationComponent } from './header-navigation.component';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -30,7 +30,7 @@ import { ProgressMenuComponent } from './progress-menu.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     ToolHoverDirective,
-    NgTemplateOutlet,
+    HeaderNavigationComponent,
     RouterLink,
     RouterLinkActive,
     IconComponent,

@@ -1,5 +1,3 @@
-@use '../../../../shared/styles/switch';
-
 :host {
   display: block;
 }
@@ -89,10 +87,6 @@
     monospace;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-}
-
-.setting {
-  @include switch.setting;
 }
 
 .position-setting {

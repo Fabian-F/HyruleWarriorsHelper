@@ -50,8 +50,21 @@ export async function validateBattleAreaMaps(): Promise<ValidationIssue[]> {
         if (x < view.x || x > view.x + view.width || y < view.y || y > view.y + view.height)
           error(`${source}: Treasure position outside map display viewBox`);
       }
-      if (treasure.keepId !== undefined && (!map || !getKeep(map, treasure.keepId)))
+      if (treasure.keepId === undefined) continue;
+      const keep = map && getKeep(map, treasure.keepId);
+      if (!map || !keep) {
         error(`${source}: unknown Keep ${treasure.keepId} in ${areaId}`);
+        continue;
+      }
+
+      // Some locations describe landmarks instead of naming a Keep.
+      const location = treasure.location.replace(/\s*\[Pot\]$/, '').trim();
+      const namedKeep = map.keeps.find(
+        (candidate) => (overrides?.[candidate.id] ?? candidate.name) === location,
+      );
+      if (namedKeep && namedKeep.id !== keep.id) {
+        error(`${source}: location "${location}" conflicts with linked Keep ${keep.id}`);
+      }
     }
   };
   for (const load of Object.values(mapLoaders)) {

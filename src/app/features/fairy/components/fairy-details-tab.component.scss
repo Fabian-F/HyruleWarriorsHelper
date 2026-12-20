@@ -48,6 +48,3 @@ details {
     padding: 0 1rem 1rem;
   }
 }
-details {
-  @include accordion.motion;
-}

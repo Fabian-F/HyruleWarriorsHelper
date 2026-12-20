@@ -55,51 +55,6 @@ header {
   height: 1.6rem;
   object-fit: cover;
   transition: transform 180ms ease;
-  mask-image:
-    linear-gradient(to right, transparent, black 10%, black 90%, transparent),
-    linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
-  mask-composite: intersect;
-}
-
-.main-nav {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-size: 11px;
-  font-family: 'JetBrains Mono', monospace;
-  padding: 0.25rem;
-  background-color: var(--surface-card);
-  border: 1px solid var(--surface-border);
-  border-radius: 0.25rem;
-}
-
-.main-nav,
-.mobile-nav {
-  > a {
-    letter-spacing: 0.025em;
-    padding: 0.25rem 0.75rem;
-    border: 1px solid var(--surface-card);
-    border-radius: 0.25rem;
-    text-decoration: none;
-    color: var(--accent-subtle);
-    white-space: nowrap;
-    transition:
-      color 180ms ease,
-      background-color 180ms ease,
-      border-color 180ms ease;
-
-    &.disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    &.active {
-      color: var(--accent-gold);
-      font-weight: 600;
-      background-color: var(--surface-subtle);
-      border: 1px solid var(--surface-border);
-    }
-  }
 }
 
 .header-actions {
@@ -107,27 +62,6 @@ header {
   align-items: center;
   gap: 0.5rem;
   justify-self: end;
-}
-
-.github-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.375rem;
-  border-radius: 0.25rem;
-  color: var(--accent-subtle);
-  transition:
-    color 180ms ease,
-    background-color 180ms ease;
-
-  hwh-icon {
-    color: inherit;
-  }
-
-  &:focus-visible {
-    color: var(--accent-gold);
-    background: var(--surface-subtle);
-  }
 }
 
 .menu-toggle,
@@ -143,8 +77,6 @@ header {
 
 .github-link:focus-visible,
 .brand:focus-visible,
-.main-nav > a:focus-visible,
-.mobile-nav > a:focus-visible,
 .menu-toggle:focus-visible {
   outline: 2px solid var(--accent-gold);
   outline-offset: 2px;
@@ -168,7 +100,6 @@ header {
     gap: 0.5rem;
   }
 
-  .main-nav,
   .header-actions > .github-link {
     display: none;
   }
@@ -244,20 +175,6 @@ header {
     font-size: 14px;
   }
 
-  .mobile-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-
-    > a {
-      display: flex;
-      align-items: center;
-      box-sizing: border-box;
-      min-height: 44px;
-      padding: 0.5rem 0.75rem;
-    }
-  }
-
   .mobile-github {
     justify-content: flex-start;
     gap: 0.75rem;
@@ -301,18 +218,6 @@ header {
     }
   }
 
-  .main-nav > a:not(.disabled):hover,
-  .mobile-nav > a:not(.disabled):hover {
-    color: var(--accent-gold);
-    background-color: var(--surface-subtle);
-    border-color: var(--surface-border);
-  }
-
-  .github-link:hover {
-    color: var(--accent-gold);
-    background-color: var(--surface-subtle);
-  }
-
   .menu-toggle:hover {
     background-color: var(--surface-subtle);
     border-color: var(--accent-gold-muted);
@@ -322,8 +227,6 @@ header {
 @media (prefers-reduced-motion: reduce) {
   .brand,
   .brand-icon,
-  .main-nav > a,
-  .mobile-nav > a,
   .github-link,
   .menu-toggle,
   .mobile-menu,

@@ -49,7 +49,11 @@ type StepModel = Pick<
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './fairy-resources-step.component.html',
-  styleUrl: './fairy-resources-step.component.scss',
+  styleUrls: [
+    '../fairy-controls.scss',
+    './fairy-wizard-step.scss',
+    './fairy-resources-step.component.scss',
+  ],
 })
 export class FairyResourcesStepComponent {
   readonly model = input.required<StepModel>();

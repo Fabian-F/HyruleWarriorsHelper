@@ -1,9 +1,4 @@
 @use '../../../shared/styles/accordion' as accordion;
-@use '../../../shared/styles/cards' as cards;
-
-@use 'fairy-wizard-step' as wizard;
-
-@include wizard.styles;
 
 .state-editor {
   @include accordion.motion;

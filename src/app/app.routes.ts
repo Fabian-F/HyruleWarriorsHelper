@@ -1,13 +1,21 @@
 import { fairyUnsavedChangesGuard } from './features/fairy/guards/fairy-unsaved-changes.guard';
-import { isLegendMissionId, resolveLegacyLegendMission } from '../domain/legend/legend-routing';
+import { isLegendMissionId } from '../domain/legend/legend-routing';
 import { inject } from '@angular/core';
-import { Router, Routes } from '@angular/router';
+import { Router, type RedirectFunction, Routes } from '@angular/router';
 import { validCharacterGuard } from './features/characters/guards/valid-character.guard';
 import { validEnemyGuard } from './features/enemies/guards/valid-enemy.guard';
 import { mapMetadata } from '../data/maps/map-metadata';
 import { validMapGuard } from './features/maps/guards/valid-map.guard';
 import { TileDetailsComponent } from './features/maps/components/tile-details/tile-details.component';
 import { validTileGuard } from './features/maps/guards/valid-tile.guard';
+import { redirectLegacyMap } from './legacy-map-redirect';
+
+function redirectToPath(...path: string[]): RedirectFunction {
+  return ({ queryParams, fragment }) =>
+    inject(Router).createUrlTree(path, { queryParams, fragment: fragment ?? undefined });
+}
+
+const redirectToEnemies = redirectToPath('/enemies', 'aeralfos');
 
 export const routes: Routes = [
   {
@@ -22,16 +30,9 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/credits/credits-page.component').then((m) => m.CreditsPageComponent),
   },
-  {
-    path: 'map/legend/:tile',
-    redirectTo: ({ params, queryParams }) => {
-      const missionId = resolveLegacyLegendMission(params['tile']);
-      return inject(Router).createUrlTree(missionId ? ['/legend', missionId] : ['/legend'], {
-        queryParams,
-      });
-    },
-  },
-  { path: 'map/legend', redirectTo: 'legend', pathMatch: 'full' },
+  { path: 'map/:type/:tile', pathMatch: 'full', redirectTo: redirectLegacyMap },
+  { path: 'map/:type', pathMatch: 'full', redirectTo: redirectLegacyMap },
+  { path: 'materials', pathMatch: 'full', redirectTo: redirectToEnemies },
   {
     matcher: (segments) => {
       if (segments[0]?.path !== 'legend' || segments.length > 2) return null;
@@ -72,15 +73,7 @@ export const routes: Routes = [
         (m) => m.CharactersPageComponent,
       ),
   },
-  {
-    path: 'enemies',
-    pathMatch: 'full',
-    redirectTo: ({ queryParams, fragment }) =>
-      inject(Router).createUrlTree(['/enemies', 'aeralfos'], {
-        queryParams,
-        fragment: fragment ?? undefined,
-      }),
-  },
+  { path: 'enemies', pathMatch: 'full', redirectTo: redirectToEnemies },
   {
     path: 'enemies/:enemyId',
     title: 'Enemies',
@@ -88,7 +81,7 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/enemies/pages/enemies-page.component').then((m) => m.EnemiesPageComponent),
   },
-  { path: 'home', redirectTo: '', pathMatch: 'full' },
+  { path: 'home', redirectTo: redirectToPath('/'), pathMatch: 'full' },
   {
     path: 'maps',
     pathMatch: 'full',
@@ -121,6 +114,6 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: 'maps',
+    redirectTo: redirectToPath('/maps'),
   },
 ];

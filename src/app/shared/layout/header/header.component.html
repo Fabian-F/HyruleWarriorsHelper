@@ -1,46 +1,3 @@
-<ng-template #navigation>
-  <a
-    routerLink="/legend"
-    routerLinkActive="active"
-    ariaCurrentWhenActive="page"
-    (click)="closeMenu()"
-    [queryParams]="notation.linkParams()"
-    >Legend Mode</a
-  >
-  <a
-    routerLink="/maps"
-    routerLinkActive="active"
-    ariaCurrentWhenActive="page"
-    (click)="closeMenu()"
-    [queryParams]="notation.linkParams()"
-    >Adventure Maps</a
-  >
-  <a
-    routerLink="/characters"
-    routerLinkActive="active"
-    ariaCurrentWhenActive="page"
-    (click)="closeMenu()"
-    [queryParams]="notation.linkParams()"
-    >Characters</a
-  >
-  <a
-    routerLink="/enemies"
-    routerLinkActive="active"
-    ariaCurrentWhenActive="page"
-    (click)="closeMenu()"
-    [queryParams]="notation.linkParams()"
-    >Enemies</a
-  >
-  <a
-    routerLink="/my-fairy"
-    routerLinkActive="active"
-    ariaCurrentWhenActive="page"
-    (click)="closeMenu()"
-    [queryParams]="notation.linkParams()"
-    >My Fairy</a
-  >
-</ng-template>
-
 @if (isMenuOpen()) {
   <div
     class="menu-backdrop"
@@ -63,12 +20,10 @@
     (click)="closeMenu()"
     [queryParams]="notation.linkParams()"
   >
-    <img class="brand-icon" src="favicon.png" alt="" width="32" height="32" />
+    <img class="brand-icon hwh-faded-edges" src="favicon.webp" alt="" width="32" height="32" />
     <span>Hyrule Warriors Helper</span>
   </a>
-  <nav class="main-nav" aria-label="Main Navigation">
-    <ng-container [ngTemplateOutlet]="navigation" />
-  </nav>
+  <nav hwhNavigation class="main-nav" aria-label="Main Navigation" (navigated)="closeMenu()"></nav>
   <div class="header-actions">
     <hwh-global-settings />
     @if (!isMobile()) {
@@ -76,7 +31,7 @@
     }
     <a
       hwhToolHover
-      class="github-link credits-link"
+      class="github-link hwh-header-action credits-link"
       routerLink="/credits"
       routerLinkActive="active"
       ariaCurrentWhenActive="page"
@@ -88,7 +43,7 @@
     </a>
     <a
       hwhToolHover
-      class="github-link"
+      class="github-link hwh-header-action"
       href="https://github.com/Fabian-F/HyruleWarriorsHelper"
       aria-label="Hyrule Warriors Helper on GitHub"
       target="_blank"
@@ -116,15 +71,13 @@
   >
     <div class="mobile-menu-clip">
       <div class="mobile-menu-content">
-        <nav class="mobile-nav" aria-label="Main Navigation">
-          <ng-container [ngTemplateOutlet]="navigation" />
-        </nav>
+        <nav hwhNavigation class="mobile-nav" aria-label="Main Navigation" (navigated)="closeMenu()"></nav>
         @if (isMobile() && isMenuOpen()) {
           <hwh-progress-menu [inNavigation]="true" />
         }
         <a
           hwhToolHover
-          class="github-link mobile-github credits-link"
+          class="github-link hwh-header-action mobile-github credits-link"
           routerLink="/credits"
           routerLinkActive="active"
           ariaCurrentWhenActive="page"
@@ -136,7 +89,7 @@
         </a>
         <a
           hwhToolHover
-          class="github-link mobile-github"
+          class="github-link hwh-header-action mobile-github"
           href="https://github.com/Fabian-F/HyruleWarriorsHelper"
           target="_blank"
           rel="noopener noreferrer"

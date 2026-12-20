@@ -7,7 +7,7 @@ import { describeFairyIssue, skillName } from '../fairy-labels';
   selector: 'hwh-fairy-details-tab',
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './fairy-details-tab.component.html',
-  styleUrl: './fairy-details-tab.component.scss',
+  styleUrls: ['./fairy-details-motion.scss', './fairy-details-tab.component.scss'],
 })
 export class FairyDetailsTabComponent {
   readonly result = input.required<FairySearchResult>();

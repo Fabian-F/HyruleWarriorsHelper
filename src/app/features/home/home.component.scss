@@ -2,14 +2,6 @@
   display: block;
 }
 
-.home-page {
-  width: calc(100% - 2 * var(--layout-inline-inset));
-  max-width: var(--layout-max-width);
-  box-sizing: border-box;
-  margin: 0 auto;
-  padding: calc(var(--layout-header-top) + var(--layout-header-height) + 2rem) 0 3rem;
-}
-
 .page-heading {
   position: relative;
   isolation: isolate;
@@ -90,7 +82,7 @@ p {
   text-decoration: none;
   transition: border-color 180ms;
 
-  &:not(.feature-coming-soon):hover {
+  &:hover {
     border-color: var(--accent-gold-muted);
   }
 
@@ -161,9 +153,7 @@ hwh-icon {
   }
 }
 
-.legend-art img,
-.fairy-art img,
-.progress-art img {
+.framed-art img {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -171,21 +161,12 @@ hwh-icon {
   object-position: center;
   // Keep the decorative frame outside the visible panel.
   transform: scale(1.16);
-}
-
-.legend-art,
-.fairy-art,
-.progress-art {
-  mask-image:
-    linear-gradient(to right, transparent, black 10%, black 90%, transparent),
-    linear-gradient(to bottom, transparent, black 12%, black 80%, transparent);
-  mask-composite: intersect;
-}
-
-.legend-art img,
-.fairy-art img,
-.progress-art img {
   filter: brightness(0.9);
+}
+
+.framed-art {
+  --fade-top: 12%;
+  --fade-bottom: 80%;
 }
 
 .map-art {
@@ -210,22 +191,6 @@ hwh-icon {
 
 .feature-progress {
   --feature-glow: rgba(52, 211, 153, 0.13);
-}
-
-.feature-coming-soon {
-  .feature-art {
-    filter: grayscale(0.65);
-    opacity: 0.45;
-  }
-
-  .feature-content {
-    opacity: 0.65;
-  }
-
-  h2,
-  .feature-link {
-    color: var(--accent-subtle);
-  }
 }
 
 .character-art img {

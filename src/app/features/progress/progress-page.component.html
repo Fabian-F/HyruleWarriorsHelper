@@ -1,6 +1,6 @@
-<main class="progress-page" [attr.aria-busy]="busy()">
+<main class="progress-page hwh-page" [attr.aria-busy]="busy()">
   <header class="page-heading">
-    <h1>Progress</h1>
+    <h1 class="hwh-page-title">Progress</h1>
   </header>
 
   @if (progress.error(); as error) {
@@ -29,7 +29,7 @@
     <div class="backup-grid">
       @if (!progress.enabled()) {
         <section class="panel intro" aria-labelledby="start-heading">
-          <h2 id="start-heading">Start recording your progress</h2>
+          <h2 class="hwh-heading hwh-heading-large" id="start-heading">Start recording your progress</h2>
           <p>
             Tracking is optional. Your progress is saved only in this browser, without an account or
             server backup.
@@ -48,7 +48,7 @@
         </section>
       } @else {
         <section class="panel manage" aria-labelledby="manage-heading">
-          <h2 id="manage-heading">Manage local progress</h2>
+          <h2 class="hwh-heading hwh-heading-large" id="manage-heading">Manage local progress</h2>
           <p>Export a backup before resetting progress or deleting local data.</p>
           <div class="actions">
             <button type="button" [disabled]="busy()" (click)="download()">Export backup</button>
@@ -62,12 +62,12 @@
         </section>
       }
       <section class="panel" aria-labelledby="import-heading">
-        <h2 id="import-heading">Import a backup</h2>
+        <h2 class="hwh-heading hwh-heading-large" id="import-heading">Import a backup</h2>
         <p>Choose a JSON export and review the changes before applying them.</p>
         <div class="filters">
           <label
             >Backup file<input
-              type="file"
+              class="hwh-file-picker" type="file"
               accept=".json,application/json"
               [disabled]="busy()"
               (change)="selectFile($event)"
@@ -102,7 +102,7 @@
     <section class="panel goals-panel" aria-labelledby="entries-heading">
       <div class="section-heading">
         <div>
-          <h2 id="entries-heading" tabindex="-1">Progress Entries</h2>
+          <h2 class="hwh-heading hwh-heading-large" id="entries-heading" tabindex="-1">Progress Entries</h2>
           <p>Changes are saved immediately in this browser.</p>
         </div>
         <button type="button" [disabled]="busy()" (click)="download()">Export backup</button>
@@ -184,7 +184,7 @@
             [progressLabel]="'Completed: ' + checkboxLabel(entry)"
             [progressAlwaysVisible]="true"
           >
-            <h3>{{ entryLabel(entry) }}</h3>
+            <h3 class="hwh-heading hwh-heading-large">{{ entryLabel(entry) }}</h3>
             <ul class="locations">
               @for (location of entry.locations; track $index) {
                 <li>
@@ -236,7 +236,7 @@
   (close)="closed()"
 >
   @if (preview(); as current) {
-    <h2 id="confirmation-title">
+    <h2 class="hwh-heading hwh-heading-large" id="confirmation-title">
       {{
         current.kind === 'import'
           ? 'Review import'
@@ -343,7 +343,7 @@
       <details (toggle)="toggleChanges($event)">
         <summary>View affected entries</summary>
         @if (showChanges()) {
-          <h3>Added</h3>
+          <h3 class="hwh-heading hwh-heading-large">Added</h3>
           <ul>
             @for (key of current.added; track key) {
               <li>{{ keyLabel(key) }}</li>
@@ -351,7 +351,7 @@
               <li>None</li>
             }
           </ul>
-          <h3>Removed</h3>
+          <h3 class="hwh-heading hwh-heading-large">Removed</h3>
           <ul>
             @for (key of current.removed; track key) {
               <li>{{ keyLabel(key) }}</li>

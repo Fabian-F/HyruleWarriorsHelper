@@ -16,7 +16,7 @@ type TransferKind = 'plan' | 'inventory';
   imports: [FormsModule, IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './fairy-save-dialog.component.html',
-  styleUrl: './fairy-save-dialog.component.scss',
+  styleUrls: ['../fairy-controls.scss', './fairy-save-dialog.component.scss'],
 })
 export class FairySaveDialogComponent {
   readonly changes = input.required<readonly { label: string; status: string }[]>();

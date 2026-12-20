@@ -1601,6 +1601,38 @@ describe('My Fairy generator page integration', () => {
     expect(fixture.componentInstance.storageMessage()).toBeNull();
     expect(fixture.nativeElement.querySelector('.state-editor').open).toBe(false);
   });
+  it('keeps a damaged draft intact when completing a step with auto-save enabled', () => {
+    window.localStorage.setItem(FAIRY_DRAFT_KEY, '{broken');
+    const { page, workers } = setup();
+    page.setAutoSaveAfterStep(true);
+    page.targetLevel.set(2);
+    page.toggleFood('weird-egg-bronze', true);
+    page.calculate();
+    finish(workers[0]);
+    page.completeStep(0);
+    expect(page.autoSaveFailure()).toContain('Auto-save paused');
+    expect(window.localStorage.getItem(FAIRY_DRAFT_KEY)).toBe('{broken');
+    expect(page.saveDraft()).toBe(true);
+    expect(page.autoSaveFailure()).toBeNull();
+    expect(loadFairyDraft(window.localStorage).status).toBe('loaded');
+  });
+
+  it('pauses auto-save after a change in another tab until the draft is restored', () => {
+    const { page } = setup();
+    expect(page.saveDraft()).toBe(true);
+    const original = window.localStorage.getItem(FAIRY_DRAFT_KEY)!;
+    page.targetLevel.set(5);
+    expect(page.saveDraft(true)).toBe(true);
+    window.localStorage.setItem(FAIRY_DRAFT_KEY, original);
+    expect(page.saveDraft(true)).toBe(false);
+    expect(window.localStorage.getItem(FAIRY_DRAFT_KEY)).toBe(original);
+    expect(page.restoreDraft()).toBe(true);
+    expect(page.saveDraft(true)).toBe(true);
+    window.localStorage.removeItem(FAIRY_DRAFT_KEY);
+    expect(page.saveDraft(true)).toBe(false);
+    expect(window.localStorage.getItem(FAIRY_DRAFT_KEY)).toBeNull();
+  });
+
   it('keeps damaged storage intact when automatically loading on entry', () => {
     setup();
     window.localStorage.setItem(FAIRY_DRAFT_KEY, '{broken');

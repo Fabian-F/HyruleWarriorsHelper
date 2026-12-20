@@ -18,7 +18,7 @@ import type { TileNotation } from '../../../../domain/maps/tile-notation';
   selector: 'hwh-global-settings',
   imports: [ToolHoverDirective, IconComponent],
   templateUrl: './global-settings.component.html',
-  styleUrl: './global-settings.component.scss',
+  styleUrls: ['./header-menu.scss', './global-settings.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(document:click)': 'closeOutside($event)' },
 })

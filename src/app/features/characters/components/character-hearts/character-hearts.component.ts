@@ -9,7 +9,7 @@ import type { RewardLocation } from '../../../../../domain/characters/character-
   selector: 'hwh-character-hearts',
   imports: [RewardLocationLinkComponent, ProgressCheckboxComponent],
   templateUrl: './character-hearts.component.html',
-  styleUrl: './character-hearts.component.scss',
+  styleUrls: ['../reward-accordion.scss', './character-hearts.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CharacterHeartsComponent {

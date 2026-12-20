@@ -690,6 +690,7 @@ export const masterQuestMap = {
       },
       requirements: {
         kills: 1600,
+        minutes: 15,
         damage: 199,
       },
       additionalRule: 'Master Quest Rule: Speed Run!',
@@ -1946,7 +1947,7 @@ export const masterQuestMap = {
     {
       id: 'F4',
       battleAreaId: 'skyloft',
-      challenge: 'Challenge Battle: Destroy enemies and traitors alike! Lv.6',
+      challenge: 'Adventure Battle: Destroy enemies and traitors alike! Lv.6',
       difficulty: 'orange',
       rewards: {
         clear: [
@@ -4257,7 +4258,7 @@ export const masterQuestMap = {
     {
       id: 'M1',
       battleAreaId: 'faron-woods',
-      challenge: 'Adventure Battle: Defeat all enemies! Lv.3',
+      challenge: 'Challenge Battle: Defeat all enemies! Lv.3',
       difficulty: 'purple',
       rewards: {
         clear: [
@@ -4328,6 +4329,7 @@ export const masterQuestMap = {
         ],
       },
       requirements: {
+        kills: 1200,
         minutes: 15,
         damage: 149,
       },
@@ -5233,6 +5235,7 @@ export const masterQuestMap = {
         ],
       },
       requirements: {
+        kills: 1200,
         minutes: 15,
         damage: 149,
       },
@@ -5449,6 +5452,7 @@ export const masterQuestMap = {
         ],
       },
       requirements: {
+        kills: 1200,
         minutes: 15,
         damage: 149,
       },

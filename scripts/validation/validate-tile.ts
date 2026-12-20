@@ -1,3 +1,4 @@
+import { enemies } from '../../src/data/enemies';
 import { isMaterialId } from '../../src/data/materials';
 import { isBattleAreaId } from '../../src/data/battle-areas/battle-areas';
 import { validateTileRequirements } from './validate-tile-requirements';
@@ -113,6 +114,12 @@ function validateEmptyStrings(tile: MapTile): TileValidationIssue[] {
     });
   }
 
+  for (const id of tile.quizAnswers ?? []) {
+    if (!isCharacterId(id) && !enemies.some((enemy) => enemy.id === id)) {
+      issues.push({ severity: 'error', tileId: tile.id, message: `Unknown quiz answer: ${id}` });
+    }
+  }
+
   if (tile.rewards?.aRank) {
     validateRewardStrings(tile.rewards.aRank, 'aRank', tile, issues);
   }
@@ -142,6 +149,13 @@ function validateRewardStrings(
   tile: MapTile,
   issues: TileValidationIssue[],
 ): void {
+  if ('characterId' in reward && !isCharacterId(reward.characterId)) {
+    issues.push({
+      severity: 'error',
+      tileId: tile.id,
+      message: `${source} has unknown characterId: ${reward.characterId}`,
+    });
+  }
   switch (reward.type) {
     case 'material':
       if (reward.materialId !== undefined && !isMaterialId(reward.materialId)) {

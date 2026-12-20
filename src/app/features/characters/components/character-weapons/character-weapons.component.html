@@ -5,8 +5,7 @@
       [style.grid-template-columns]="'repeat(' + row.items.length + ', minmax(0, 1fr))'"
     >
       @for (weapon of row.items; track weapon.id) {
-        <hwh-character-weapon
-          presentation="card"
+        <hwh-weapon-card
           [linked]="linkedWeapon() === weapon.id"
           [rewardsLoaded]="rewardsLoaded()"
           [weapon]="weapon"
