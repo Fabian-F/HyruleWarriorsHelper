@@ -6,6 +6,7 @@
     "start": "ng serve",
     "build": "ng build",
     "build:ghpages": "ng build --output-path dist/v2 --base-href /HyruleWarriorsHelper/v2/",
+    "build:release": "ng build --output-path dist/release --base-href /HyruleWarriorsHelper/",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "generate:data": "npm run generate:tile-ids && npm run generate:map-overviews && npm run generate:character-rewards && npm run generate:progress-catalog && npm run validate:data -- --warnings",
