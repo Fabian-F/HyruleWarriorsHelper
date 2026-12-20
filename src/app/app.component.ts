@@ -22,8 +22,7 @@ export class AppComponent {
       return;
     }
     if (value === 'v2') {
-      const target = document.baseURI.endsWith('/v1/') ? '../v2/' : 'v2/';
-      window.location.assign(new URL(target, document.baseURI).href);
+      window.location.assign(new URL('../', document.baseURI).href);
       return;
     }
     this.router.navigate([value]);
