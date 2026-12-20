@@ -5,7 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    "build-ghpages": "ng build --output-path docs --base-href /HyruleWarriorsHelper/ --delete-output-path false",
+    "build-ghpages": "ng build --output-path dist/gh-pages --base-href /HyruleWarriorsHelper/",
     "deploy": "bash ./build_and_deploy.sh",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"

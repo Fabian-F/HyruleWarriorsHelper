@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hyrule Warriors Helper</title>
+  <script>
+    const basePath = '/HyruleWarriorsHelper/';
+    const version = ['v1', 'v2'].find(name =>
+      location.pathname.startsWith(basePath + name + '/')
+    );
+    sessionStorage.setItem('github-pages-redirect', location.href);
+    location.replace(version ? basePath + version + '/' : basePath);
+  </script>
+</head>
+<body></body>
+</html>
