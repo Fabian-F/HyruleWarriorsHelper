@@ -3,24 +3,14 @@
 <head>
   <meta charset="utf-8">
   <title>Hyrule Warriors Helper</title>
-
   <script>
-    const path = window.location.pathname;
     const basePath = '/HyruleWarriorsHelper/';
-    const isV2 = path.startsWith(`${basePath}v2/`);
-
-    sessionStorage.setItem(
-      'github-pages-redirect',
-      window.location.href
+    const version = ['v1', 'v2'].find(name =>
+      location.pathname.startsWith(basePath + name + '/')
     );
-
-    window.location.replace(
-      isV2
-        ? `${basePath}v2/`
-        : basePath
-    );
+    sessionStorage.setItem('github-pages-redirect', location.href);
+    location.replace(version ? basePath + version + '/' : basePath);
   </script>
 </head>
-
 <body></body>
 </html>
