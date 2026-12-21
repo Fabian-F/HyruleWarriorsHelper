@@ -1,12 +1,12 @@
-name: Check V2
+name: CI
 
 on:
   pull_request:
     branches:
-      - v2
+      - main
   push:
     branches:
-      - v2
+      - main
 
 permissions:
   contents: read
@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout V2
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -39,14 +39,14 @@ jobs:
       - name: Run tests
         run: npm test -- --watch=false
 
-      - name: Build V2
+      - name: Build release
         run: npm run build:release
 
       - name: Upload release build
         if: github.event_name == 'push'
         uses: actions/upload-artifact@v4
         with:
-          name: v2-browser
+          name: release-browser
           path: dist/release/browser/
           if-no-files-found: error
           retention-days: 1
