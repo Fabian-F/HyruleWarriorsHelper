@@ -1,4 +1,4 @@
-name: Check V2 and deploy beta
+name: Check V2
 
 on:
   pull_request:
@@ -40,53 +40,13 @@ jobs:
         run: npm test -- --watch=false
 
       - name: Build V2
-        run: npm run build:ghpages
+        run: npm run build:release
 
-      - name: Upload beta build
+      - name: Upload release build
         if: github.event_name == 'push'
         uses: actions/upload-artifact@v4
         with:
           name: v2-browser
-          path: dist/v2/browser/
+          path: dist/release/browser/
           if-no-files-found: error
           retention-days: 1
-
-  deploy:
-    needs: check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/v2'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-
-    steps:
-      - name: Checkout gh-pages
-        uses: actions/checkout@v4
-        with:
-          ref: gh-pages
-          path: gh-pages
-
-      - name: Clear previous beta
-        run: rm -rf gh-pages/docs/v2
-
-      - name: Download checked beta build
-        uses: actions/download-artifact@v4
-        with:
-          name: v2-browser
-          path: gh-pages/docs/v2
-
-      - name: Commit and push
-        working-directory: gh-pages
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          test -s docs/v2/index.html
-          git add docs/v2
-
-          if git diff --cached --quiet; then
-            echo "No deployment changes."
-            exit 0
-          fi
-
-          git commit -m "Deploy V2 beta"
-          git push
