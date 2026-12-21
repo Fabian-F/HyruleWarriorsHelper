@@ -1,1 +1,0 @@
-import{dr as t}from"./main-QK7BKTSN.js";function n(e){switch(e.type){case`weapon`:return{weaponId:e.weaponId,level:e.level};case`character`:return{weaponId:t(e.characterId).defaultWeaponId,level:`1`};default:return}}export{n as t};

@@ -5,11 +5,19 @@
   <title>Hyrule Warriors Helper</title>
   <script>
     const basePath = '/HyruleWarriorsHelper/';
-    const version = ['v1', 'v2'].find(name =>
-      location.pathname.startsWith(basePath + name + '/')
-    );
-    sessionStorage.setItem('github-pages-redirect', location.href);
-    location.replace(version ? basePath + version + '/' : basePath);
+    const betaPath = basePath + 'v2';
+    const target = new URL(location.href);
+    if (target.pathname === betaPath || target.pathname.startsWith(betaPath + '/')) {
+      target.pathname = basePath + target.pathname.slice(betaPath.length).replace(/^\/+/, '');
+    }
+
+    const appPath = target.pathname.startsWith(basePath + 'v1/') ? basePath + 'v1/' : basePath;
+    if (target.pathname === appPath) {
+      location.replace(target.href);
+    } else {
+      sessionStorage.setItem('github-pages-redirect', target.href);
+      location.replace(appPath);
+    }
   </script>
 </head>
 <body></body>

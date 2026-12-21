@@ -1,1 +1,0 @@
-import{t as e}from"./chunk-BOKlATyt.js";export{e as farmingLocations};
