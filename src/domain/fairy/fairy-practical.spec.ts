@@ -42,6 +42,10 @@ function run(request: FairySearchRequest, onCandidate?: (plan: Found) => void) {
 describe('practical automatic planning with the real catalog', () => {
   for (const { id, plan, stockOnlyWitness } of fairyPracticalCases) {
     const adventureA3 = id === 'all-skills-ordinary/adventure-a3-fire';
+    const replanCase =
+      adventureA3 ||
+      id === 'all-skills-ordinary/koholint-island-g6-light' ||
+      id === 'all-skills-ordinary/grand-travels-i7-water';
     const dreamSphereWithFiveGold = id === 'ordinary-stock/fire-dream-sphere-five-gold';
     const stockMagicReset = id.startsWith('ordinary-stock/fire-level-94-reset-magic');
     it(
@@ -112,10 +116,6 @@ describe('practical automatic planning with the real catalog', () => {
           expect(result.replay.cost.additionalRefreshes).toBe(result.quality?.minimumRefreshes);
           expect(result.replay.finalState.knownSkills).toHaveLength(fairySkills.length);
         }
-        const replanCase =
-          adventureA3 ||
-          id === 'all-skills-ordinary/koholint-island-g6-light' ||
-          id === 'all-skills-ordinary/grand-travels-i7-water';
         if (replanCase) {
           const refreshRequest = createFairyRefreshSavingSearch(request, result);
           if (!refreshRequest) throw new Error('Expected a refresh-saving search');
@@ -184,8 +184,8 @@ describe('practical automatic planning with the real catalog', () => {
           expect(result.replay.remainingInventory).toEqual([{ foodId: 'meat-gold', quantity: 23 }]);
         }
       },
-      // The A3 case runs both the initial search and a full refresh-saving search on CI.
-      adventureA3 ? 120_000 : 30_000,
+      // Replanning cases run a second full search to save refreshes.
+      replanCase ? 120_000 : 30_000,
     );
   }
   it('retains explicit exact search for small goals and a broad catalog', () => {
