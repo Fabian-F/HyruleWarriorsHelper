@@ -42,11 +42,45 @@ jobs:
       - name: Build release
         run: npm run build:release
 
-      - name: Upload release build
+      - name: Check out the legacy site
         if: github.event_name == 'push'
-        uses: actions/upload-artifact@v7
+        uses: actions/checkout@v7
         with:
-          name: release-browser
-          path: dist/release/browser/
-          if-no-files-found: error
-          retention-days: 1
+          ref: gh-pages
+          path: legacy
+          sparse-checkout: docs/v1
+          persist-credentials: false
+
+      - name: Assemble Pages site
+        if: github.event_name == 'push'
+        run: |
+          site=dist/release/browser
+          test -s "$site/index.html"
+          test -s "$site/404.html"
+          test -s legacy/docs/v1/index.html
+          test ! -e "$site/v1"
+          cp -R legacy/docs/v1 "$site/v1"
+
+      - name: Upload Pages site
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/release/browser
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
