@@ -1,6 +1,17 @@
 <main class="fairy-page">
   <header class="page-heading">
     <h1>My Fairy</h1>
+    <span class="save-status" role="status">
+      @if (autoSaveFailure() || (autoSaveEnabled() && damagedOriginal() !== null)) {
+        Auto-save paused
+      } @else if (hasUnsavedChanges()) {
+        {{ autoSaveEnabled() ? 'Saving…' : 'Unsaved changes' }}
+      } @else if (savedDraft()) {
+        Saved
+      } @else if (autoSaveEnabled()) {
+        Auto-save on
+      }
+    </span>
     <button
       type="button"
       class="save-button"
@@ -30,17 +41,24 @@
       </svg>
     </button>
   </header>
+  @if (autoSaveFailure(); as message) {
+    <p class="notice" role="alert">{{ message }}</p>
+  }
   <hwh-fairy-save-dialog
     #saveDialog
     [changes]="saveChanges()"
-    [autoSaveAfterStep]="autoSaveAfterStep()"
+    [autoSaveEnabled]="autoSaveEnabled()"
     [busy]="planner.running()"
     [pendingKind]="pendingImport()?.kind ?? null"
     [storageMessage]="storageMessage()"
-    [canDelete]="!!savedDraft() || autoSaveAfterStep() !== null"
+    [damaged]="damagedOriginal() !== null"
+    (reviewDamaged)="reviewDamagedDraft()"
+    [hasPreviousPlan]="hasPreviousPlan()"
+    (restorePrevious)="restorePreviousPlan() && saveDialog.close()"
+    [canDelete]="canDeleteDraft()"
     [hasSavedDraft]="!!savedDraft()"
     (closed)="resetImport()"
-    (autoSaveChanged)="setAutoSaveAfterStep($event)"
+    (autoSaveChanged)="setAutoSaveEnabled($event)"
     (importFile)="prepareImport($event.kind, $event.input)"
     (exportData)="exportFairyData($event)"
     (discardImport)="resetImport()"
@@ -51,20 +69,43 @@
   />
   <dialog
     #autoSaveDialog
+    (cancel)="chooseAutoSaveEnabled(false)"
     class="save-dialog auto-save-dialog"
     aria-labelledby="auto-save-dialog-heading"
     aria-describedby="auto-save-dialog-description"
   >
-    <h2 id="auto-save-dialog-heading">Automatically save completed steps?</h2>
+    <h2 id="auto-save-dialog-heading">Automatically save My Fairy?</h2>
     <p id="auto-save-dialog-description">
-      Save your fairy, training history and remaining plan after this step and every completed step
-      that follows. You can change this setting in Save My Fairy.
+      Save your inputs, inventory, plan and training progress as you go in this browser.
+      If you choose manual saving, use the save icon before leaving.
+      You can change this setting in Save My Fairy.
     </p>
     <div class="actions">
-      <button type="button" (click)="chooseAutoSaveAfterStep(false)">No thanks</button>
-      <button type="button" class="primary" (click)="chooseAutoSaveAfterStep(true)">
+      <button type="button" (click)="chooseAutoSaveEnabled(false)">Save manually</button>
+      <button type="button" class="primary" (click)="chooseAutoSaveEnabled(true)">
         Enable auto-save
       </button>
+    </div>
+  </dialog>
+  <dialog
+    #recoveryDialog
+    class="save-dialog recovery-dialog"
+    aria-labelledby="recovery-heading"
+    aria-describedby="recovery-description"
+    (close)="closeRecovery()"
+  >
+    <h2 id="recovery-heading">My Fairy save problem</h2>
+    <p id="recovery-description">{{ recovery()?.message }}</p>
+    @if (damagedOriginal() !== null) {
+      <p>Auto-save cannot overwrite the damaged browser save. Saving manually will replace it.</p>
+    }
+    <p>Download the original file if you want to keep a copy for repair.</p>
+    @if (downloadFailed()) {
+      <p role="alert">Download failed. Check your browser settings and try again.</p>
+    }
+    <div class="actions">
+      <button type="button" (click)="recoveryDialog.close()">Close</button>
+      <button type="button" class="primary" (click)="downloadOriginal()">Download original</button>
     </div>
   </dialog>
   <dialog #feedingCorrection class="save-dialog" aria-labelledby="feeding-correction-heading">

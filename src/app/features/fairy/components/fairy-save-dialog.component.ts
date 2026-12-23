@@ -20,11 +20,15 @@ type TransferKind = 'plan' | 'inventory';
 })
 export class FairySaveDialogComponent {
   readonly changes = input.required<readonly { label: string; status: string }[]>();
-  readonly autoSaveAfterStep = input<boolean | null>(null);
+  readonly autoSaveEnabled = input<boolean | null>(null);
   readonly busy = input(false);
   readonly pendingKind = input<TransferKind | null>(null);
   readonly storageMessage = input<string | null>(null);
   readonly canDelete = input(false);
+  readonly damaged = input(false);
+  readonly reviewDamaged = output<void>();
+  readonly hasPreviousPlan = input(false);
+  readonly restorePrevious = output<void>();
   readonly hasSavedDraft = input(false);
   readonly closed = output<void>();
   readonly autoSaveChanged = output<boolean>();

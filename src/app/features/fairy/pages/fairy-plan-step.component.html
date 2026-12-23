@@ -24,9 +24,6 @@
       (generateFoodRatioPlan)="page.generateFoodRatioPlan()"
     />
     <div role="status">
-      @if (page.autoSaveFailure(); as message) {
-        <p class="notice">{{ message }}</p>
-      }
     </div>
     @if (page.planner.result(); as result) {
       <hwh-fairy-result

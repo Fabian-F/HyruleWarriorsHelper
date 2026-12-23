@@ -107,6 +107,59 @@ describe('My Fairy generator page integration', () => {
     for (const method of missingDialogMethods) Reflect.deleteProperty(dialogPrototype, method);
   });
 
+  it('asks on entry, debounces edits and flushes pending input on pagehide', () => {
+    const { fixture, page } = setup();
+    const dialog = fixture.nativeElement.querySelector('.auto-save-dialog');
+    expect(dialog.open).toBe(true);
+    dialog.querySelector('.primary').click();
+    vi.useFakeTimers();
+    try {
+      page.targetLevel.set(6);
+      fixture.detectChanges();
+      vi.advanceTimersByTime(400);
+      page.targetLevel.set(7);
+      fixture.detectChanges();
+      vi.advanceTimersByTime(400);
+      expect(localStorage.getItem(FAIRY_DRAFT_KEY)).toBeNull();
+      vi.advanceTimersByTime(100);
+      expect(JSON.parse(localStorage.getItem(FAIRY_DRAFT_KEY)!)).toMatchObject({ targetLevel: 7 });
+      page.targetLevel.set(8);
+      window.dispatchEvent(new Event('pagehide'));
+      expect(page.hasUnsavedChanges()).toBe(false);
+      const reopened = TestBed.createComponent(FairyPageComponent);
+      reopened.detectChanges();
+      expect(reopened.nativeElement.querySelector('.auto-save-dialog').open).toBe(false);
+      expect(reopened.componentInstance.targetLevel()).toBe(8);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('keeps the previous plan with its inputs when auto-saving edits', () => {
+    const { fixture, page, workers } = setup();
+    page.chooseAutoSaveEnabled(true);
+    page.targetLevel.set(4);
+    page.inventoryMode.set(true);
+    page.allowFarming.set(false);
+    page.setInventoryQuantity('weird-egg-bronze', 5);
+    page.calculate();
+    finish(workers[0]);
+    fixture.detectChanges();
+    expect(page.confirmLeave()).toBe(true);
+    expect(page.savedDraft()?.plan).toBeTruthy();
+    page.targetLevel.set(6);
+    page.changed();
+    page.flushAutoSave();
+    expect(page.savedDraft()?.plan).toBeNull();
+    expect(page.hasPreviousPlan()).toBe(true);
+    vi.mocked(window.confirm).mockReturnValue(true);
+    expect(page.restorePreviousPlan()).toBe(true);
+    expect(page.targetLevel()).toBe(4);
+    expect(page.planner.result()?.status).toBe('found');
+    page.deleteDraft();
+    expect(page.restorePreviousPlan()).toBe(false);
+  });
+
   it.each([
     ['koholint-island-g6-light', 5, 331, 6, 218],
     ['twilight-c7-darkness', 6, 405, 7, 251],
@@ -537,7 +590,7 @@ describe('My Fairy generator page integration', () => {
     button.click();
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.auto-save-dialog').open).toBe(false);
-    expect(restored.autoSaveAfterStep()).toBe(false);
+    expect(restored.autoSaveEnabled()).toBe(false);
     expect(restored.state().level).toBe(3);
     expect(restored.quantity('weird-egg-bronze')).toBe(1);
     expect(restored.historySteps()).toHaveLength(2);
@@ -1170,7 +1223,7 @@ describe('My Fairy generator page integration', () => {
     page.completeSection(2); // Reject an endpoint that is not the current milestone.
     expect(page.completed()).toBe(0);
     const dialog: HTMLDialogElement = fixture.nativeElement.querySelector('.auto-save-dialog');
-    expect(dialog.open).toBe(false);
+    expect(dialog.open).toBe(true);
     expect(write).not.toHaveBeenCalled();
     page.completeStep(0);
     fixture.detectChanges();
@@ -1205,7 +1258,7 @@ describe('My Fairy generator page integration', () => {
     const restoredFixture = TestBed.createComponent(FairyPageComponent);
     restoredFixture.detectChanges();
     const restored = restoredFixture.componentInstance;
-    expect(restored.autoSaveAfterStep()).toBe(true);
+    expect(restored.autoSaveEnabled()).toBe(true);
     expect(restored.historySteps()).toHaveLength(3);
     expect(restored.quantity('weird-egg-bronze')).toBe(2);
     expect(restored.planner.result()?.status).toBe('found');
@@ -1220,11 +1273,11 @@ describe('My Fairy generator page integration', () => {
     expect(restored.quantity('weird-egg-bronze')).toBe(4);
     expect(restored.historySteps()).toHaveLength(1);
     restored.deleteDraft();
-    expect(restored.autoSaveAfterStep()).toBeNull();
+    expect(restored.autoSaveEnabled()).toBe(true);
     expect(window.localStorage.getItem(FAIRY_DRAFT_KEY)).toBeNull();
     const reopened = TestBed.createComponent(FairyPageComponent);
     reopened.detectChanges();
-    expect(reopened.componentInstance.autoSaveAfterStep()).toBeNull();
+    expect(reopened.componentInstance.autoSaveEnabled()).toBe(true);
   });
   it('records unplanned food from the correction dialog and replans with the same goals', () => {
     const { fixture, page, workers } = setup();
@@ -1233,7 +1286,7 @@ describe('My Fairy generator page integration', () => {
     page.allowFarming.set(false);
     page.setInventoryQuantity('weird-egg-bronze', 5);
     page.setQuantity('meat-silver', 2);
-    page.setAutoSaveAfterStep(true);
+    page.setAutoSaveEnabled(true);
     page.calculate();
     finish(workers[0]);
     fixture.detectChanges();
@@ -1281,7 +1334,7 @@ describe('My Fairy generator page integration', () => {
     page.inventoryMode.set(true);
     page.allowFarming.set(false);
     page.setInventoryQuantity('weird-egg-bronze', 5);
-    page.setAutoSaveAfterStep(true);
+    page.setAutoSaveEnabled(true);
     page.calculate();
     const plan = finish(workers[0]);
     page.completeStep(0);
@@ -1604,7 +1657,7 @@ describe('My Fairy generator page integration', () => {
   it('keeps a damaged draft intact when completing a step with auto-save enabled', () => {
     window.localStorage.setItem(FAIRY_DRAFT_KEY, '{broken');
     const { page, workers } = setup();
-    page.setAutoSaveAfterStep(true);
+    page.setAutoSaveEnabled(true);
     page.targetLevel.set(2);
     page.toggleFood('weird-egg-bronze', true);
     page.calculate();
@@ -1631,6 +1684,70 @@ describe('My Fairy generator page integration', () => {
     window.localStorage.removeItem(FAIRY_DRAFT_KEY);
     expect(page.saveDraft(true)).toBe(false);
     expect(window.localStorage.getItem(FAIRY_DRAFT_KEY)).toBeNull();
+  });
+
+  it('offers the unmodified browser save before prompting for auto-save', async () => {
+    const raw = '  { "version":1, "broken":\r\n';
+    localStorage.setItem(FAIRY_DRAFT_KEY, raw);
+    const { fixture, page } = setup();
+    const dialog = fixture.nativeElement.querySelector('.recovery-dialog');
+    const preference = fixture.nativeElement.querySelector('.auto-save-dialog');
+    expect(dialog.open).toBe(true);
+    expect(preference.open).toBe(false);
+    const createObjectURL = vi.fn().mockReturnValue('blob:original');
+    vi.stubGlobal('URL', { createObjectURL, revokeObjectURL: vi.fn() });
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    vi.useFakeTimers();
+    try {
+      dialog.querySelector('.primary').click();
+      vi.advanceTimersByTime(1000);
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(click).toHaveBeenCalledOnce();
+    const file = createObjectURL.mock.calls[0][0];
+    const reader = new FileReader();
+    const contents = new Promise((resolve) => (reader.onload = () => resolve(reader.result)));
+    reader.readAsText(file);
+    expect(await contents).toBe(raw);
+    expect(localStorage.getItem(FAIRY_DRAFT_KEY)).toBe(raw);
+    dialog.close();
+    dialog.dispatchEvent(new Event('close'));
+    expect(preference.open).toBe(true);
+    expect(page.recovery()).toBeNull();
+  });
+
+  it('protects the original when only the remaining plan fails validation', () => {
+    const { page } = setup();
+    page.chooseAutoSaveEnabled(true);
+    page.targetLevel.set(8);
+    page.saveDraft();
+    const raw = JSON.stringify({ ...page.savedDraft(), plan: { actions: 'broken' } });
+    localStorage.setItem(FAIRY_DRAFT_KEY, raw);
+    const fixture = TestBed.createComponent(FairyPageComponent);
+    fixture.detectChanges();
+    const restored = fixture.componentInstance;
+    expect(fixture.nativeElement.querySelector('.recovery-dialog').open).toBe(true);
+    expect(restored.targetLevel()).toBe(8);
+    expect(restored.planner.result()).toBeNull();
+    restored.targetLevel.set(9);
+    restored.flushAutoSave();
+    expect(localStorage.getItem(FAIRY_DRAFT_KEY)).toBe(raw);
+    expect(restored.saveDraft()).toBe(true);
+    expect(restored.damagedOriginal()).toBeNull();
+  });
+
+  it('retains the original file bytes when rejecting an import', async () => {
+    const { page, fixture } = setup();
+    page.chooseAutoSaveEnabled(false);
+    const file = new File([new Uint8Array([255, 0, 123])], 'invalid.json');
+    const input = document.createElement('input');
+    Object.defineProperty(input, 'files', { value: [file] });
+    await page.prepareImport('plan', input);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.recovery-dialog').open).toBe(true);
+    expect(page.recovery()?.original).toBe(file);
+    expect(page.pendingImport()).toBeNull();
   });
 
   it('keeps damaged storage intact when automatically loading on entry', () => {
@@ -2137,6 +2254,36 @@ describe('My Fairy generator page integration', () => {
     expect(page.historySteps()).toHaveLength(0);
     expect(page.planner.result()).toMatchObject({ actions: result.actions });
     expect(window.localStorage.getItem(FAIRY_DRAFT_KEY)).toBe(backup);
+  });
+
+  it.each([false, true])('keeps auto-save choice %s separate from deleted data', (enabled) => {
+    const { fixture, page } = setup();
+    page.chooseAutoSaveEnabled(enabled);
+    fixture.nativeElement.querySelector('.save-button').click();
+    fixture.detectChanges();
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('.delete-draft');
+    expect(button.disabled).toBe(true);
+    page.confirmDeleteDraft();
+    expect(window.confirm).not.toHaveBeenCalled();
+
+    page.targetLevel.set(10);
+    page.saveDraft();
+    fixture.detectChanges();
+    expect(button.disabled).toBe(false);
+    vi.mocked(window.confirm).mockReturnValue(true);
+    button.click();
+    fixture.detectChanges();
+    page.flushAutoSave();
+    expect(button.disabled).toBe(true);
+    expect(localStorage.getItem(FAIRY_DRAFT_KEY)).toBeNull();
+
+    const reopened = TestBed.createComponent(FairyPageComponent);
+    reopened.detectChanges();
+    expect(reopened.componentInstance.autoSaveEnabled()).toBe(enabled);
+    expect(reopened.nativeElement.querySelector('.auto-save-dialog').open).toBe(false);
+    page.targetLevel.set(11);
+    page.flushAutoSave();
+    expect(page.savedDraft()?.targetLevel).toBe(enabled ? 11 : undefined);
   });
 
   it('compares, restores and deletes the saved draft through the save dialog', () => {

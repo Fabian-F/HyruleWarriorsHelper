@@ -17,11 +17,19 @@
   <label class="check">
     <input
       type="checkbox"
-      [ngModel]="autoSaveAfterStep() === true"
+      [ngModel]="autoSaveEnabled() === true"
       (ngModelChange)="autoSaveChanged.emit($event)"
     />
-    Automatically save completed steps
+    Automatically save inputs, plans and training progress
   </label>
+  @if (damaged()) {
+    <button type="button" (click)="reviewDamaged.emit()">Review damaged save</button>
+  }
+  @if (hasPreviousPlan()) {
+    <button type="button" [disabled]="busy()" (click)="restorePrevious.emit()">
+      Restore previous plan and inputs
+    </button>
+  }
   <details class="state-editor save-transfer-accordion">
     <summary><span class="accordion-heading">Import and export</span></summary>
     <div class="details-motion-body">

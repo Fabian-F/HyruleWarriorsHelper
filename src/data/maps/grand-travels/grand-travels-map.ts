@@ -3621,7 +3621,7 @@ export const grandTravelsMap = {
         alternatives: [
           {
             characterId: 'zelda',
-            weaponId: 'baton',
+            weaponId: 'rapier',
           },
         ],
       },

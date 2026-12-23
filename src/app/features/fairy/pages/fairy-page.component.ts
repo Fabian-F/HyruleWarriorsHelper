@@ -66,7 +66,6 @@ import {
   getDraftUnlockedFoodFamilies,
   getFairyInventory,
   stableDraftValue,
-  loadFairyDraft,
   parseFairyDraft,
   parseFairyInventory,
   type FairyDraft,
@@ -132,6 +131,7 @@ function blankState(): FairySimulationInput {
   };
 }
 const initialState = blankState();
+const previousPlanKey = 'hwh.my-fairy.previous-plan';
 const autoSavePreferenceKey = 'hwh.my-fairy.auto-save-after-step';
 
 @Component({
@@ -146,7 +146,11 @@ const autoSavePreferenceKey = 'hwh.my-fairy.auto-save-after-step';
     FairySaveDialogComponent,
   ],
   providers: [FairyPlannerService],
-  host: { '(window:beforeunload)': 'confirmBeforeUnload($event)' },
+  host: {
+    '(window:pagehide)': 'flushAutoSave()',
+    '(document:visibilitychange)': 'onVisibilityChange()',
+    '(window:beforeunload)': 'confirmBeforeUnload($event)',
+  },
   templateUrl: './fairy-page.component.html',
   styleUrls: ['../fairy-controls.scss', './fairy-page.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -244,15 +248,30 @@ export class FairyPageComponent implements OnInit {
     try {
       const preference = window.localStorage.getItem(autoSavePreferenceKey);
       if (preference === 'yes' || preference === 'no') {
-        this.autoSaveAfterStep.set(preference === 'yes');
+        this.autoSaveEnabled.set(preference === 'yes');
       }
     } catch {
       // A choice can still be made for the current session.
     }
     this.restoreDraft(true);
-    this.entryDraft.set(stableDraftValue(this.draftSections(this.currentDraft())));
+    this.entryDraft.set(this.draftSnapshot());
+  }
+  ngAfterViewInit(): void {
+    if (this.recovery()) this.recoveryDialog()?.nativeElement.showModal?.();
+    else this.promptForAutoSave();
+  }
+
+  private promptForAutoSave(): void {
+    if (this.autoSaveEnabled() === null) this.autoSaveDialog()?.nativeElement.showModal?.();
   }
   constructor() {
+    effect((onCleanup) => {
+      if (!this.autoSaveEnabled() || !this.hasUnsavedChanges()) return;
+      // Track each edit even while the draft remains dirty.
+      this.draftSnapshot();
+      const timer = setTimeout(() => this.flushAutoSave(), 500);
+      onCleanup(() => clearTimeout(timer));
+    });
     const viewport = inject(ViewportScroller);
     afterNextRender(() => viewport.scrollToPosition([0, 0], { behavior: 'instant' }));
     effect(() => {
@@ -679,7 +698,7 @@ export class FairyPageComponent implements OnInit {
       { start: index, debits: [...debits].map(([foodId, quantity]) => ({ foodId, quantity })) },
     ]);
     this.setTrainingProgress(replay.finalState, end);
-    this.saveAfterCompletedStep();
+    this.autoSaveTrainingProgress();
   }
 
   private appendTrainingHistory(segment: FairyReplayRequest): void {
@@ -750,7 +769,7 @@ export class FairyPageComponent implements OnInit {
     this.completions.set([]);
     this.setTrainingProgress(replay.finalState, 0);
     dialog.close();
-    this.saveAfterCompletedStep();
+    this.autoSaveTrainingProgress();
     this.correctionSaveRevision.set(this.revision());
     this.calculate();
   }
@@ -869,14 +888,15 @@ export class FairyPageComponent implements OnInit {
   );
 
   readonly storageMessage = signal<string | null>(null);
-  readonly autoSaveAfterStep = signal<boolean | null>(null);
+  readonly autoSaveEnabled = signal<boolean | null>(null);
   readonly autoSaveFailure = signal<string | null>(null);
   // Only auto-save over the exact draft we loaded or saved. Null means no draft existed.
   private lastDraftRaw: string | null | undefined;
   private readonly autoSaveDialog = viewChild<ElementRef<HTMLDialogElement>>('autoSaveDialog');
 
-  setAutoSaveAfterStep(enabled: boolean): void {
-    this.autoSaveAfterStep.set(enabled);
+  setAutoSaveEnabled(enabled: boolean): void {
+    this.autoSaveEnabled.set(enabled);
+    if (!enabled) this.autoSaveFailure.set(null);
     try {
       window.localStorage.setItem(autoSavePreferenceKey, enabled ? 'yes' : 'no');
     } catch {
@@ -884,25 +904,24 @@ export class FairyPageComponent implements OnInit {
     }
   }
 
-  private saveAfterCompletedStep(): void {
-    if (this.autoSaveAfterStep() === null) {
-      const dialog = this.autoSaveDialog()?.nativeElement;
-      if (dialog && !dialog.open) dialog.showModal();
-      return;
-    }
-    this.autoSaveTrainingProgress();
+  onVisibilityChange(): void {
+    if (document.visibilityState === 'hidden') this.flushAutoSave();
+  }
+
+  flushAutoSave(): void {
+    if (this.autoSaveEnabled() && this.hasUnsavedChanges()) this.autoSaveTrainingProgress();
   }
 
   private autoSaveTrainingProgress(): void {
-    if (this.autoSaveAfterStep() && !this.saveDraft(true)) {
+    if (this.autoSaveEnabled() && !this.saveDraft(true)) {
       this.autoSaveFailure.set(this.storageMessage());
     }
   }
 
-  chooseAutoSaveAfterStep(enabled: boolean): void {
-    this.setAutoSaveAfterStep(enabled);
+  chooseAutoSaveEnabled(enabled: boolean): void {
+    this.setAutoSaveEnabled(enabled);
     this.autoSaveDialog()?.nativeElement.close();
-    this.saveAfterCompletedStep();
+    this.flushAutoSave();
   }
 
   private currentDraft(): FairyDraft {
@@ -948,20 +967,23 @@ export class FairyPageComponent implements OnInit {
   }
   readonly savedDraft = signal<FairyDraft | null>(null);
   private readonly entryDraft = signal<string | null>(null);
+  private readonly draftSnapshot = computed(() =>
+    stableDraftValue(this.draftSections(this.currentDraft())),
+  );
   readonly hasUnsavedChanges = computed(() => {
     const saved = this.savedDraft();
     const baseline = saved ? stableDraftValue(this.draftSections(saved)) : this.entryDraft();
-    return (
-      baseline !== null && stableDraftValue(this.draftSections(this.currentDraft())) !== baseline
-    );
+    return baseline !== null && this.draftSnapshot() !== baseline;
   });
   confirmLeave(): boolean {
+    this.flushAutoSave();
     return (
       !this.hasUnsavedChanges() ||
       window.confirm('You have unsaved My Fairy changes. Leave this page and lose those changes?')
     );
   }
   confirmBeforeUnload(event: BeforeUnloadEvent): void {
+    this.flushAutoSave();
     if (!this.hasUnsavedChanges()) return;
     event.preventDefault();
     event.returnValue = '';
@@ -1016,14 +1038,71 @@ export class FairyPageComponent implements OnInit {
       },
     ];
   }
+  private readonly recoveryDialog = viewChild<ElementRef<HTMLDialogElement>>('recoveryDialog');
+  readonly recovery = signal<{ original: Blob; message: string; onEntry: boolean } | null>(null);
+  readonly damagedOriginal = signal<string | null>(null);
+  readonly downloadFailed = signal(false);
+
+  private offerRecovery(original: Blob | string, message: string, onEntry = false): void {
+    this.downloadFailed.set(false);
+    this.recovery.set({
+      original: typeof original === 'string' ? new Blob([original], { type: 'application/json' }) : original,
+      message,
+      onEntry,
+    });
+    const dialog = this.recoveryDialog()?.nativeElement;
+    if (!onEntry && dialog && !dialog.open) dialog.showModal();
+  }
+
+  closeRecovery(): void {
+    const onEntry = this.recovery()?.onEntry;
+    this.recovery.set(null);
+    if (onEntry) this.promptForAutoSave();
+  }
+
+  reviewDamagedDraft(): void {
+    const raw = this.damagedOriginal();
+    if (raw !== null) this.offerRecovery(raw, 'This browser save could not be fully validated.');
+  }
+
+  downloadOriginal(): void {
+    const file = this.recovery()?.original;
+    if (file) this.downloadFailed.set(!this.downloadFile(file, 'my-fairy-recovery.json'));
+  }
+
+  readonly hasPreviousPlan = signal(false);
+
+  restorePreviousPlan(): boolean {
+    try {
+      const raw = window.localStorage.getItem(previousPlanKey);
+      const previous = raw && parseFairyDraft(raw);
+      if (previous && previous.status === 'loaded' && previous.restored) {
+        if (!window.confirm('Replace current inputs and history with the previous plan and its original values?')) return false;
+        this.applyDraft(previous);
+        this.flushAutoSave();
+        return true;
+      }
+      this.storageMessage.set('The previous plan could not be restored.');
+      if (raw !== null) this.offerRecovery(raw, 'The previous plan could not be restored. Your current inputs are unchanged.');
+    } catch {
+      this.storageMessage.set('Browser storage is unavailable.');
+    }
+    return false;
+  }
+
   openSaveDialog(dialog: Pick<HTMLDialogElement, 'showModal'>): void {
     this.storageMessage.set(null);
     this.savedDraft.set(null);
     try {
-      const loaded = loadFairyDraft(window.localStorage);
+      this.hasPreviousPlan.set(window.localStorage.getItem(previousPlanKey) !== null);
+      const raw = window.localStorage.getItem(FAIRY_DRAFT_KEY);
+      const loaded = raw === null ? { status: 'missing' as const } : parseFairyDraft(raw);
       if (loaded.status === 'loaded') this.savedDraft.set(loaded.draft);
-      else if (loaded.status !== 'missing') {
-        this.storageMessage.set('The saved draft could not be read. Restore is unavailable.');
+      if (loaded.status === 'invalid' || (loaded.status === 'loaded' && loaded.discardedPlan)) {
+        this.storageMessage.set('The saved draft has errors. Download the original before saving over it.');
+        this.damagedOriginal.set(raw);
+      } else {
+        this.damagedOriginal.set(null);
       }
     } catch {
       this.storageMessage.set('Browser storage is unavailable.');
@@ -1042,14 +1121,21 @@ export class FairyPageComponent implements OnInit {
         return false;
       }
       const raw = JSON.stringify(draft);
+      // Keep the entire matching state, never replay old actions against edited inputs.
+      if (!plan && this.savedDraft()?.plan && this.lastDraftRaw &&
+          storage.getItem(FAIRY_DRAFT_KEY) === this.lastDraftRaw) {
+        storage.setItem(previousPlanKey, this.lastDraftRaw);
+        this.hasPreviousPlan.set(true);
+      }
       storage.setItem(FAIRY_DRAFT_KEY, raw);
       this.lastDraftRaw = raw;
+      this.damagedOriginal.set(null);
       this.autoSaveFailure.set(null);
       this.savedDraft.set(structuredClone(draft));
       this.savedRevision.set(this.revision());
       this.storageMessage.set(
         plan
-          ? 'Inputs, history and remaining plan saved on this browser. Save again after making changes.'
+          ? 'Inputs, history and remaining plan saved on this browser.'
           : 'Inputs and history saved on this browser. No current plan was saved.',
       );
       return true;
@@ -1065,7 +1151,17 @@ export class FairyPageComponent implements OnInit {
     try {
       const raw = window.localStorage.getItem(FAIRY_DRAFT_KEY);
       loaded = raw === null ? { status: 'missing' as const } : parseFairyDraft(raw);
-      if (loaded.status === 'loaded' || (automatic && raw === null)) this.lastDraftRaw = raw;
+      if (raw !== null && (loaded.status === 'invalid' || (loaded.status === 'loaded' && loaded.discardedPlan))) {
+        this.lastDraftRaw = undefined;
+        this.damagedOriginal.set(raw);
+        this.offerRecovery(raw, loaded.status === 'invalid'
+          ? 'The browser save is damaged or uses an unsupported format. No data was loaded.'
+          : 'Your inputs and training history were restored, but the remaining plan failed validation.',
+          automatic);
+      } else if (loaded.status === 'loaded' || (automatic && raw === null)) {
+        this.lastDraftRaw = raw;
+        this.damagedOriginal.set(null);
+      }
     } catch {
       this.storageMessage.set('Browser storage is unavailable.');
       return false;
@@ -1163,7 +1259,10 @@ export class FairyPageComponent implements OnInit {
     }
     if (this.destroyRef.destroyed || sequence !== this.importSequence) return;
     this.pendingImport.set(pending);
-    if (!pending) this.storageMessage.set('This file is invalid or uses an unsupported format.');
+    if (!pending) {
+      this.storageMessage.set('This file is invalid or uses an unsupported format.');
+      this.offerRecovery(file, 'The selected file could not be read or validated. Nothing was imported.');
+    }
   }
 
   applyImport(): void {
@@ -1205,29 +1304,39 @@ export class FairyPageComponent implements OnInit {
       this.storageMessage.set('Correct invalid inventory amounts before exporting.');
       return;
     }
+    const ok = this.downloadFile(new Blob([json], { type: 'application/json' }), `my-fairy-${kind}.json`);
+    this.storageMessage.set(ok ? null : 'The file could not be downloaded.');
+  }
+
+  private downloadFile(file: Blob, name: string): boolean {
     let url: string | undefined;
     try {
-      url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+      url = URL.createObjectURL(file);
       const document = this.element.nativeElement.ownerDocument;
       const link = document.createElement('a');
       link.href = url;
-      link.download = `my-fairy-${kind}.json`;
+      link.download = name;
       document.body.appendChild(link);
-      link.click();
-      link.remove();
-      this.storageMessage.set(null);
+      try {
+        link.click();
+      } finally {
+        link.remove();
+      }
+      return true;
     } catch {
-      this.storageMessage.set('The file could not be downloaded.');
+      return false;
     } finally {
       const downloadUrl = url;
       if (downloadUrl) setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
     }
   }
+  readonly canDeleteDraft = computed(() => !!this.savedDraft() || this.hasPreviousPlan());
+
   confirmDeleteDraft(): void {
     if (
-      (this.savedDraft() || this.autoSaveAfterStep() !== null) &&
+      this.canDeleteDraft() &&
       window.confirm(
-        'Delete the saved fairy, training history, plan and auto-save setting from this browser?',
+        'Delete the saved fairy, training history and plans from this browser? Your auto-save setting will stay the same.',
       )
     ) {
       this.deleteDraft();
@@ -1235,13 +1344,16 @@ export class FairyPageComponent implements OnInit {
   }
   deleteDraft(): void {
     try {
+      window.localStorage.removeItem(previousPlanKey);
+      this.hasPreviousPlan.set(false);
       window.localStorage.removeItem(FAIRY_DRAFT_KEY);
       this.lastDraftRaw = null;
+      this.damagedOriginal.set(null);
       this.savedDraft.set(null);
       this.savedRevision.set(null);
-      this.autoSaveAfterStep.set(null);
+      // Keep the visible inputs without immediately saving the deleted draft again.
+      this.entryDraft.set(this.draftSnapshot());
       this.autoSaveFailure.set(null);
-      window.localStorage.removeItem(autoSavePreferenceKey);
       this.storageMessage.set('Saved fairy and plan deleted from this browser.');
     } catch {
       this.storageMessage.set(
